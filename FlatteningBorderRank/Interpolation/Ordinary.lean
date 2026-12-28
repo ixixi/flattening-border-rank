@@ -64,21 +64,28 @@ theorem complement_size : p.Kᶜ.card + 1 ≤ d := by
   rw [Fintype.card_fin] at hk'
   omega
 
-theorem ordinaryComplexAt {Y : Arr ℂ m} (q : Presentation r Y k) (hm : ∀ i, m i ≤ l) :
-    RankLE (l ^ (q.K.card - 1) * (q.Kᶜ.card+1) * count k r) Y := by
+theorem ordinaryComplexBy {Y : Arr ℂ m} (q : Presentation r Y k) (hm : ∀ i, m i ≤ l)
+    (C : ℕ → ℕ) (hC : ∀ a b, C a + C b ≤ C (a+b))
+    (fixed : ∀ s, 0 < s → count (k-1) s ≤ C s) :
+    RankLE (l ^ (q.K.card - 1) * (q.Kᶜ.card+1) * C r) Y := by
   obtain ⟨E⟩ := q.spectral (RingHom.id ℂ)
   let ψ := AddMonoidHom.id ℂ
-  have hr := q.hr
   conv => rhs; rw [q.evaluation_sum (RingHom.id ℂ) E ψ (fun _ => rfl)]
-  rw [← budget_pos (by omega : 0 < r)]
-  apply rank_orbits q.hk E.s E.total_eq (fun h a => ψ (q.evaluate (RingHom.id ℂ)
+  apply rank_orbits_by C hC E.s E.total_eq (fun h a => ψ (q.evaluate (RingHom.id ℂ)
     (E.lam h) (fun x => q.jet (RingHom.id ℂ) E x h) a)) id (fun _ => rfl)
   · intro h _
     refine (q.ordinary_rank (RingHom.id ℂ) hm ψ (fun _ _ => rfl)
       _ _ (complexRule (E.s h)) id (fun _ _ _ _ => rfl)).mono ?_
-    rw [budget_pos (E.pos h), Nat.mul_assoc, Nat.mul_one]
-    exact Nat.mul_le_mul_left _ (Nat.mul_le_mul le_rfl (direction_le_count q.hk (E.pos h)))
+    rw [Nat.mul_assoc, Nat.mul_one]
+    exact Nat.mul_le_mul_left _ (Nat.mul_le_mul le_rfl (fixed _ (E.pos h)))
   · exact fun _ h => (h rfl).elim
+
+theorem ordinaryComplexAt {Y : Arr ℂ m} (q : Presentation r Y k) (hm : ∀ i, m i ≤ l) :
+    RankLE (l ^ (q.K.card - 1) * (q.Kᶜ.card+1) * count k r) Y := by
+  have hr := q.hr
+  rw [← budget_pos (by omega : 0 < r)]
+  exact q.ordinaryComplexBy hm (budget k) (budget_superadd q.hk)
+    (fun s hs => by rw [budget_pos hs]; exact direction_le_count q.hk hs)
 
 theorem ordinaryComplex {Y : Arr ℂ m} (q : Presentation r Y k) (hm : ∀ i, m i ≤ l) :
     RankLE (l ^ (q.K.card - 1) * d * count k r) Y :=
@@ -98,7 +105,7 @@ private theorem real_node (lam : Fin (k-1) → ℂ) (hl : ∀ j, conj (lam j) = 
 private theorem real_pair (hm : ∀ i, m i ≤ l)
     (hs : 0 < s) (lam : Fin (k-1) → ℂ)
     (w v : Coord m q.K → Jet k s) :
-    RankLE (m := m) (l ^ (q.K.card - 1) * (q.Kᶜ.card+1) * budget k (s + s))
+    RankLE (m := m) (l ^ (q.K.card - 1) * (q.Kᶜ.card+1) * ((2*s-1) * count (k-1) s))
       ((fun a => (q.evaluate ρ lam w a).re) +
         (fun a => (q.evaluate ρ (fun i => conj (lam i)) v a).re)) := by
   have hpair :
@@ -117,16 +124,16 @@ private theorem real_pair (hm : ∀ i, m i ≤ l)
   rw [Nat.mul_assoc]
   refine Nat.mul_le_mul_left _ ((Nat.mul_le_mul_right _ hcost).trans ?_)
   rw [Nat.mul_assoc]
-  exact Nat.mul_le_mul_left _ ((Nat.mul_le_mul_right _ (Nat.sub_le _ 1)).trans (direction_pair_cost q.hk s))
 
-theorem ordinaryRealAt (hm : ∀ i, m i ≤ l) :
-    RankLE (l ^ (q.K.card - 1) * (q.Kᶜ.card+1) * count k r) Y := by
+theorem ordinaryRealBy (hm : ∀ i, m i ≤ l)
+    (C : ℕ → ℕ) (hC : ∀ a b, C a + C b ≤ C (a+b))
+    (fixed : ∀ s, 0 < s → count (k-1) s ≤ C s)
+    (paired : ∀ s, 0 < s → s + s ≤ r → (2*s-1) * count (k-1) s ≤ C (s+s)) :
+    RankLE (l ^ (q.K.card - 1) * (q.Kᶜ.card+1) * C r) Y := by
   obtain ⟨D⟩ := q.spectral ρ
   obtain ⟨τ, ht, hl, hs⟩ := q.conjugation D
-  have hr := q.hr
   conv => rhs; rw [q.evaluation_sum ρ D Complex.reAddGroupHom (fun _ => rfl)]
-  rw [← budget_pos (by omega : 0 < r)]
-  apply rank_orbits q.hk D.s D.total_eq (fun h a => (q.evaluate ρ
+  apply rank_orbits_by C hC D.s D.total_eq (fun h a => (q.evaluate ρ
     (D.lam h) (fun x => q.jet ρ D x h) a).re) τ ht
   · intro h hh
     have hfix := hl h
@@ -134,8 +141,8 @@ theorem ordinaryRealAt (hm : ∀ i, m i ≤ l) :
     refine (q.ordinary_rank ρ hm Complex.reAddGroupHom (fun z x => by simp [Complex.mul_re])
       (D.lam h) _ (complexRule (D.s h)) Complex.re
       (q.real_node _ (fun j => congrFun hfix.symm j))).mono ?_
-    rw [budget_pos (D.pos h), Nat.mul_assoc, Nat.mul_one]
-    exact Nat.mul_le_mul_left _ (Nat.mul_le_mul le_rfl (direction_le_count q.hk (D.pos h)))
+    rw [Nat.mul_assoc, Nat.mul_one]
+    exact Nat.mul_le_mul_left _ (Nat.mul_le_mul le_rfl (fixed _ (D.pos h)))
   · intro h _ hle
     rw [hl h]
     generalize hw : (fun x => q.jet ρ D x (τ h)) = w
@@ -143,7 +150,15 @@ theorem ordinaryRealAt (hm : ∀ i, m i ≤ l) :
     have hv := hs h
     generalize D.s (τ h) = s at hv hle w ⊢
     subst s
-    exact q.real_pair hm (D.pos h) _ _ _
+    exact (q.real_pair hm (D.pos h) _ _ _).mono (Nat.mul_le_mul_left _ (paired _ (D.pos h) hle))
+
+theorem ordinaryRealAt (hm : ∀ i, m i ≤ l) :
+    RankLE (l ^ (q.K.card - 1) * (q.Kᶜ.card+1) * count k r) Y := by
+  have hr := q.hr
+  rw [← budget_pos (by omega : 0 < r)]
+  exact q.ordinaryRealBy hm (budget k) (budget_superadd q.hk)
+    (fun s hs => by rw [budget_pos hs]; exact direction_le_count q.hk hs)
+    (fun s _ _ => (Nat.mul_le_mul_right _ (Nat.sub_le _ 1)).trans (direction_pair_cost q.hk s))
 
 theorem ordinaryReal (hm : ∀ i, m i ≤ l) :
     RankLE (l ^ (q.K.card - 1) * d * count k r) Y :=

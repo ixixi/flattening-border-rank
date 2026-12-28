@@ -141,11 +141,37 @@ import all FlatteningBorderRank.Algebra.CapStabilizer
 import all FlatteningBorderRank.Algebra.CapStationary
 import all FlatteningBorderRank.Algebra.CapSupport
 import all FlatteningBorderRank.Algebra.CapSymmetry
+import all FlatteningBorderRank.Algebra.CapSequence
 import all FlatteningBorderRank.Algebra.CapTorus
 import all FlatteningBorderRank.Algebra.CapUniform
 import all FlatteningBorderRank.Algebra.CapVariance
 import all FlatteningBorderRank.Algebra.NodeExtremal
 import all FlatteningBorderRank.LocalLower
+import all FlatteningBorderRank.Algebra.CapSmall
+import all FlatteningBorderRank.CutCounting
+import all FlatteningBorderRank.CutComparison
+import all FlatteningBorderRank.Algebra.CapAngles
+import all FlatteningBorderRank.Algebra.CapPair
+import all FlatteningBorderRank.Algebra.CapPairSlope
+import all FlatteningBorderRank.Algebra.CapPairExact
+import all FlatteningBorderRank.CutAttainment
+import all FlatteningBorderRank.CutDetails
+import all FlatteningBorderRank.Algebra.CapPairAngle
+import all FlatteningBorderRank.Algebra.CapPairMatrix
+import all FlatteningBorderRank.Algebra.CapPairRigid
+import all FlatteningBorderRank.Algebra.CapPairSigns
+import all FlatteningBorderRank.Algebra.CapPairStable
+import all FlatteningBorderRank.Algebra.CapPairUnique
+import all FlatteningBorderRank.Algebra.CapPairModel
+import all FlatteningBorderRank.SiteBranches
+import all FlatteningBorderRank.HalfOrder
+import all FlatteningBorderRank.Interpolation.Reduced
+import all FlatteningBorderRank.HalfRank
+import all FlatteningBorderRank.HalfApproximation
+import all FlatteningBorderRank.Algebra.CapManyUnique
+import all FlatteningBorderRank.Algebra.CapMovingNodes
+import all FlatteningBorderRank.Algebra.CapMovingPowers
+import all FlatteningBorderRank.Algebra.CapIdentification
 import all SimApprox.Basic
 import all SimApprox.Hilbert
 import all SimApprox.Obstruction
@@ -1891,6 +1917,7 @@ audit RealExample.capRows_independent
 audit RealExample.capRotContinuous
 audit RealExample.capLimitTrunc
 audit RealExample.capProfile
+audit RealExample.capProfile_subseq
 audit RealExample.capAligned_eventually
 audit RealExample.gap_eq_symGap
 
@@ -1975,6 +2002,254 @@ audit LocalLower.binary
 audit LocalLower.quadratic
 audit LocalLower.universal_bound
 audit LocalLower.he_exponents
+
+-- FlatteningBorderRank.Algebra.CapSmall
+audit RealExample.capAtom
+audit RealExample.capCorr
+audit RealExample.capCorr_target
+audit RealExample.capCorr_atom
+audit RealExample.capCorr_sub
+audit RealExample.capAtom_error
+audit RealExample.capCorr_witness
+audit RealExample.capCorr_bound
+audit RealExample.gap_weight_lower
+audit RealExample.gap_small_saturation
+
+-- FlatteningBorderRank.CutCounting
+audit LocalLower.RowChoice
+audit LocalLower.spanning_rows
+audit LocalLower.prefixSet
+audit LocalLower.PrefixRanks
+audit LocalLower.PrefixBounds
+audit LocalLower.prefixCap
+audit LocalLower.prefixCap_eq
+audit LocalLower.prefixCap_iff
+audit LocalLower.prefixCap_ends
+audit LocalLower.prefixCap_step
+audit LocalLower.residual
+audit LocalLower.residual_rank
+audit LocalLower.residual_step
+audit LocalLower.suffixSize
+audit LocalLower.suffix_step
+audit LocalLower.rowCost
+audit LocalLower.profileCost
+audit LocalLower.rowCost_bound
+audit LocalLower.profile_bound
+audit LocalLower.residual_charts
+audit LocalLower.profile_relation
+audit LocalLower.profile_count
+audit LocalLower.prefix_budget
+audit LocalLower.prefix_relation
+audit LocalLower.prefix_profile_count
+audit LocalLower.prefix_count
+audit LocalLower.counting_limit
+audit LocalLower.uniform_count
+audit LocalLower.eight_qubit_count
+
+-- FlatteningBorderRank.CutComparison
+audit LocalLower.fullCount
+audit LocalLower.cubicCount
+audit LocalLower.full_iff
+audit LocalLower.cubic_iff
+audit LocalLower.full_witness
+audit LocalLower.full_max
+audit LocalLower.full_mono
+audit LocalLower.cubic_mono
+audit LocalLower.dyadic_ratio
+audit LocalLower.dyadic_crossover
+audit LocalLower.qubit_values
+audit LocalLower.crossover
+
+-- FlatteningBorderRank.Algebra.CapAngles
+audit RealExample.capCos_mean
+audit RealExample.capCos_arg
+audit RealExample.capCos_branch
+audit RealExample.capCos_bound
+audit RealExample.capCos_signed
+
+-- FlatteningBorderRank.Algebra.CapPair
+audit RealExample.pairPhase
+audit RealExample.pairCost
+audit RealExample.pairError
+audit RealExample.pairLower
+audit RealExample.pairReach_witness
+audit RealExample.pairReach
+audit RealExample.pairUpper
+audit RealExample.pairMinimum
+audit RealExample.gap_pair_symmetry
+
+-- FlatteningBorderRank.Algebra.CapPairSlope
+audit RealExample.pairSin
+audit RealExample.pairHalf
+audit RealExample.pairSlope
+audit RealExample.pairStrict
+audit RealExample.pairAngle_stationary
+audit RealExample.pairWeight_stationary
+
+-- FlatteningBorderRank.Algebra.CapPairExact
+audit RealExample.pairCost_swap
+audit RealExample.pairCost_equal
+audit RealExample.pairWeight_max
+audit RealExample.gap_pair_saturation
+audit RealExample.pairGap
+audit RealExample.pairGap_eq
+audit RealExample.gap_pair_exact
+
+-- FlatteningBorderRank.CutAttainment
+audit LocalLower.maximal_minor
+audit LocalLower.minor_condition
+audit LocalLower.supported_maxima
+audit LocalLower.split_weight
+audit LocalLower.cubic_matching
+audit LocalLower.complement_words
+audit LocalLower.layer_selection
+audit LocalLower.one_or_zero
+audit LocalLower.cubicProfile
+audit LocalLower.choose_two_room
+audit LocalLower.profile_lower
+audit LocalLower.profile_upper
+audit LocalLower.balanced_profile
+audit LocalLower.balanced_values
+audit LocalLower.cubic_exact
+
+audit Pivot.Q_nonempty
+audit Pivot.sizes
+
+audit Jet.combine_weights
+
+-- FlatteningBorderRank.Algebra.CapPairAngle
+audit RealExample.pairTangent
+audit RealExample.pairRatio_antitone
+audit RealExample.pairRoot_unique
+audit RealExample.pairGap_upper
+audit RealExample.pairGap_root
+audit RealExample.gap_pair_angle
+
+-- FlatteningBorderRank.Algebra.CapPairMatrix
+audit RealExample.pairGap_matrix
+audit RealExample.gap_pair_matrix
+
+-- FlatteningBorderRank.Algebra.CapPairRigid
+audit RealExample.capCos_mean_eq
+audit RealExample.capCos_rigid
+audit RealExample.pairSharp
+
+-- FlatteningBorderRank.Algebra.CapPairSigns
+audit RealExample.pairNormalize
+audit RealExample.pairReverse
+audit RealExample.pairOrient
+audit RealExample.pairAligned
+
+-- FlatteningBorderRank.Algebra.CapPairStable
+audit RealExample.pairMoment
+audit RealExample.pairMoment_factor
+audit RealExample.pairMoment_weighted
+audit RealExample.pairMoment_rotate
+audit RealExample.pairStable
+
+-- FlatteningBorderRank.Algebra.CapPairUnique
+audit RealExample.pairTest
+audit RealExample.pairTest_value
+audit RealExample.pairTest_zero
+audit RealExample.pairTest_detect
+audit RealExample.pairTest_lines
+audit RealExample.pairTest_weights
+audit RealExample.pairUnique
+audit RealExample.pairRotate_unique
+
+-- FlatteningBorderRank.Algebra.CapPairModel
+audit RealExample.pairPhase_ne
+audit RealExample.pairFrame
+audit RealExample.pairFrame_exists
+audit RealExample.pairModel
+audit RealExample.gap_pair_model
+audit RealExample.gap_pair_classification
+audit RealExample.gap_pair_representations
+audit RealExample.gap_pair_unique
+
+-- FlatteningBorderRank.Interpolation.Combine
+audit rank_orbits_by
+
+-- FlatteningBorderRank.Interpolation.Ordinary
+audit Presentation.ordinaryComplexBy
+audit Presentation.ordinaryRealBy
+
+-- FlatteningBorderRank.CutCounting
+audit LocalLower.eight_qubit_profile
+
+-- FlatteningBorderRank.SiteBranches
+audit SiteSystem.split_sharp
+audit SiteSystem.split_two
+audit SiteSystem.split_three
+audit SiteSystem.split_dim
+
+-- FlatteningBorderRank.HalfOrder
+audit count_half
+audit halfOrderK
+audit halfOrderK_double
+audit halfOrderK_pos
+audit halfOrderK_cost
+audit orderK_le_half
+audit support_le_halfOrderK
+
+-- FlatteningBorderRank.Interpolation.Reduced
+audit large_pair_directions
+audit pair_directions
+audit pair_directions_scaled
+audit scaled_budget_superadd
+
+-- FlatteningBorderRank.HalfRank
+audit Charge
+audit Charge.full
+audit Charge.directions
+audit Charge.scaled
+audit InterpolateBy
+audit SiteSystem.Fits
+audit SiteSystem.fits_full
+audit SiteSystem.fits_step
+audit SiteSystem.fits_scaled
+audit SiteSystem.fits_half
+audit half_order_by
+audit half_order_complex
+audit half_order_real
+
+-- FlatteningBorderRank.HalfApproximation
+audit HalfApproximationClaim
+audit half_simultaneous_product_bounds
+
+-- FlatteningBorderRank.Algebra.CapManyUnique
+audit RealExample.manyTest_value
+audit RealExample.manyTest_pick
+audit RealExample.manyTest_cover
+audit RealExample.manyTest_matching
+audit RealExample.manyTest_lines
+audit RealExample.manyTest_weights
+audit RealExample.manyUnique
+
+-- FlatteningBorderRank.Algebra.CapMovingNodes
+audit RealExample.capNodeMap
+audit RealExample.capNodeMap_zero
+audit RealExample.capNodeMap_analytic
+audit RealExample.capNodeMap_deriv
+audit RealExample.capMovingNodes
+audit RealExample.capNodeWeight
+audit RealExample.capNodeWeight_self
+audit RealExample.capNodeWeight_cont
+audit RealExample.capNodeMap_swap
+audit RealExample.capNodeMap_moment
+
+-- FlatteningBorderRank.Algebra.CapMovingPowers
+audit RealExample.capRay_square
+audit RealExample.capPowWeight
+audit RealExample.capPowWeight_entry
+audit RealExample.capNodeMap_parameter
+audit RealExample.capMovingPowers
+audit RealExample.capMovingFactors
+
+-- FlatteningBorderRank.Algebra.CapIdentification
+audit RealExample.capMinimum_slopes
+audit RealExample.capMinimum_many
+audit RealExample.capMinimum_unique
 
 -- Output for comparing the audit list with the compiled source declarations.
 -- Recover source locations from the elaborated modules. Structure
