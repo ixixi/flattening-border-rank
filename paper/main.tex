@@ -46,11 +46,12 @@
 \setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
 \setlength{\intextsep}{14pt plus 2pt minus 2pt}
 \newcommand{\rbr}{\underline{R}_{\RR}}
-\newcommand{\PaperTitle}{Sharp Real Approximation of a Complex Rank-Two Tensor Family via Chebyshev and Jacobi Nodes}
+\newcommand{\PaperTitle}{Extremal Interpolation Nodes and Symmetry in Coefficient-Constrained Real Approximation of a Complex Rank-Two Tensor Family}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries\fontsize{16}{20}\selectfont
-  Sharp Real Approximation of a Complex Rank-Two\\
-  Tensor Family via Chebyshev and Jacobi Nodes}
+  Extremal Interpolation Nodes and Symmetry in\\
+  Coefficient-Constrained Real Approximation of a\\
+  Complex Rank-Two Tensor Family}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Preprint \enspace$\cdot$\enspace 28 December 2026}
 
@@ -58,44 +59,52 @@
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-We approximate $T_d(c)=\Real(c(e_0+\ii e_1)^{\otimes d})$, $c\ne0$, $d\ge2$,
-by sums of $k$ real products with independent factors in each slot.
-The infimum of the squared relative Frobenius error is
-$\Pr\{\mathrm{Bin}(d-1,1/2)\ge k\}$. For $1\le k<d$ the nearest tensors
-in the closure form a $(d-1)$-torus. Its $d$ symmetric members solve
-a Bombieri distance problem for binary forms with a multiple real root.
+For $T_d(c)=\Real(c(e_0+\ii e_1)^{\otimes d})$, $d\ge1$, $c\ne0$, the infimum
+of the squared relative Frobenius error with $k$ real products is
+$\Pr\{\mathrm{Bin}(d-1,1/2)\ge k\}$. For $2\le k<d$ it is unattained,
+and every coefficient diverges in magnitude along minimizing sequences
+with unit factors.
 
-For $2\le k<d$ the infimum is unattained. With unit factors every
-coefficient diverges in magnitude along any minimizing sequence. Capping each coefficient at
-$A|c|$ in absolute value raises the infimum of the \emph{unnormalized}
-squared error by
-$|c|^2\binom d{k+1}V_k t^2+O(t^4)$ for $t=A^{-1/(k-1)}$ as
-$A\to\infty$ with $d,k,c$ fixed. The same estimate holds for
-signed symmetric powers.
+In this range we require unit factors and bound each coefficient
+in absolute value by $A|c|$.
+For every finite $A>A_0(d,k)$ and every $c\ne0$, a sum of signed
+symmetric powers minimizes the error among all sums of $k$ real
+products obeying the cap. All minimizing
+decompositions agree up to slot rotations of total phase one, factor
+signs and permutations. The minimizing tensors form a $(d-1)$-torus
+with exactly $d$ symmetric points. Precisely $k-2$ coefficients attain
+the bound for $k\ge3$, and both do for $k=2$.
 
-Interpolation determines $V_k$. For capped sums whose excess is
-asymptotic to the minimum, it gives the limiting fraction of the cap
-used by each term after relabeling. For $k\ge3$ this fraction is one
-at every interior node.
-For odd $k$ the nodes are scaled Chebyshev extrema and the fraction
-at each endpoint is one half. For even $k\ge4$ a reflected pair of Jacobi
-polynomials gives the interior nodes before scaling. The limiting
-fraction at each endpoint is then
-$a_{k-1}<1/2$, with $1/2-a_{k-1}\sim 8/(\pi^2(k-1)^3)$ as even $k$ grows.
+With $t=A^{-1/(k-1)}$, the increase in squared error divided by $|c|^2$
+is analytic in $t^2$ near zero. We compute its first two coefficients,
+giving $\binom d{k+1}V_k t^2+B t^4+O(t^6)$. The same $V_k$ solves an
+independent extremal problem. We maximize the least absolute derivative at a root among
+monic polynomials of degree $k\ge2$ with real roots $y_j$ satisfying
+$\sum_j y_j^2=1$. The unique optimal root set comes from Chebyshev extrema
+for odd $k$ and a reflected pair of Jacobi polynomials with the endpoints
+adjoined for even $k\ge4$. For $k=2$ the roots are $\pm1/\sqrt2$.
 \end{abstract}
 
-\section{How many terms and how large a coefficient?}\label{sec:intro}
+\section{Real products, bounded coefficients and optimal nodes}\label{sec:intro}
 
-Two complex products represent
+Can the best approximation to a symmetric tensor be chosen symmetric
+when we bound the size of each term? Consider the family
 \[
  T_d(c)=\Real(c\,v^{\otimes d}),\qquad v=e_0+\ii e_1,\quad c\in\CC.
 \]
-For $d=100$ and $c\ne0$ the minimum number of real products
-giving relative Frobenius error at most $10\%$ is $62$.
-Even with a fixed number of terms the question of size remains.
-To approach the best possible error one may have to let
-\emph{every} coefficient grow without bound. We ask how fast they
-must grow and in what proportions.
+Two complex products suffice. For $d=100$ and $c\ne0$, the least
+number of real products for relative Frobenius error at most $10\%$ is $62$.
+For $c\ne0$ and $2\le k<d$, approaching the infimum with $k$ real
+products requires cancellation among large terms. With a bound on
+their size, which factors should we choose and which terms should
+reach the bound?
+
+For this family we obtain all the optimal decompositions once the
+bound is sufficiently large. The proof turns on a choice of real
+interpolation nodes. The same nodes that describe the limit give
+the multipliers needed to determine the exact optimizer at a finite
+bound. Theorems~\ref{thm:cap} and~\ref{thm:extremal} state the two
+results.
 
 Use the coordinate basis $e_0,e_1$ of $\RR^2$ and let $d\ge1$.
 For an array $X$ over $\FF=\RR$ or
@@ -109,7 +118,7 @@ row index and the other slots into a column index.
 
 \smallhead{The number of terms}
 For integers $k\ge0$ put $B_{d,k}=\sum_{j=k}^{d-1}\binom{d-1}{j}$,
-with empty tail zero. We impose no symmetry on the products.
+with empty tail zero. We allow independent factors in each slot.
 
 \begin{theorem}[Real approximation]\label{thm:real}
 For $d\ge1$, $c\in\CC$ and every integer $k\ge0$,
@@ -169,8 +178,7 @@ Thus for $F=G$ or $G^{\rm sym}$,
 \]
 \end{theorem}
 
-The estimate gives no numerical starting cap or uniformity as
-$d$ or $k$ varies. Halving a small allowed excess multiplies the
+Halving a small allowed excess multiplies the
 least necessary cap by a factor tending to $2^{(k-1)/2}$
 (Corollary~\ref{cor:budget}).
 
@@ -198,7 +206,7 @@ integral equation in Theorem~\ref{thm:even}. As $n$ tends to infinity
 through odd integers, $n^3(1/2-a_n)\to8/\pi^2$.
 \end{theorem}
 
-For odd $k$ the optimal nodes are scaled Chebyshev extrema.
+For odd $k\ge3$ the optimal nodes are scaled Chebyshev extrema.
 For even $k\ge4$ we move the interior nodes to the roots of two
 reflected Jacobi polynomials before scaling. The condition determining
 their parameter $a_n$ makes the integral of the nodal polynomial
@@ -206,6 +214,61 @@ between the endpoints vanish. This single equation also gives a way
 to compute the leading constant without finding the nodes
 (Section~\ref{sec:values}). The large-$n$ statement concerns the
 resulting fractions, separately from the fixed-$k$ limit in $A$.
+
+\smallhead{Exact minimizers under a finite bound}
+Let $\mathcal T$ be the group of slot rotations
+$q=(q_1,\ldots,q_d)\in(S^1)^d$ with $\prod_i q_i=1$. Here we
+identify $\RR^2$ with $\CC$ and rotate by complex multiplication.
+These rotations fix $T_d(c)$. Changing a factor's sign also requires
+changing the sign of its coefficient.
+
+\begin{theorem}[Finite coefficient bounds]\label{thm:cap}
+Let $2\le k<d$, $n=k-1$ and $t=A^{-1/n}$. There is a finite
+$A_0(d,k)$ such that for every $A>A_0(d,k)$ and every $c\ne0$ the
+following hold.
+\begin{enumerate}
+\item The two minima coincide. There are real analytic functions
+$F,R$ near zero, depending only on $d,k$, such that
+\[
+ G(A)=G^{\rm sym}(A)=F(t^2),\qquad
+ F(s)=\binom d{k+1}V_k s+B s^2+s^3R(s).
+\]
+Formula~\eqref{eq:quartic} gives $B$. The remainder in $t$ is
+$O_{d,k}(t^6)$ uniformly in $c$.
+\item All minimizing decompositions arise from one signed power
+sum by the action of $\mathcal T$, factor sign changes and term
+permutations. Ordering the terms by the decreasing nodes of
+Theorem~\ref{thm:branch}, we find that exactly the $k-2$ interior coefficients
+reach the cap for $k\ge3$. For $k=2$ both reach it.
+\item The minimizing tensors form one orbit homeomorphic to
+$(S^1)^{d-1}$, with exactly $d$ symmetric points. Each minimizing tensor has a unique
+decomposition of the form~\eqref{eq:gap} obeying the bound, up to
+signs and permutations.
+\end{enumerate}
+\end{theorem}
+
+For example, $d=3$, $k=2$ gives
+$G(A)=1/(2A^2)+1/(4A^4)+O(A^{-6})$.
+The proof gives no effective starting cap. The threshold may vary
+with both the order and the number of terms.
+
+\smallhead{An extremal problem on the real line}
+The nodes admit a formulation that requires no tensor parameters
+and imposes no centering, ordering or distinctness.
+
+\begin{theorem}[Least nodal derivative]\label{thm:extremal}
+Let $k\ge2$ and $\omega_y(X)=\prod_{j=0}^{k-1}(X-y_j)$ for
+$y\in\RR^k$. Then
+\[
+ \max_{\sum_j y_j^2=1}\min_j|\omega_y'(y_j)|
+       =(\sqrt{V_k})^{-(k-1)}.
+\]
+All maximizers are permutations of $y^*/\sqrt{V_k}$. In particular,
+every maximizer is centered. To obtain the maximizing nodes,
+normalize the pair $(1,-1)$ for $k=2$, the Chebyshev extrema in
+Theorem~\ref{thm:odd} for odd $k\ge3$, or the roots of the balanced
+Jacobi product with endpoints in Theorem~\ref{thm:even} for even $k\ge4$.
+\end{theorem}
 
 \subsection{Relation to earlier results}\label{sec:related}
 
@@ -232,6 +295,25 @@ For $d=3$, nonattainment at $k=2$ for $c\ne0$ follows already from the
 theorem of de Silva and Lim on real $2\times2\times2$ tensors of rank
 three \cite[Theorem~8.1]{dsl}.
 
+\smallhead{Symmetry of a closest tensor}
+For one term see Friedland \cite{friedone}. For $d\ge3$ and
+$2\le k\le N(m,d)$ in their notation, Friedland and Stawiska
+\cite[Theorem~8.2]{fs} obtain a unique symmetric best approximation
+of border rank at most $k$ on an open semialgebraic set of real
+symmetric tensors of local dimension $m$. Our nearest set in the
+real closure is a torus. Theorem~\ref{thm:cap} concerns a separate
+constraint on each term and also identifies all minimizing
+decompositions.
+
+\smallhead{Extremal roots}
+Schur's discriminant problem, as stated by Popoviciu
+\cite[Theorem~XIII, p.~84]{pop}, also bounds the sum of squares of
+the roots by one. It maximizes the discriminant and leads to scaled
+Hermite zeros. We maximize the \emph{least} absolute derivative at
+a root. For divided differences on an interval, Rogers
+\cite[Theorem~3]{rogers} minimizes the sum of the absolute reciprocal
+derivatives. Section~\ref{sec:odd} compares the resulting grids.
+
 \smallhead{Distance and critical points}
 Ottaviani and Tocino \cite[Theorem~1.1]{ot} relate critical rank-$k$
 tensors of complex binary forms to the span of critical rank-one
@@ -247,7 +329,7 @@ Raffalli \cite[Fact~8.1]{raff} computes the Bombieri distance of
 $\Real((x+\ii y)^d)$ to the real discriminant. Kozhasov, Mourrain
 and Parusi\'nski \cite[Propositions~3.2--3.3]{kmp} give projection
 formulas for higher discriminants and osculating varieties.
-Their Theorem~5.3 proves extremality of the Chebyshev form for
+For $d\ge3$ their Theorem~5.3 proves extremality of the Chebyshev form for
 distance to the ordinary real discriminant among real-rooted binary
 forms of the same Bombieri--Weyl norm.
 Corollary~\ref{cor:bombieri} evaluates the distance for this family
@@ -276,21 +358,29 @@ tensor to vary.
 
 \subsection{Proof strategy}\label{sec:guide}
 
-Splitting off one term by contraction gives Pascal's recurrence
-for the error. Equality fixes one line per slot
-(Sections~\ref{sec:real}--\ref{sec:nearest}).
-Section~\ref{sec:accuracy} converts the error to a term count.
+A perpendicular contraction removes one product and gives Pascal's
+recurrence for the squared error. Equality determines one line per
+slot (Sections~\ref{sec:real}--\ref{sec:nearest}). Sections~\ref{sec:accuracy}
+and~\ref{sec:weights} quantify the number and size of the terms.
 
-For small excess the factors in each slot cluster near a line
-(Section~\ref{sec:weights}). Interpolation gives a symmetric upper
-bound (Sections~\ref{sec:nodes}--\ref{sec:upper}). For the lower
-bound we recover a single tuple of nodes from all slots and control
-the discrepancies before taking limits (Section~\ref{sec:profile}).
-A polynomial certificate proves optimality for odd $k$
-(Section~\ref{sec:odd}). A comparison with Chebyshev extrema
-gives a certificate for even $k\ge4$ (Sections~\ref{sec:even}--\ref{sec:balance}).
-Sections~\ref{sec:values}--\ref{sec:budget} evaluate the endpoint
-fractions and invert the error law.
+To study coefficient bounds, we first pass to a limit. A Vandermonde
+system gives a symmetric construction. Mixed moments recover its
+nodes from arbitrary near-optimal products
+(Sections~\ref{sec:nodes}--\ref{sec:profile}). Readers interested
+in Theorem~\ref{thm:extremal} can start at Section~\ref{sec:nodes}
+and go directly to Sections~\ref{sec:odd}--\ref{sec:values}, where
+we construct polynomial certificates of optimality.
+
+The central difficulty at a finite cap is that replacing the factors
+by their averages could violate a coefficient bound. In
+Section~\ref{sec:alignment} we preserve the low moments and dilate
+the nodes just enough to restore feasibility. The gain in squared
+error forces exact alignment. The certificates then give positive
+multipliers for an analytic family of strict minima
+(Section~\ref{sec:branch}). We classify the full orbit in
+Section~\ref{sec:orbit} and use stationarity to compute the next
+term of the minimum in Section~\ref{sec:quartic}. Finally
+Section~\ref{sec:budget} inverts the leading error law.
 
 \section{The error at every real rank}\label{sec:real}
 
@@ -727,7 +817,7 @@ at $61$ and $62$. The complex rank of the same target is two.
 
 \section{How fast must each coefficient grow?}\label{sec:weights}
 
-Throughout Sections~\ref{sec:weights}--\ref{sec:profile}
+For tensor estimates in Sections~\ref{sec:weights}--\ref{sec:profile}
 fix $c\ne0$ and $2\le k<d$.
 Use the normalization in \eqref{eq:gap}. Write $\delta=\delta(Y)$
 and $\Gamma=\binom{d-2}{k-1}\ge1$.
@@ -836,7 +926,7 @@ The first surviving cross term will come from weight $k+1$.
 \section{The interpolation problem}\label{sec:nodes}
 
 \begin{lemma}[Centered nodes]\label{lem:nodes}
-The feasible set in \eqref{eq:nodes} is nonempty, closed and convex.
+For $k\ge2$ the feasible set in \eqref{eq:nodes} is nonempty, closed and convex.
 There is a unique optimizer $y^*$, with $y^*_j=-y^*_{k-1-j}$ and
 $V_k>0$. Without the ordering constraint the optimizers are exactly
 its permutations.
@@ -854,6 +944,23 @@ is strictly convex, so the minimizer is unique. Reflection followed
 by reversal preserves feasibility and the objective, giving the stated
 symmetry. Distinctness implies positivity. Sorting any unordered
 tuple preserves the objective and permutes the constraints.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extremal}]
+Differentiating the product gives $\omega_y'(y_j)=D_j(y)$ even
+with coincident nodes, which make the minimum zero. At $y^*$ some
+$|D_j|=1$, since otherwise a small contraction of the tuple would
+preserve feasibility and improve the objective.
+
+Let $r=\sqrt{V_k}$. If a unit tuple $y$ has minimum at least
+$r^{-(k-1)}$, then $z=ry$ satisfies all derivative bounds in
+\eqref{eq:nodes} and has squared norm $V_k$. Subtracting its mean
+$m$ preserves all differences and reduces the squared norm to
+$V_k-km^2$. Lemma~\ref{lem:nodes} forces $m=0$ and identifies $z$
+up to permutation. Conversely each permutation of $y^*/r$ has unit
+norm and attains the proposed value by the tight constraint.
+The explicit forms follow from Proposition~\ref{prop:small} and
+Theorems~\ref{thm:odd} and~\ref{thm:even}.
 \end{proof}
 
 \smallhead{Two moments beyond interpolation}
@@ -1786,6 +1893,665 @@ $1/2-a_n=u/[2(1+2a_n)]$ proves the second limit and completes
 Theorem~\ref{thm:profile}.
 \end{proof}
 
+\section{Exact alignment at a finite cap}\label{sec:alignment}
+
+From now through Section~\ref{sec:quartic}, fix $2\le k<d$ and put
+$n=k-1$, $M=\binom d{n+2}$, $V=V_k$ and $t=A^{-1/n}$. We use
+the normalized coordinates of \eqref{eq:expansion}. A slope is the
+ratio of the perpendicular to the parallel coordinate of a factor
+in its slot frame. In \eqref{eq:chart} that slope is $t x_{ij}$.
+
+\begin{theorem}[Alignment of the slots]\label{thm:alignment}
+For fixed $c\ne0$ and all sufficiently large $A$, every minimizing decomposition
+in \eqref{eq:gap} under the cap admits frames in which
+$x_{ij}=x_j$ for all $i$, with $\sum_j x_j=0$. In particular,
+$G(A)=G^{\rm sym}(A)$. Along any sequence of such minimizers with
+$A\to\infty$, we can pass to a subsequence, relabel and choose
+these frames so that
+\[
+ x_j\longrightarrow y_j^*,\qquad
+ b_j\longrightarrow 1/D_j(y^*),\qquad
+ \alpha_n\longrightarrow1,\qquad Y_S-\alpha_{|S|}\longrightarrow0
+ \quad(|S|\le n).
+\]
+\end{theorem}
+
+\subsection{Detecting differences between slots}
+
+Take a sequence of actual minima with $A\to\infty$. By
+Theorem~\ref{thm:coefficients}, $\delta/t^2\to MV$. Apply
+Section~\ref{sec:profile}, keeping the factors that give
+\eqref{eq:chart}. After subselection the frames converge, the
+low errors tend to zero, and $\alpha_n\to\sigma\in\{1,-1\}$.
+The common limiting tuple attains $V$, since the lower estimate
+in that section bounds its squared norm by $V$. Relabel so that
+$x_{ij}\to y_j^*$ and $b_j\to\sigma/D_j(y^*)$.
+
+For a family indexed by subsets use a bar with subscript $m$ for
+the mean over $|S|=m$. Set
+\begin{equation}\label{eq:variance}
+ \begin{aligned}
+ w^2&=\sum_S(Y_S-\overline Y_{|S|})^2,\qquad w\ge0,\\
+ \sum_S(Y_S-\alpha_{|S|})^2
+ &=w^2+\sum_{m=0}^d\binom dm(\overline Y_m-\alpha_m)^2 .
+ \end{aligned}
+\end{equation}
+The cross term vanishes on each layer. We have $w\to0$ since the
+low errors vanish and $Y_S=t^{|S|-n}M_S\to0$ above degree $n$.
+For $|S|=|S'|=m\le n$, $|M_S-M_{S'}|\le2t^{n-m}w$.
+
+Fix two different slots $i,r$, and write $\Delta_j=x_{ij}-x_{rj}$.
+We claim $\Delta_j=O(w)$. To compare terms $j\ne a$, assign each
+of the other $k-2$ terms $\ell$ to a distinct slot $f(\ell)$
+outside $\{i,r\}$ and set
+\[
+ W_q=b_q\prod_{\ell\ne j,a}
+                (x_{f(\ell),q}-x_{f(\ell),\ell}).
+\]
+Expand $\sum_q W_q\Delta_q$. Each subset of the assigned slots
+gives a bounded multiple of a moment difference obtained by adding
+$i$ or $r$ to that subset. The degrees are at most $n$, so the sum
+is $O(w)$. Only terms $j,a$ survive in the unexpanded product. Thus
+\[
+ C_a\Delta_j-D_a'\Delta_a=O(w),\qquad
+ C_a=(y_j^*-y_a^*)W_j,\qquad D_a'=(y_a^*-y_j^*)W_a .
+\]
+Both coefficients tend to $\sigma$. Include $a=j$ by setting
+$C_j=D_j'=\sigma$. Subtracting the two centering equations of
+\eqref{eq:chart} gives
+\[
+ \sum_a L_a\Delta_a=0,\qquad
+ L_a=\frac{1-t^2x_{ia}x_{ra}}
+ {(1+t^2x_{ia}^2)(1+t^2x_{ra}^2)}\longrightarrow1.
+\]
+After multiplication by $L_a/D_a'$ and summation, the coefficient
+of $\Delta_j$ tends to $k$, proving the claim. For $k=2$ the
+isolating product is empty and the same argument applies.
+
+\subsection{Preserving the low moments and restoring feasibility}
+
+Write $y_j=d^{-1}\sum_i x_{ij}$. Then $x_{ij}-y_j=O(w)$, and the
+deviations sum to zero over $i$. Averaging the expanded products
+gives
+\[
+ \overline M_m=\sum_j b_j y_j^m+O(w^2),\qquad
+ \prod_i(1+t^2x_{ij}^2)=(1+t^2 y_j^2)^d+O(w^2).
+\]
+Indeed, in a product on a nonempty $S$ the linear part of the first
+expansion for term $j$ is $b_j y_j^{m-1}\sum_{i\in S}(x_{ij}-y_j)$.
+Each slot occurs equally often. The linear part of the second
+expansion is again a constant times the sum of the deviations.
+All remaining nonconstant terms contain at least two deviations.
+
+Replacing products by their means to this precision alone would
+leave negative powers of $t$ in the lowest layers. Figure~\ref{fig:repair}
+shows where we need exact interpolation and where an estimate suffices.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[chart]
+\node[plate,minimum width=36mm] (old) at (0,0) {slot slopes $t x_{ij}$\\scaled weights $b_j$};
+\node[plate,minimum width=38mm] (avg) at (5,0) {means $y_j$\\moments $\overline M_m$};
+\node[block,minimum width=42mm] (new) at (10.4,0) {common slopes $t Z_j$\\scaled weights $B_j$};
+\draw[flowarrow] (old) -- node[above,font=\footnotesize] {average} (avg);
+\draw[flowarrow] (avg) -- node[above,font=\footnotesize] {dilate} (new);
+\node[plate,minimum width=58mm] (low) at (1.1,-1.82)
+ {$0\le m\le n$\\$Y'_m=\overline Y_m$};
+\node[probe,minimum width=58mm] (high) at (9.6,-1.82)
+ {$n<m\le d$\\$Y'_m=\overline Y_m+O(t^{m-n}w^2)$};
+\draw[flowarrow] (new.south) -- ++(0,-.28) -| (low.north);
+\draw[flowarrow] (new.south) -- ++(0,-.28) -| (high.north);
+\node[mute] at (5.36,-1.82) {layer means};
+\end{tikzpicture}
+\caption{From arbitrary capped products to feasible symmetric powers
+along a convergent subsequence of minimizers. The second arrow
+dilates the nodes and recomputes the weights by \eqref{eq:dilate}.
+The solid box shows exact agreement of layer means. Each change
+in the dashed box carries a factor of $t$. These changes cost
+$O(t w^2)$ against a saving of $w^2$ in \eqref{eq:variance}.}
+\label{fig:repair}
+\end{figure}
+
+Let $\ell_{jm}(y)$ be $[X^m]L_j$ for the Lagrange basis at $y$.
+The nodes are eventually distinct. For $\rho>0$ set
+\begin{equation}\label{eq:dilate}
+ N_j(\rho)=\sum_{m=0}^n\overline M_m\,\ell_{jm}(y)\rho^{n-m},
+ \qquad B_j=\rho^{-n}N_j(\rho),\qquad Z_j=\rho y_j .
+\end{equation}
+Interpolation gives $\sum_j B_j Z_j^m=\overline M_m$ for $m\le n$
+since $\sum_j y_j^m\ell_{jr}=\ind_{m=r}$. Boundedness of the
+$\ell_{jr}$ near $y^*$ gives $N_j(1)=b_j+O(w^2)$. For some $K\ge0$,
+the squared normalization estimate and the original cap imply
+\[
+ P_j(1)\le1+K w^2,\qquad P_j(\rho)=N_j(\rho)^2(1+t^2\rho^2 y_j^2)^d.
+\]
+Choose $\rho=1+(K+1)w^2$. We claim
+$P_j(\rho)-P_j(1)=w^2 o(1)$. For every fixed positive integer $p$,
+$\rho^p-1=(K+1)w^2\sum_{\ell=0}^{p-1}\rho^\ell$. In $N_j$ these
+differences occur only with $\overline M_m\to0$ for $m<n$.
+In the other factor every such difference comes with $t^2$.
+The claim follows by boundedness, including indices where $w=0$.
+Eventually $P_j(\rho)\le\rho\le\rho^{2n}$. Dividing by $\rho^{2n}$
+gives the required squared cap. Moreover $B_j=b_j+O(w^2)$ and
+$Z_j=y_j+O(w^2)$.
+
+Choose a common frame $u$ with $z(u)^d=\prod_i z(u_i)$, preserving
+the $\alpha_m$. Take powers of $(u+t Z_j u^\perp)/\sqrt{1+t^2 Z_j^2}$
+with signed coefficients $A|c|B_j(1+t^2 Z_j^2)^{d/2}$.
+Their sum has normalized coordinates $Y'_m=t^{m-n}\sum_j B_j Z_j^m$.
+Through degree $n$ these equal $\overline Y_m$. For $m>n$ the
+change from $\overline Y_m$ is $O(t^{m-n}w^2)$ by the averaged
+moment estimate. The high means and target values are bounded.
+Equation~\eqref{eq:variance} now bounds the change in excess by
+$-w^2+O(tw^2)$. Minimality forces $w=0$ eventually. Our bound on
+$\Delta_j$ yields exact equality across slots, and the feasible
+powers attain the same minimum.
+
+\subsection{Centering the common slopes}
+
+To finish the proof of Theorem~\ref{thm:alignment}, we change frames
+so the common scaled slopes have arithmetic mean zero in place of
+the centering condition in \eqref{eq:chart}. Rotating all frames
+by the direction of $(1,ta)$ replaces $x_j$ by
+\[
+ x'_j=\frac{x_j-a}{1+t^2a x_j}.
+\]
+On $[-1,1]$ the denominators are eventually positive. The sum of
+the new slopes tends to $k$ at $-1$ and to $-k$ at $1$. Choose a
+zero of that sum. Then $a$ is a weighted mean of the $x_j$ with
+weights $(1+t^2a x_j)^{-1}\to1$, so $a\to0$. Each $b_j$ acquires
+a factor $((1+t^2a x_j)/\sqrt{1+t^2a^2})^d\to1$.
+If $\sigma=-1$, reverse one frame. This changes the signs of
+all $b_j$ and $\alpha_m$ and preserves the slopes. The low errors
+still tend to zero. Indeed the old coordinates converge to the
+truncation, the additional rotation tends to the identity and a
+frame reversal only negates all coordinates. This proves the
+subsequence assertion. Exceptions to alignment or to equality of
+the minima at arbitrarily large caps would give a sequence
+contradicting the same argument. \hfill$\square$
+
+\section{The analytic family of optimal decompositions}\label{sec:branch}
+
+Once the slopes agree, do the nodes and weights have any remaining
+freedom? We will use as coordinates the errors on the low layers.
+This removes the negative powers of $t$ from the optimization problem.
+
+\begin{theorem}[Common parameters]\label{thm:branch}
+There are functions $y,b$ with values in $\RR^k$ and a scalar
+function $F$, all real analytic near zero and depending only on
+$d,k$, such that
+\[
+ y(0)=y^*,\qquad b_j(0)=1/D_j(y^*),\qquad F(0)=0 .
+\]
+For all sufficiently large $A$, uniformly for $c\ne0$, put $s=t^2$.
+Then $G(A)=G^{\rm sym}(A)=F(s)$. In every optimal decomposition,
+after relabeling, one can choose frames with $\alpha_n=1$ in which
+the slopes are $t y_j(s)$ in every slot and the scaled signed weights
+in \eqref{eq:chart} are $b_j(s)$. The nodes are strictly decreasing,
+\[
+ y_{n-j}(s)=-y_j(s),\qquad b_{n-j}(s)=(-1)^n b_j(s).
+\]
+Exactly the indices $0<j<n$ attain the cap if $k\ge3$.
+Both indices attain it if $k=2$.
+\end{theorem}
+
+\subsection{Regular coordinates}
+
+Use $p=\alpha_{n+1}$ as phase coordinate, taking
+$\alpha_n=\sqrt{1-p^2}$ and $\alpha_{m+2}=-\alpha_m$.
+For any such pair we can take a common frame with
+$z(u)^d=(\alpha_n-\ii p)|c|/(c\,\ii^n)$.
+Let $x=(y,v)$ with $v=(\epsilon_0,\ldots,\epsilon_n,p)$,
+where $y$ is initially centered. Work near $x_*=(y^*,0)$ and
+$t=0$. Write $f_m=\alpha_m+\epsilon_m$ for $m\le n$. Prescribing
+$Y_m=f_m$ on these layers is equivalent, for $t\ne0$, to
+\begin{equation}\label{eq:regular}
+ b_j=\sum_{m=0}^n t^{n-m} f_m\ell_{jm}(y)
+      =\frac{f_n}{D_j(y)}+t r_j .
+\end{equation}
+Indeed, the required moments $\sum_j b_j y_j^m=t^{n-m}f_m$
+determine $b$ by interpolation. The functions $\ell_{jm}$ are
+analytic here, being polynomial coefficients divided by nonzero
+node differences. Thus $b_j$ and $r_j$ are analytic. Centering and
+\eqref{eq:moments} make $Y_m=t^2 H_m$ on every higher layer, with
+\[
+ H_{n+1}=\sum_j r_j y_j^{n+1},\qquad
+ H_m=t^{m-n-2}\sum_j b_j y_j^m\quad(m\ge n+2).
+\]
+The squared cap constraints and the excess become
+\[
+ \begin{aligned}
+ g_j(t,x)&=\tfrac12\big(1-b_j^2(1+t^2 y_j^2)^d\big)\ge0,\\
+ \delta&=Q(v)+t^2 L(t,x),\\
+ Q(v)&=\sum_{m=0}^n\binom dm\epsilon_m^2+\binom{d-1}n p^2,\\
+ L(t,x)&=\sum_{m=n+1}^d\binom dm(t^2 H_m^2-2\alpha_m H_m).
+ \end{aligned}
+\]
+The cost identity is \eqref{eq:expansion}. Conversely, for $t>0$
+every such feasible point gives a power sum by the common-frame
+construction of Section~\ref{sec:alignment}, using slopes $t y_j$
+and weights from \eqref{eq:regular}. The aligned minimizers in
+Theorem~\ref{thm:alignment} yield these coordinates along the
+stated subsequence, with $\epsilon_m$ read off from any word of
+weight $m\le n$.
+
+To allow arbitrary node variations, in all interpolation, layer
+and constraint formulas replace $y$ by
+$y-k^{-1}(\sum_j y_j)\ind$, where $\ind$ is the all-ones vector.
+Add $M(\sum_j y_j)^2/k$ to $L$. Removing the mean preserves the
+constraints and strictly reduces the extended cost for $t\ne0$
+if the mean was nonzero. With $v=0$, \eqref{eq:moments} gives
+$H_{n+2}$ at $t=0$ as half the squared norm of the centered nodes.
+Since $\alpha_{n+1}=0$ and $\alpha_{n+2}=-1$, we have
+\[
+ L(0,y,0)=M\sum_j y_j^2,\qquad
+ g_j(0,y,0)=\tfrac12(1-D_j(y)^{-2}).
+\]
+
+\subsection{Which constraints determine the minimum?}
+
+At $x_*$ the tight constraints are exactly the interior ones for
+$k\ge3$. For $k=2$ both are tight and their node derivatives agree.
+Use the relaxed inequalities $\Gamma\ge0$, where
+\begin{equation}\label{eq:reduced}
+ \Gamma=(g_j)_{0<j<n}\quad(k\ge3),\qquad
+ \Gamma=(g_0+g_1)\quad(k=2).
+\end{equation}
+We recover the omitted inequalities by continuity and reflection.
+
+At a tight index $i$ the node differential at $(0,x_*)$ is
+\[
+ A_i h=\sum_{j\ne i}\frac{h_i-h_j}{y_i^*-y_j^*}.
+\]
+Indeed, $\tfrac12(1-u^{-2})\le\log|u|$ for nonzero $u$ by
+$\log v\le v-1$ at $v=u^{-2}$. Equality holds at $|u|=1$.
+The supporting inequality in Lemma~\ref{lem:slope} gives
+$g_i(0,y^*+h,0)\le A_i h$ for small $h$, with equality at zero.
+Differentiability proves the formula.
+
+We need multipliers $\eta_i$ positive exactly at the tight indices
+and zero elsewhere such that
+\begin{equation}\label{eq:mult}
+ \sum_i\eta_i A_i h=\sum_i s_i(y^*,\eta)h_i=2M y^*\cdot h .
+\end{equation}
+Here the displayed expression for $A_i$ may be used at every
+index. The certificates in Sections~\ref{sec:odd} and~\ref{sec:balance}
+give this identity after multiplying the certificate by $2M/\rho$
+in the notation of Lemma~\ref{lem:slope}. For even $k\ge4$,
+strict positivity in the interior follows from the alternating
+signs in \eqref{eq:jacmu}. For odd $k>3$ the Chebyshev multipliers
+are strictly positive there because
+$\sin(i\pi/n)\ge\sin(\pi/n)>2/n$, by the strict chord bound on
+$(0,\pi/2)$. For $k=3$ take $(0,2M,0)$, and for $k=2$ take
+$(M/2,M/2)$, using Proposition~\ref{prop:small}.
+
+Let $\mu_*$ be the positive vector for \eqref{eq:reduced} obtained
+by retaining the interior multipliers, or the single multiplier
+$M/2$ for the sum when $k=2$. Set
+$\mathcal L(t,x,\mu)=L(t,x)-\mu\cdot\Gamma(t,x)$.
+By \eqref{eq:mult} and the supporting inequalities,
+\[
+ \mathcal L(0,(y^*+h,0),\mu_*)-\mathcal L(0,x_*,\mu_*)
+ \ge M\norm h^2 .
+\]
+Taking first and second derivatives along lines shows that the
+node gradient vanishes and the node Hessian is positive definite.
+
+The node differentials of $\Gamma$ are independent. Indeed,
+extend the coefficients of a vanishing linear combination to
+$\beta_i$ by zeros at the endpoints or, when $k=2$, by copying
+the coefficient of the sum to both indices. Then
+$s_i(y^*,\beta)=0$ for every $i$. Interpolate
+$P(y_i^*)=\beta_i D_i(y^*)$ in degree at most $n$. The derivative
+identity following Lemma~\ref{lem:slope} gives $P'(y_i^*)=0$
+for every $i$, so $P$ is constant. For $k\ge3$ its endpoint
+values are zero. For $k=2$ they are opposites. In either case
+$P=0$ and all coefficients vanish.
+
+\subsection{Stationarity and strict comparison}
+
+Solve the analytic equations
+\begin{equation}\label{eq:branch}
+ \Gamma=0,\qquad D_y\mathcal L=0,\qquad
+ D_v Q+t^2D_v\mathcal L=0
+\end{equation}
+near $(0,x_*,\mu_*)$. For a vector $(u,w,\beta)$ in the kernel
+of the derivative with respect to $(y,v,\mu)$, the last equation
+forces $w=0$ by positive definiteness of $D^2 Q$. The first gives
+$D_y\Gamma\,u=0$. Test the second against $u$ to get
+$D_y^2\mathcal L[u,u]=0$ and hence $u=0$. Row independence then
+gives $\beta=0$. This square derivative is invertible. Applying
+the analytic inverse function theorem with $t$ kept as a first
+coordinate gives an analytic solution $(x(t),\mu(t))$ through
+$(x_*,\mu_*)$. The multipliers remain positive.
+
+To compare with all nearby feasible points, consider
+\[
+ J(t,x)=Q(v)+t^2\mathcal L(t,x,\mu(t)).
+\]
+Its $x$-Hessian is positive definite for small $t\ne0$ in a
+fixed neighborhood of $x_*$. To see the uniformity, take any
+unit direction. If it has a nonzero $v$ component, the Hessian
+of $J$ in that direction is positive already at $(0,x_*)$,
+and stays positive for nearby parameters and directions. In
+a purely nodal direction the Hessian of $\mathcal L$ is positive
+there and stays positive nearby, while the Hessian of $Q$ is
+everywhere nonnegative. Compactness of the unit sphere gives a
+common neighborhood. In a smaller ball, restrict $J$ to the segment
+from $x(t)$ to any other point. The initial derivative is zero
+by \eqref{eq:branch}, and the second derivative is positive.
+Two applications of the mean value theorem give a strict increase.
+Since $J$ bounds the cost below at every point with $\Gamma\ge0$
+and agrees with it on the branch, this proves strict minimality
+even for the relaxed problem.
+
+\subsection{Reflection and analyticity in the squared step}
+
+The branch is centered by strict comparison with its centered
+version. Each of the following changes, accompanied by $t\mapsto-t$,
+preserves the cost and the reduced equalities.
+\[
+ \begin{aligned}
+ (y,\epsilon,p)&\longmapsto
+     (y,((-1)^{n-m}\epsilon_m)_m,-p),\\
+ (y,\epsilon,p)&\longmapsto
+     ((-y_{n-j})_j,\epsilon,p).
+ \end{aligned}
+\]
+Under the first change $\alpha_m$ acquires the sign $(-1)^{n-m}$,
+so \eqref{eq:regular} leaves $b$ unchanged. Under the second,
+the low moments determine the transformed weights as
+$((-1)^n b_{n-j})_j$. Thus the first change multiplies the high
+layers by the same signs as their targets and the second preserves
+them. The constraints are unchanged or reversed, respectively.
+The identities for $L$ extend to $t=0$ by continuity.
+
+Both changes fix the base point. Strict comparison for $t$ and
+$-t$ implies that each takes $x(t)$ to $x(-t)$, since otherwise
+each would give a strictly worse point at the other parameter.
+Consequently $x(-t)=x(t)$, $p=0$, $y_j=-y_{n-j}$ and
+$\epsilon_m=0$ for $n-m$ odd. Also $b$ is even in $t$ and
+$b_j=(-1)^n b_{n-j}$. Pairing terms gives vanishing moments of
+parity opposite to $n$. For $k=2$ we now have $g_0=g_1$,
+so both vanish by \eqref{eq:reduced}. For $k\ge3$ the endpoints
+remain slack by continuity. Thus the full cap holds and the
+active indices are exactly those asserted.
+
+Keeping even powers of the convergent series gives analytic
+functions $X(s)$, $b(s)$ and $F(s)$ of $s=t^2$ for the tuple,
+weights and cost. The series converge also for small negative $s$
+by absolute convergence at $t=\sqrt{|s|}$. The node component
+$y(s)$ of $X(s)$ remains strictly decreasing.
+
+\subsection{Global optimality and the amplitude}
+
+The branch gives feasible symmetric powers with cost $F(t^2)$.
+For fixed $c\ne0$, if optimal decompositions outside its description
+existed for arbitrarily large caps, apply Theorem~\ref{thm:alignment}
+to a sequence of them. The resulting $y,\epsilon,p$ converge to
+$x_*$ since $\alpha_n\to1$ forces $p\to0$. They must eventually
+equal $X(t^2)$ by strict comparison, and \eqref{eq:regular} fixes
+the weights. This contradiction gives global identification,
+including $\alpha_n=1$ and
+$|\lambda_j|/(A|c|)=|b_j|(1+t^2 y_j^2)^{d/2}$.
+
+In fact each normalized minimum is independent of $c\ne0$ at
+every $A\ge0$, even if we use \eqref{eq:gap} for arbitrary
+$d\ge1$ and $k\ge0$. To pass from $c$ to $c'\ne0$, take
+$r\in S^1$ with $c' r^d |c|=c |c'|$. Rotate each factor and
+frame by $r$ and multiply every coefficient by $|c'|/|c|$.
+This preserves the normalized target and product coordinates,
+all coefficient inequalities and the power-sum condition. The
+inverse change uses $r^{-1}$. It preserves the slopes and scaled
+weights whenever they are defined, as well as the two phase
+coordinates and the active set. Thus the threshold obtained at
+$c=1$ works for every nonzero amplitude. This proves
+Theorem~\ref{thm:branch}. \hfill$\square$
+
+\section{The orbit and uniqueness for a fixed tensor}\label{sec:orbit}
+
+\begin{theorem}[Orbit of the power sum]\label{thm:orbit}
+For all sufficiently large $A$, uniformly for $c\ne0$, the
+minimizing tensors form the $\mathcal T$-orbit of a symmetric
+tensor. The stabilizer consists of the sign tuples of product one.
+The orbit is homeomorphic to $(S^1)^{d-1}$, with $d$ symmetric
+points. For each tensor in it, the feasible $k$-term decomposition
+with unit factors is unique up to factor signs with the corresponding
+coefficient changes and permutation of the terms.
+\end{theorem}
+
+\begin{proof}
+Identify unit vectors with their complex coordinates. Use the
+parameters $y,b$ from Theorem~\ref{thm:branch} at $s=t^2$. Take a
+common frame $z$ with $c\ii^n z^d=|c|$, and set
+\[
+ P(x)=\frac{1+\ii x}{\sqrt{1+x^2}},\qquad
+ r_j=A|c|b_j(1+t^2 y_j^2)^{d/2},\qquad
+ Y_{\rm ref}=\sum_j r_j\big(zP(t y_j)\big)^{\otimes d}.
+\]
+This is the symmetric optimizer given by the branch.
+Write $R_q$ for the action of $q\in\mathcal T$. To see that
+$R_q$ fixes the target, its coordinate against a product of
+unit vectors is computed by rotating those vectors by $q_i^{-1}$.
+In the multilinear form $\Real(c\prod_i z_i)$ these rotations
+cancel. The action preserves the norm and feasibility.
+
+For any minimizing decomposition, relabel and choose the frames
+$u_i$ from Theorem~\ref{thm:branch}. Since $\alpha_n=1$ we have
+$c\ii^n\prod_i u_i=|c|$. Hence $q_i=u_i/z$ defines a member of
+$\mathcal T$. The slopes and the definition of $b_j$ in
+\eqref{eq:chart} give
+\[
+ v_{ij}=\varepsilon_{ij}q_i zP(t y_j),\qquad
+ \lambda_j\prod_i\varepsilon_{ij}=r_j,\qquad
+ \varepsilon_{ij}=p_{ij}\sqrt{1+t^2 y_j^2}\in\{-1,1\},
+\]
+where $p_{ij}$ is the parallel coordinate in frame $u_i$.
+This proves the orbit description at the level of decompositions.
+
+\smallhead{Excluding extra stabilizers}
+Product-one sign tuples fix every tensor. Having only these
+stabilizers in $\mathcal T$ is an open condition. Indeed for
+$w\in S^1$, $w\ne1$, some positive power satisfies $|w^m-1|\ge1/2$.
+Otherwise $|w^m+1|>3/2$ for all $m$ and repeatedly doubling the
+exponent would increase $|w^m-1|$ by a factor greater than $3/2$
+at every step. If $R_q$ stabilizes a tensor and $q_i^2\ne1$, a
+power of $q$ thus stabilizes it with $|q_i^2-1|\ge1/2$ for the
+new tuple. For a convergent sequence of tensors with extra
+stabilizers we can fix the slot on a subsequence and take a
+convergent subsequence of the powered rotations by compactness.
+The limit still gives an extra stabilizer by continuity.
+
+As $A\to\infty$ with $c,z$ fixed, the low layers of $Y_{\rm ref}$
+in frame $z$ tend to the target layers and the high layers to zero
+by Section~\ref{sec:branch}. The limit is the nearest truncation
+of Theorem~\ref{thm:nearest}. Rotation by $q\in\mathcal T$ carries
+that truncation to the one in frames $q_i z$, since it preserves
+the phase. Uniqueness of the lines in the limit forces $q_i^2=1$
+for every stabilizing rotation. Openness gives the same conclusion
+for $Y_{\rm ref}$ at large caps. For amplitude $1$ take a fixed
+reference frame $z_0$. The general reference is obtained by the
+common rotation $z/z_0$ and multiplication by $|c|$, by
+Theorem~\ref{thm:branch}. Both commute with every slot rotation,
+so the threshold works simultaneously for all $c\ne0$.
+
+\smallhead{Squaring the phases}
+Now $R_qY_{\rm ref}=R_{q'}Y_{\rm ref}$ precisely when
+$q_i^2=(q_i')^2$ for every $i$. In the formula for the factors
+these residual signs can be absorbed into $\varepsilon_{ij}$
+without changing their product over $i$. This proves uniqueness
+for a fixed tensor among the feasible decompositions.
+
+The last $d-1$ squared phases determine the first. Any choice
+lifts to $\mathcal T$ by taking square roots in the last slots
+and fixing the first rotation by the product equation.
+The resulting map from $\mathcal T$ onto $(S^1)^{d-1}$ is a
+continuous surjection from a compact space to a Hausdorff space,
+hence a quotient map. The orbit map therefore descends to a
+continuous bijection from this torus onto the set of minimizing
+tensors, a homeomorphism by compactness. Slot permutations
+permute the squared phases because the reference is symmetric.
+A symmetric tensor corresponds exactly to equal squares, whose
+common value is a $d$th root of unity. This gives $d$ points.
+\end{proof}
+
+\section{The fourth-order coefficient}\label{sec:quartic}
+
+We finish Theorem~\ref{thm:cap} by computing the second coefficient
+of $F(s)$ without differentiating the optimal nodes. In addition
+to $M=\binom d{n+2}$ and $V=V_k$, put
+\[
+ N=\binom dn,\quad P=\binom d{n+4},\quad
+ h=\frac V2,\quad T_4=\sum_j(y_j^*)^4,\quad
+ E=\frac{V^2}8-\frac{T_4}4,\quad U=\frac{2MV}n,
+\]
+where a binomial coefficient above degree $d$ vanishes. Then
+\begin{equation}\label{eq:quartic}
+ \begin{aligned}
+ S&=\begin{cases}0& k=3,\\
+ (2M T_4-UV)/(k-3)& k\ne3,\end{cases}\\
+ B&=M(h^2+2E)-2P(h^2-E)+Uh+
+       \left(\frac d2-1\right)S-\frac{(MV+U)^2}{4N}.
+ \end{aligned}
+\end{equation}
+The first two terms come from the high layers at fixed parameters.
+The next two measure the change of the active bounds, and the
+last is the improvement from adjusting the low layers.
+
+\subsection{Two sums of multipliers}
+
+Let $\eta_i$ be the fixed multipliers of \eqref{eq:mult}, including
+both entries $M/2$ for $k=2$. Testing that identity on
+$u_i=y_i^*$ and on $u_i=(y_i^*)^3$ gives
+\[
+ \sum_i\eta_i=U,\qquad \sum_i\eta_i(y_i^*)^2=S .
+\]
+For the first variation $A_i u=n$. For the second, summing the
+differences of cubes divided by the differences of nodes yields
+$n(y_i^*)^2-(y_i^*)^2+V-(y_i^*)^2=(k-3)(y_i^*)^2+V$ by centering.
+When $k=3$ the only active node is zero.
+
+\subsection{Expansion at the fixed tuple}
+
+In this subsection write $y=y^*$ and $D_j=D_j(y)$. The divided
+differences of Section~\ref{sec:nodes} give
+\[
+ p_{n+4}(y)=\sum_j y_j^{n+4}/D_j=h^2-E .
+\]
+For detail, write $T_a(I)=\sum_{i\in I}y_i^a$, suppressing $I$
+on the right, and let $r=|I|$. The next two identities after
+\eqref{eq:moments} are
+\[
+ \begin{aligned}
+ 6p_{r+2}(I)&=T_1^3+3T_1T_2+2T_3,\\
+ 24p_{r+3}(I)&=T_1^4+6T_1^2T_2+3T_2^2+8T_1T_3+6T_4 .
+ \end{aligned}
+\]
+Both start at zero on the empty set. On adjoining $j$, substitute
+$T_a+y_j^a$ for $T_a$. The increments after division by $6$ and
+$24$ are $y_j p_{r+2}(I\cup\{j\})$ and
+$y_j p_{r+3}(I\cup\{j\})$, respectively, exactly as in the
+recurrence of Section~\ref{sec:nodes}. Setting $T_1=0$ on the
+full set proves the formula. Also $E$ is the fourth elementary
+symmetric sum, zero when $k<4$. Indeed the same substitutions
+in the formulas
+\[
+ \begin{aligned}
+ e_1&=T_1,\qquad 2e_2=T_1^2-T_2,\qquad
+ 6e_3=T_1^3-3T_1T_2+2T_3,\\
+ 24e_4&=T_1^4-6T_1^2 T_2+3T_2^2+8T_1T_3-6T_4
+ \end{aligned}
+\]
+give the increments $y_j e_{a-1}(I)$ of $e_a$, starting with
+$e_0=1$ and all positive degrees zero on the empty set.
+
+For the next computations let $[t^2]f$ denote the limit of
+$(f(t)-f(0))/t^2$ when it exists. At $x=x_*$ and $n\ge2$,
+\[
+ \ell_{j,n-2}=\frac{y_j^2-h}{D_j},\qquad
+ [t^2]b_j=\frac{h-y_j^2}{D_j}.
+\]
+Indeed the first vector on the right has moments
+$p_{m+2}-h p_m=\ind_{m=n-2}$ for $0\le m\le n$ by
+\eqref{eq:moments}. The second equality follows from
+\eqref{eq:regular} with $f_{n-1}=0$ and $f_{n-2}=-1$.
+For $n=1$, $b_j$ is constant here and $y_j^2=h$, so the
+second equality still holds. At every active index $D_j^2=1$,
+whence
+\[
+ [t^2]g_j=-h-(d/2-1)y_j^2 .
+\]
+We have $H_{n+2}(0,x_*)=h$ and
+$[t^2]H_{n+2}=h p_{n+2}-p_{n+4}=E$. In degree $n+4$,
+if present, $[t^2]H_{n+4}=h^2-E$. The opposite parity layers
+vanish by reflection at the fixed tuple. The two step changes in
+Section~\ref{sec:branch} give the same weights there up to signed
+reversal. Higher degrees have too many powers of $t$ to contribute.
+Using $\alpha_{n+2}=-1$ and $\alpha_{n+4}=1$ gives
+\[
+ [t^2]L(t,x_*)=M(h^2+2E)-2P(h^2-E)=:B_0 .
+\]
+
+\subsection{Motion of the minimizer}
+
+Write $D=X'(0)$ and extend $Q$ to ignore the node coordinates.
+Use $\mathcal L_*(t,x)=L(t,x)-\sum_i\eta_i g_i(t,x)$ with the
+fixed limiting multipliers. The subtracted sum vanishes along
+the branch. Divide stationarity of $J$ by $t^2$ and let $t\to0$.
+Since $DQ$ is linear, $DQ(x_*)=0$ and $\mu(t)\to\mu_*$, we get
+\[
+ D_x\mathcal L_*(0,x_*)[u]=-DQ(D)[u].
+\]
+At zero step, with nodes fixed and $p=0$, $L=MV(1+\epsilon_n)$
+and each active $g_j=(1-(1+\epsilon_n)^2)/2$. Hence the error
+component of $D_x\mathcal L_*$ is $(MV+U)\,d\epsilon_n$.
+Since the phase is identically zero on the branch,
+\[
+ D_p=0,\qquad D_{\epsilon_n}=-\frac{MV+U}{2N},\qquad
+ D_{\epsilon_m}=0\quad(m<n),\qquad Q(D)=\frac{(MV+U)^2}{4N}.
+\]
+
+Both $(t,X(t^2))$ and $(t,x_*)$ tend to $(0,x_*)$, with
+difference divided by $t^2$ tending to $(0,D)$. Continuous
+differentiability, applied along the segment joining the arguments,
+gives
+\[
+ \lim_{t\to0}\frac{\mathcal L_*(t,X(t^2))-\mathcal L_*(t,x_*)}{t^2}
+ =D_x\mathcal L_*(0,x_*)[D]=-2Q(D).
+\]
+Meanwhile $Q(X(t^2))/t^4\to Q(D)$ by homogeneity in the error
+and phase variables. Thus in
+$F(t^2)=Q(X(t^2))+t^2\mathcal L_*(t,X(t^2))$ the first coefficient
+is $MV$, and the next is
+$B_0+Uh+(d/2-1)S-Q(D)$, proving \eqref{eq:quartic}.
+Analyticity gives $F(s)=MV s+B s^2+s^3 R(s)$ with $R$ analytic
+near zero. Bounding $R$ there gives the uniform sixth-order estimate.
+Together with Theorems~\ref{thm:branch} and~\ref{thm:orbit}, this
+proves Theorem~\ref{thm:cap}.
+
+\begin{table}[htbp]
+\centering
+\caption{Coefficients of $G(A)=MV t^2+B t^4+O_{d,k}(t^6)$.
+The fourth-order correction can have either sign.}
+\label{tbl:quartic}
+\begin{tabular}{@{}ccccrr@{}}
+\toprule
+$(d,k)$ & $t$ & $V$ & $T_4$ & $MV$ & $B$\\
+\midrule
+$(3,2)$ & $A^{-1}$ & $1/2$ & $1/8$ & $1/2$ & $1/4$\\
+$(4,3)$ & $A^{-1/2}$ & $2$ & $2$ & $2$ & $7/3$\\
+$(5,4)$ & $A^{-1/3}$ & $3$ & $13/4$ & $3$ & $6$\\
+$(8,5)$ & $A^{-1/4}$ & $3\sqrt2$ & $5$ & $84\sqrt2$ & $1148/5$\\
+$(8,2)$ & $A^{-1}$ & $1/2$ & $1/8$ & $28$ & $-168$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tbl:quartic} uses Proposition~\ref{prop:small} and,
+for $k=5$, Theorem~\ref{thm:odd}. The unscaled squared nodes in
+that case are $1,1/2,0,1/2,1$, and the fourth power of the scale
+is $2$. These give $V=3\sqrt2$ and $T_4=5$.
+
 \section{The least coefficient cap for a given accuracy}\label{sec:budget}
 
 Phan, Tichavsk\'y and Cichocki \cite[(3), (4) and (36)]{phan} study
@@ -1797,10 +2563,10 @@ $\varepsilon$ in \eqref{eq:gap}, normalized by $|c|^2$.
 Section~\ref{sec:accuracy} used a tolerance on the full relative error.
 
 \begin{corollary}\label{cor:budget}
-Fix $c\ne0$ and $2\le k<d$. Take $F=G$ or $F=G^{\rm sym}$, $C=\binom d{k+1}V_k$ and $p=(k-1)/2$.
+Fix $c\ne0$ and $2\le k<d$. Take $H=G$ or $H=G^{\rm sym}$, $C=\binom d{k+1}V_k$ and $p=(k-1)/2$.
 For every $\varepsilon>0$ the least feasible cap
-$A_\varepsilon=\min\{A\ge0:F(A)\le\varepsilon\}$ exists.
-For $\varepsilon\le F(0)$ we have $F(A_\varepsilon)=\varepsilon$.
+$A_\varepsilon=\min\{A\ge0:H(A)\le\varepsilon\}$ exists.
+For $\varepsilon\le H(0)$ we have $H(A_\varepsilon)=\varepsilon$.
 As $\varepsilon\downarrow0$,
 \[
  \varepsilon^p A_\varepsilon\longrightarrow C^p,\qquad
@@ -1812,18 +2578,18 @@ Write every coefficient as $A$ times a number in $[-|c|,|c|]$.
 This gives a fixed compact parameter space for either minimum.
 Minimizing the jointly continuous objective over this compact space
 gives a continuous function of $A$.
-The feasible sets are nested, making $F$ nonincreasing.
-Also $F$ is positive and tends to zero by Corollary~\ref{cor:gap}
+The feasible sets are nested, making $H$ nonincreasing.
+Also $H$ is positive and tends to zero by Corollary~\ref{cor:gap}
 and Theorem~\ref{thm:coefficients}. Thus the feasible caps form a
 nonempty closed subset of $[0,\infty)$ and have a least element.
-For $\varepsilon\le F(0)$, the intermediate value theorem and
+For $\varepsilon\le H(0)$, the intermediate value theorem and
 minimality give equality there. Positivity and monotonicity force
 $A_\varepsilon\to\infty$. Substitute the least cap into
-$A^{1/p}F(A)\to C$ and raise to the power $p$. Taking the ratio at
+$A^{1/p}H(A)\to C$ and raise to the power $p$. Taking the ratio at
 $\varepsilon/2$ and $\varepsilon$ proves the last limit.
 \end{proof}
 
-For $d=3$, $k=2$, the formula gives $A^2G(A)\to1/2$ by
+For $d=3$, $k=2$, we have $A^2G(A)\to1/2$ by
 Proposition~\ref{prop:small}. Table~\ref{tbl:halving} shows how the
 cost of halving the excess changes with the number of terms.
 
@@ -1831,7 +2597,7 @@ cost of halving the excess changes with the number of terms.
 \centering
 \caption{Limiting multiplier of the least coefficient cap when the
 allowed excess is halved, for fixed $d>k$ and $c\ne0$. Both choices
-of $F$ give the same multiplier.}
+of $H$ give the same multiplier.}
 \label{tbl:halving}
 \smallskip
 \begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
@@ -1847,46 +2613,47 @@ $\sqrt2$ & $2$ & $2^{3/2}$ & $4$ & $32$ & $1\,024$\\
 \clearpage
 \section*{Conclusion}
 
-For $T_d(c)$ with $c\ne0$, a binomial tail gives the infimum of
-the squared relative error. A phase equation describes the nearest
-tensors in the closure for $1\le k<d$. In the range $2\le k<d$,
-meeting that error threshold requires one extra real product.
-Keeping just $k$ products and approaching the threshold forces every
-coefficient to diverge in magnitude when the factors have unit norm.
+For $c\ne0$ the binomial tail measures the error forced by the
+term count. In the nonattainment range $2\le k<d$, bounding the
+coefficients recovers a minimum. Once the bound is large enough,
+its minimizing tensors have the same torus description and the
+same number of symmetric points as the nearest tensors in the
+closure. The finite cap also selects a unique feasible decomposition
+of each minimizing tensor up to signs and permutation.
 
-The factors may vary independently across slots, yet the rescaled
-coordinates in a limiting configuration share a single set of
-interpolation nodes. Controlling the deviation from a feasible
-tuple gives both minima the same leading term with a
-remainder of $O(A^{-4/(k-1)})$. For $k\ge3$ the interior terms
-of an asymptotically optimal sequence approach the full cap in
-relative size after relabeling. At the endpoints the limiting fraction
-is one half for the Chebyshev nodes and strictly smaller for the
-Jacobi nodes. As the even term count grows, the shortfall from
-one half is asymptotic to $8/(\pi^2(k-1)^3)$. This comparison of
-limiting fractions is separate from the error law and the cost
-of halving the excess, both of which hold with $d,k,c$ fixed.
+The two stages of the proof distinguish near-optimal sums from
+exact minima. In the limit, controlling the largest reciprocal
+nodal derivative determines the leading cost and the fractions
+of the cap used by near-optimal terms. At a finite bound,
+interpolation of layer means forces the slots to agree in suitable
+frames. The strict signs in the node certificates then determine
+which weights attain the cap exactly. The resulting analytic
+dependence on $A^{-2/(k-1)}$ gives a fourth-order correction of
+either sign. Our argument gives no classification at small positive
+caps or estimate of where the large-cap description begins.
 
 \smallhead{Formalization and assistance}
-The Lean development is available at
-\begin{center}
-\url{https://github.com/ixixi/flattening-border-rank}.
-\end{center}
-Use the source revision containing this paper for the matching
-statement index \texttt{FORMALIZATION.md} and checks in
-\texttt{checks/Verify.lean}. The development uses the coordinate definitions of
-\cite{sim} and covers the error, nearest tensors, Bombieri distance,
-coefficient bounds and limits, both node constructions, endpoint
-asymptotics and the numerical tables.
+The distribution at
+\href{https://github.com/ixixi/flattening-border-rank/tree/v1.0.0}{%
+\texttt{ixixi/flattening-border-rank}, tag \texttt{v1.0.0}},
+contains this paper, the matching statement index
+\texttt{FORMALIZATION.md} and checks in \texttt{checks/Verify.lean}.
+The \href{https://github.com/ixixi/flattening-border-rank/tree/4bc465ca1108f8208f0ffa36f773b26e285945c8/FlatteningBorderRank}{%
+Lean source at commit \texttt{4bc465ca1108}} uses the coordinate
+definitions of \cite{sim}. The development covers the error and
+attainment formulas, nearest tensors, Bombieri distance, coefficient
+bounds, the extremal node problem and both node constructions,
+endpoint asymptotics, finite-cap minimizers, the analytic expansion
+and the numerical tables.
 
 AI systems contributed to proofs, literature searches, formalization,
-writing, diagrams and typesetting. AI-generated comments and three
-supplied AI-generated notes proposed the error and minimizers,
-the coefficient asymptotics with Chebyshev nodes, and the Jacobi
-construction with its endpoint asymptotic. The proofs here develop
-these proposals.
+writing, diagrams and typesetting. AI-generated comments suggested
+the independent formulation of the extremal problem. Four supplied
+AI-generated notes proposed the error and minimizers, the coefficient
+asymptotics with Chebyshev nodes, the Jacobi construction and endpoint
+asymptotic, and the finite-cap symmetry and fourth-order formula.
+The proofs here develop those proposals.
 
-\clearpage
 \begingroup
 \small
 \begin{thebibliography}{99}
@@ -1935,6 +2702,12 @@ J.~Draisma, G.~Ottaviani and A.~Tocino,
 \bibitem{friedone}
 S.~Friedland, \emph{Best rank one approximation of real symmetric tensors can be chosen symmetric}.
 \href{https://arxiv.org/abs/1110.5689v3}{arXiv:1110.5689v3} (2012).
+
+\bibitem{fs}
+S.~Friedland and M.~Stawiska,
+\emph{Best approximation on semi-algebraic sets and $k$-border rank
+approximation of symmetric tensors}.
+\href{https://arxiv.org/abs/1311.1561v1}{arXiv:1311.1561v1} (2013).
 
 \bibitem{hack2}
 W.~Hackbusch,
@@ -1987,6 +2760,11 @@ G.~Ottaviani and A.~Tocino,
 A.-H.~Phan, P.~Tichavsk\'y and A.~Cichocki,
 \emph{Error preserving correction for CPD and bounded-norm CPD}.
 \href{https://arxiv.org/abs/1709.08349v1}{arXiv:1709.08349v1} (2017).
+
+\bibitem{pop}
+T.~Popoviciu, \emph{Sur certains probl\`emes de maximum de Stieltjes}.
+\href{https://ictp.acad.ro/on-some-maximum-problems-of-stieltjes/}{Bull.
+Math. Soc. Roumaine Sci. \textbf{38} (1936), 73--96}.
 
 \bibitem{pull}
 A.~R.~Pullagurla, \emph{Real symmetric tensors of order $d$ and real

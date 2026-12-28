@@ -43,11 +43,11 @@
 \widowpenalty=8000
 \setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
 \setlength{\intextsep}{14pt plus 2pt minus 2pt}
-\newcommand{\PaperTitle}{Tensor Rank and Border Rank Bounds from All Flattenings and Local Supports}
+\newcommand{\PaperTitle}{Tensor Rank from All Flattenings and a Quadratic Border Rank Lower Bound for Qubits}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries\fontsize{18}{22}\selectfont
-  Tensor Rank and Border Rank Bounds\\
-  from All Flattenings and Local Supports}
+  Tensor Rank from All Flattenings and a\\
+  Quadratic Border Rank Lower Bound for Qubits}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Preprint \enspace$\cdot$\enspace 28 December 2026}
 
@@ -59,16 +59,18 @@ Let $X$ be a real or complex tensor of order $d\ge1$. Suppose all
 flattenings have rank at most $r\ge2$ and each one-factor flattening
 has rank at most $\ell\ge2$. Refining bounds of He and Cala, we bound
 complex border rank by $\ell^{2r-3}\binom{2r-2}{r-1}$, complexifying
-real input. One may always take $\ell=r$. For fixed $\ell$ the bound
-is exponential in $r$. Ordinary rank over the input field is at most
+real input. One may always take $\ell=r$. For fixed $\ell$ this bound
+is exponential in $r$. Every uniform bound must grow at least
+quadratically, even for qubits. For each $r\ge3$ we show that some
+tensor on $r-2$ qubits with cut ranks at most $r$ has complex border
+rank at least $(r^2-5r+12)/6$. The proof counts the coordinates of
+Hamming weight at most three.
+Ordinary rank over the input field is at most
 $(d-t+1)\ell^{t-1}\binom{2r-2}{r-1}$, where $t=\min\{d,2r-2\}$.
-In a matrix product obtained from a common minor, splitting off one
-noncommuting direction gives two products, each requiring at most
-half the original interpolation bound. Separating homogeneous degrees
+For the upper bounds we split a matrix product along one noncommuting
+direction. Each of the two resulting products requires at most half
+the original interpolation bound. Separating homogeneous degrees
 keeps conjugate pairs within the same bound over the reals.
-For unit inputs of order $d\ge2$ with separate approximations of matrix
-rank at most $r$ on each cut, we apply both bounds to one common
-approximant whose local supports lie in those of the input.
 \end{abstract}
 
 \section{From cut ranks to product counts}\label{sec:intro}
@@ -117,9 +119,31 @@ We may always take $\ell=r$. For any $\ell$, we have $K_\ell^*(r)\le(4\ell^2)^{r
 
 For example, local supports of dimension at most two give a border
 bound of $16^{r-1}$ without symmetry assumptions. The right side
-of \eqref{eq:order} is strictly below $d K_\ell^*(r)$ for $d\ge2$.
+of \eqref{eq:order} is strictly below $d K_\ell^*(r)$ for $d,r,\ell\ge2$.
 When $d\ge2r-2$ it equals $(d-2r+3)K_\ell^*(r)$. For small $d$,
 the elementary bound $\ell^{d-1}$ can be preferable.
+
+What growth in $r$ is necessary if we fix the local support
+bound $\ell$? Already with binary factors, a bound that works for
+every order must grow at least quadratically.
+
+\begin{theorem}[A lower bound for qubits]\label{thm:qubits}
+For each $r\ge3$ there exists a tensor $X$ on $d=r-2$ binary factors
+with nonnegative integer entries, zero at indices of Hamming weight
+greater than three, such that
+\[
+ \rank X_{[S]}\le r\quad(S\subseteq I),\qquad
+ \br(X_{\CC})\ge \left\lceil\frac{r^2-5r+12}{6}\right\rceil .
+\]
+Thus the lower bound applies to any uniform complex border rank
+bound under the hypotheses of Theorem~\ref{thm:main} with $\ell\ge2$.
+\end{theorem}
+
+The Hamming weight counts the ones in a binary word.
+On each cut, a total of $d+2$ rows and columns covers all possible
+nonzero entries (Section~\ref{sec:qubits}). Entries of weight at most
+three are free. We impose no restrictions on the supports of the
+approximating products.
 
 Complexification matters even at $r=2$. For $d\ge2$ the real part of
 $(e_0+\ii e_1)^{\otimes d}$ has cut ranks at most two and both real ranks
@@ -142,31 +166,30 @@ For $d\ge2$ and positive local dimensions, Cala
 $B(r)=r^{3(r-1)}r4^{r-1}$ and the complex ordinary bound
 $(d(r-1)+1)B(r)$.
 
-Write $K(r)$ for the general border bound in our previous version
-\cite[Theorem~1.1]{previous}. Since $D(r)\le4^{r-1}$, comparison of exponents gives, for $r\ge2$,
+For $r\ge2$, inserting $D(r)\le4^{r-1}$ in \eqref{eq:constant} gives
 \begin{equation}\label{eq:comparison}
- r^{r+1}K^*(r)\le B(r),\qquad
- K(r)=r^{\lfloor(r-1)/2\rfloor}K^*(r).
+ r^{r+1}K^*(r)\le B(r).
 \end{equation}
-Relative to $K(r)$ we save a factor of $25$ at $r=5$ and $10\,000$ at $r=10$.
-Table~\ref{tbl:constants} compares these formulas with the lower bounds
-in Section~\ref{sec:lower}. For binary factors the border bound is
-unchanged and \eqref{eq:order} improves the ordinary bound for $r,d\ge2$.
+The classical dimension count in Proposition~\ref{prop:dimension}
+gives a separate example. Some five-qubit tensors have all cut ranks
+at most four and complex border rank at least six. For qubits at
+$r=4$, Table~\ref{tbl:constants} gives the uniform upper bound $K_2^*(4)=640$.
 
 \begin{table}[!ht]
 \centering
-\caption{Complex border rank under a common cut bound $r$. Only the
-row for $K_2^*$ requires local supports of dimension at most two.
-The lower bounds apply to universal estimates over all formats.
-Real $r\times r\times r$ tensors witness them after complexification.}
+\caption{Bounds on complex border rank, uniform in the order.
+The first three rows are upper bounds without a local restriction.
+The fourth gives an upper bound for singleton ranks at most two.
+The last row uses real $r\times r\times r$ examples after
+complexification and concerns the unrestricted problem.}
 \label{tbl:constants}
 \smallskip
 \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Cut bound $r$ &2 &3&4&5\\
 \midrule
+He \cite[Theorem~1]{he} &$2^{11}$ &$3^{23}$ &$4^{39}$ &$5^{59}$\\
 Cala \cite[Theorem~1]{cala}, $B(r)$ &64 &34\,992&67\,108\,864&312\,500\,000\,000\\
-Previous version \cite{previous}, $K(r)$ &4 &486&81\,920&136\,718\,750\\
 General bound $K^*(r)$ &4 &162&20\,480&5\,468\,750\\
 Support bound $K_2^*(r)$ &4 &48&640&8\,960\\
 \midrule
@@ -200,10 +223,8 @@ He \cite[Secs.~1.1--1.2]{he}, Cala \cite[Sec.~2]{cala} and Nie
 cuts to obtain a matrix product. Matrices from different sites commute.
 
 One site may offer two noncommuting choices. He bounds the number of
-such sites by $r^2-1$ and Cala by $r-1$. We previously obtained
-$\lfloor(r-1)/2\rfloor$ \cite[Lemma~3.1]{previous}.
-Expanding these sites in local coordinates can cost a factor of $r$
-per site.
+such sites by $r^2-1$ and Cala by $r-1$. Expanding these sites in
+local coordinates can cost a factor of $r$ per site.
 
 In Sections~\ref{sec:pivot} and~\ref{sec:matrix} one more cut puts the
 identity and all choices in a space of dimension at most $r$.
@@ -219,7 +240,10 @@ and~\ref{sec:count} we choose a smaller set of directions when
 interpolating exactly. This saves enough terms to handle a pair of
 nonreal components within the same count as over $\CC$. Finally we
 keep track of how many sites remain outside the minor to obtain
-\eqref{eq:order}.
+\eqref{eq:order}. Section~\ref{sec:metric} applies the upper bounds
+when the cut constraints hold only approximately. For unit inputs
+with $d\ge2$ and positive local dimensions, we bound product counts
+for one common approximant within the local supports of the input.
 
 \section{Preserving a maximum cut rank by contraction}\label{sec:pivot}
 
@@ -530,7 +554,8 @@ commuting matrices $B_1,\ldots,B_a$. Then
  M_{i,b}=c_{i,b,0}I_q+\sum_{j=1}^a c_{i,b,j}B_j .
 \]
 At fixed matrix size $q$, each split in Lemma~\ref{lem:split}
-leaves one fewer variable for interpolation.
+reduces the upper bound on the number of interpolation variables
+by one.
 
 For coefficient matrices in read-once oblivious algebraic branching
 programs see \cite[Definition~2.5 and Theorem~2.6]{bt}. Ramya and
@@ -752,11 +777,11 @@ For each slice $x$, let $w(f)=\sum_{|\alpha|<s} w_{x,h,\alpha}[z^\alpha]f$
 as in \eqref{eq:jets} and define $v$ similarly for the conjugate component.
 Set $W(f)=w(f)+\overline{v(\overline f)}$.
 The two conjugations make the second term complex-linear.
-The outer conjugation preserves the real part, so
+Taking real parts entrywise removes the outer conjugation, giving
 \begin{equation}\label{eq:pair}
- \Real W(P)=\Real\big(w(P)+v(\overline P)\big)
+ \Real W(P)=\Real\big(w(P)+v(\overline P)\big).
 \end{equation}
-entrywise. For the pair we can use a single set of directions and
+For the pair we can use a single set of directions and
 interpolate once per direction. No relation between $w$ and $v$
 is needed.
 
@@ -844,10 +869,11 @@ inequality is an equality. Finally $D(r)\le 4^{r-1}$ gives
 $K_\ell^*(r)\le(4\ell^2)^{r-1}$.
 \end{proof}
 
-\section{Limits of the general bounds}\label{sec:lower}
+\section{Lower bounds at fixed cut rank and fixed local dimension}\label{sec:lower}
 
-We first fix the cut bound and let the order grow. We then fix the
-order at three and vary the cut bound.
+We first fix the cut bound and let the order grow. We then vary
+the cut bound, first in the full tensor space and then on a set of
+binary words that gives the quadratic lower bound.
 
 \subsection{The \texorpdfstring{$W$}{W} state}\label{sec:W}
 
@@ -883,37 +909,72 @@ force every flattening rank to be at most one, hence ordinary rank
 at most one by Section~\ref{sec:pivot}. This contradicts $d\ge2$.
 \end{proof}
 
-\subsection{A dimension count in three factors}
+\subsection{Counting free coordinates}
 
-For the classical dimension bound on generic rank see
-\cite[Corollary~3.7]{fried}. Here is the argument in a form
-that also gives real inputs for our complex border bound.
+Fix an order $d\ge1$ and equal local dimensions $n\ge1$. Write
+$\Omega=\{0,\ldots,n-1\}^d$. A tensor supported on
+$U\subseteq\Omega$ has zero entries outside $U$. The usual parameter
+count still works if we test just the entries on $U$.
 
-\begin{proposition}\label{prop:dimension}
-For $r\ge1$ and $k(3r-2)<r^3$ there exists a real $r\times r\times r$
-tensor $X$ with all cut ranks at most $r$ and $\br(X_{\CC})>k$.
-\end{proposition}
+\begin{lemma}[Selected coordinates]\label{lem:support}
+Suppose an integer $k\ge0$ satisfies $k(d(n-1)+1)<|U|$. There is a nonzero polynomial
+in the entries on $U$ vanishing on every complex tensor of border
+rank at most $k$. In particular some tensor $X$ with nonnegative
+integer entries supported on $U$ has $\br(X_{\CC})>k$.
+\end{lemma}
 \begin{proof}
-Every cut has a side with at most one factor. To obtain a polynomial
-equation for sums of $k$ complex products, fix the leading coordinate
-in each of the first two factors of every term to be one. The $r^3$
-output coordinates are polynomials in $k(3r-2)$ parameters. Since
-the transcendence degree of the polynomial ring is the number of
-variables, there is a nonzero polynomial $f$ in the output coordinates
-vanishing on the image.
+Consider the map sending $k$ scalars $c_t$ and $kd$ vectors
+$v_{ti}\in\CC^n$ with $v_{ti}(0)=1$ to
+\[
+ \left(\sum_{t=1}^k c_t\prod_{i=1}^d v_{ti}(a_i)\right)_{a\in U}.
+\]
+The polynomial ring in the $k(d(n-1)+1)$ parameters has
+transcendence degree smaller than $|U|$. Thus the displayed
+coordinates satisfy a nonzero polynomial relation $f$.
 
-Substitute unrestricted factors into $f$. When all coordinates of
-all factors are nonzero, the two leading entries can be scaled to
-one by absorbing their product into the third factor. Thus the
-substitution vanishes identically by the polynomial identity principle
-on the product of infinite sets $\CC\setminus\{0\}$. Padding with
-zero terms covers shorter sums. By continuity, $f$ also vanishes
-at complex border rank at most $k$. The same identity principle on
-the real grid gives a real input where $f$ is nonzero.
+Substitute a sum of $k$ unrestricted products into $f$. When every
+factor entry is nonzero, divide each factor by its leading entry
+and take $c_t$ to be the product of the leading entries in term $t$. Hence the
+substitution vanishes on a product of infinite sets
+$\CC\setminus\{0\}$ and so vanishes identically. Padding by zero
+terms covers shorter sums, and continuity extends the equation
+to border rank at most $k$. Finally $f$ cannot vanish everywhere
+on $\{0,1,2,\ldots\}^{U}$, again by the polynomial identity
+principle. Choose a point where $f$ is nonzero and set all entries
+outside $U$ to zero.
 \end{proof}
 
-Consequently any universal complex border bound must be at least
-$r^3/(3r-2)$. For $r\ge3$ one may take $k=r$ in the proposition.
+\begin{proposition}[All coordinates free]\label{prop:dimension}
+For every $d,n\ge1$ there is a tensor $X$ of local dimensions $n$
+with nonnegative integer entries, cut ranks at most
+$n^{\lfloor d/2\rfloor}$ and
+\[
+ \br(X_{\CC})\ge \left\lceil\frac{n^d}{d(n-1)+1}\right\rceil .
+\]
+\end{proposition}
+\begin{proof}
+One side of each cut has at most $\lfloor d/2\rfloor$ sites.
+Apply Lemma~\ref{lem:support} to $U=\Omega$ with $k$ one less
+than the stated lower bound.
+\end{proof}
+
+For $d=2m+1$ and $r=n^m$, the resulting lower bound is
+\begin{equation}\label{eq:odd}
+ \left\lceil\frac{n r^2}{(2m+1)(n-1)+1}\right\rceil .
+\end{equation}
+For example, consider five qubits. Every cut has at most two
+qubits on one side, so $r=4$ works for the whole space.
+A sum of five normalized products with their scalars gives only
+$5\cdot 6=30$ parameters for $32$ entries. Thus some five-qubit
+tensors have complex border rank at least six.
+For the dimensions of secant varieties of products of projective
+lines see Catalisano, Geramita and Gimigliano \cite[Theorem~4.1]{cgg}.
+Here we use only the elementary lower bound.
+
+At order three, taking $n=r$ shows that a universal bound without
+a separate local constraint must be at least $r^3/(3r-2)$.
+See Friedland \cite[Corollary~3.7]{fried} for the classical generic
+rank count. For $r\ge3$ we may take $k=r$ in Lemma~\ref{lem:support}.
 For $r=2,3,4,5$ the count gives lower bounds $2,4,7,10$, respectively.
 The following classical calculation improves the lower bound for $r=3$.
 \begin{proposition}\label{prop:koszul}
@@ -940,6 +1001,68 @@ $2\operatorname{tr}F=0$, hence $F=0$. Thus $L(Y)$ is invertible.
 The cut bound follows from the format.
 \end{proof}
 
+\clearpage
+\subsection{A quadratic obstruction on binary factors}\label{sec:qubits}
+
+In \eqref{eq:odd} the denominator grows with the order for fixed
+$n\ge2$. To obtain a quadratic lower bound at $n=2$, we change
+both the order and the set of free coordinates. In
+Figure~\ref{fig:cover}, notice how the weight condition forces a
+zero block on every cut.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[chart,x=1cm,y=1cm]
+  \fill[mist] (0,0) rectangle (7.25,-.92);
+  \fill[faint] (0,-.92) rectangle (3.05,-2.55);
+  \draw (0,0) rectangle (7.25,-2.55);
+  \draw (0,-.92)--(7.25,-.92) (3.05,0)--(3.05,-2.55);
+  \node at (1.525,.29) {$|v|\le1$};
+  \node at (5.15,.29) {$|v|\ge2$};
+  \node[anchor=east] at (-.1,-.46) {$|u|\le1$};
+  \node[anchor=east] at (-.1,-1.735) {$|u|\ge2$};
+  \node at (1.525,-.46) {$A$};
+  \node at (5.15,-.46) {$B$};
+  \node at (1.525,-1.735) {$C$};
+  \node at (5.15,-1.735) {$0$};
+  \draw (7.42,0)--(7.57,0)--(7.57,-.92)--(7.42,-.92);
+  \node[anchor=west] at (7.65,-.46) {$|S|+1$ rows};
+  \draw (0,-2.7)--(0,-2.85)--(3.05,-2.85)--(3.05,-2.7);
+  \node at (1.525,-3.17) {$|S^c|+1$ columns};
+\end{tikzpicture}
+\caption{A cut $S\mid S^c$ for a tensor supported on binary words
+of weight at most three. The row and column words $u,v$ have
+weights $|u|,|v|$. The top rows cover $A,B$ and the left columns
+cover $C$. The lower right block vanishes since both weights are
+at least two. Entries with $|u|+|v|>3$ vanish in $B$ and $C$ as
+well. Blocks may be empty.}
+\label{fig:cover}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:qubits}]
+Let $d=r-2$ and take $U$ to be the binary words of length $d$
+with at most three ones. For any $X$ supported on $U$, choose a
+cut $S\mid S^c$. At a nonzero entry either the row word or
+the column word has weight at most one. There are $|S|+1$ such
+rows and $|S^c|+1$ such columns. This covers all nonzero entries, so the rank is at most $d+2$. In the notation
+of Figure~\ref{fig:cover} we have
+\[
+ \begin{pmatrix} A&B\\ C&0\end{pmatrix}
+  =\begin{pmatrix} I_{|S|+1}&0\\ 0&C\end{pmatrix}
+   \begin{pmatrix} A&B\\ I_{|S^c|+1}&0\end{pmatrix}.
+\]
+
+Choosing the positions of the ones gives
+\begin{equation}\label{eq:cubic}
+ |U|=\sum_{j=0}^3\binom dj
+     =\frac{(d+1)(d^2-d+6)}6.
+\end{equation}
+A normalized product has $d+1$ parameters including its scalar.
+Thus Lemma~\ref{lem:support} gives a tensor on $U$ of complex
+border rank at least $\lceil(d^2-d+6)/6\rceil$. Substitution of
+$d=r-2$ proves the claim. Every singleton rank is at most two.
+\end{proof}
+
 \section{When each cut admits an approximation}\label{sec:metric}
 
 For any sequence of positive tolerances, He \cite[Theorem~2]{he}
@@ -958,6 +1081,7 @@ Here we use the power estimate for the worst cut from \cite{sim}.
 It applies over both fields and depends on the order. The local
 supports of $X$ let us bound the ranks of a common approximant $Y$.
 
+\clearpage
 \begin{corollary}\label{cor:metric}
 For each integer $r\ge1$ there exist an integer $N\ge1$ and a constant
 $C>0$ such that the following holds over both fields. Let $X$ have $d\ge2$ factors of
@@ -1001,24 +1125,31 @@ the local support bound. Keeping the remaining degree $d-p$ gives
 linear dependence on $d$ persists for ordinary rank at fixed $r\ge2$.
 By Corollary~\ref{cor:metric}, the input supports also control the
 product counts for a common approximant.
-For complex border rank the dependence on $r$ remains unresolved
-by our estimates. For $r\ge3$ we have $2r-3\ge r$, so the general
-upper bound $K^*(r)$ is at least $r^r$. The dimension argument
-requires only $r^3/(3r-2)$.
+
+For complex border rank, the formula $K^*(r)$ is at least $r^r$
+when $r\ge3$. The three-factor count in Proposition~\ref{prop:dimension}
+requires a uniform bound of at least $r^3/(3r-2)$, but uses growing
+local dimensions. Theorem~\ref{thm:qubits} shows that the need for
+at least quadratic growth persists at every fixed $\ell\ge2$. In
+this regime, the upper bound $(4\ell^2)^{r-1}$ is exponential.
+We do not know whether exponential growth is necessary, even for
+qubits. Can a polynomial in $r$ suffice at $\ell=2$?
 
 \smallhead{Formalization}
 The Lean~4 proofs are in \texttt{SiteSplit.lean}
 (Proposition~\ref{prop:induction}), \texttt{Refinement.lean}
-(Theorem~\ref{thm:main}) and \texttt{Approximation.lean}
+(Theorem~\ref{thm:main}), \texttt{LocalLower.lean}
+(Theorem~\ref{thm:qubits}) and \texttt{Approximation.lean}
 (Corollary~\ref{cor:metric}). They include the interpolation counts,
 \eqref{eq:comparison}, Table~\ref{tbl:constants} and the lower bounds in
 Section~\ref{sec:lower}. We compare published formulas and prove
 Theorem~\ref{thm:main} independently of the earlier upper bounds.
 
-The repository \url{https://github.com/ixixi/flattening-border-rank}
-hosts both papers and their shared Lean development. For this
-revision see the accompanying sources, where \texttt{FORMALIZATION.md}
-links statements, proof steps and diagrams to Lean declarations.
+\href{https://github.com/ixixi/flattening-border-rank/tree/v1.0.0}{Tag \texttt{v1.0.0}}
+of \url{https://github.com/ixixi/flattening-border-rank} includes both \TeX{}
+sources, their PDFs, the shared Lean development and the proof map
+\texttt{FORMALIZATION.md}. The Lean sources are fixed at
+\href{https://github.com/ixixi/flattening-border-rank/tree/4bc465ca1108f8208f0ffa36f773b26e285945c8/FlatteningBorderRank}{commit \texttt{4bc465ca1108}}.
 The file \texttt{checks/Verify.lean} prints types, formatted proof
 terms and axiom dependencies. The Lean dependency from \cite{sim}
 is pinned to v1.1.0. We cite the revised exposition in v1.1.1.
@@ -1028,8 +1159,11 @@ AI systems contributed to the proofs, literature searches,
 formalization, writing, diagrams and typesetting. AI-generated
 reviews and a supplementary \TeX{} note proposed expanding
 noncommuting directions and interpolating homogeneous parts.
-We implement the expansion by induction. An AI review suggested
-projecting the common approximant onto the input supports.
+We implement the expansion by induction. AI reviews suggested
+projecting the common approximant onto the input supports and
+considering the five-qubit example. AI systems
+developed the argument using words of weight at most three and
+formalized it in Lean.
 
 \clearpage
 \begingroup
@@ -1056,6 +1190,12 @@ LIPIcs \textbf{254}, 12:1--12:18}.
 E.~Cala, \emph{All-cut Schmidt-rank stability and bounded product decompositions}.
 \href{https://github.com/information-composition/research/releases/tag/release-008}{Release 008},
 \href{https://doi.org/10.5281/zenodo.24980107}{Zenodo 10.5281/zenodo.24980107} (2026).
+
+\bibitem{cgg}
+M.~V.~Catalisano, A.~Geramita and A.~Gimigliano,
+\emph{Secant varieties of $\mathbb P^1\times\cdots\times\mathbb P^1$
+($n$-times) are not defective for $n\ge5$}.
+\href{https://arxiv.org/abs/0809.1701v1}{arXiv:0809.1701v1} (2008).
 
 \bibitem{cjz}
 M.~Christandl, A.~K.~Jensen and J.~Zuiddam,
@@ -1120,13 +1260,10 @@ Y.~Odagiri,
 at most two}.
 \href{https://hexagonmath.org/abs/2612.08196v2}{Hexagon 2612.08196v2} (2026).
 
-\bibitem{previous}
-Y.~Odagiri, \emph{Improved tensor rank and border rank bounds from all
-flattenings}. \href{https://github.com/ixixi/flattening-border-rank/blob/b239f465b05416412a42fb3e6554ab0dca74e5ec/paper/flattenings.pdf}{Earlier version, commit b239f465} (2026).
-
 \bibitem{real}
-Y.~Odagiri, \emph{Sharp real approximation of a complex rank-two tensor
-family via Chebyshev and Jacobi nodes}. Companion preprint (2026).
+Y.~Odagiri, \emph{Extremal interpolation nodes and symmetry
+in coefficient-constrained real approximation of a complex rank-two
+tensor family}. Companion preprint (2026).
 
 \bibitem{sim}
 Y.~Odagiri, \emph{Simultaneous approximation by tensors of bounded

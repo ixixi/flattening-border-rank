@@ -4,8 +4,10 @@ Two independent papers share a [Lean library](FlatteningBorderRank.lean), a [pro
 
 | Paper | Files |
 |---|---|
-| Sharp Real Approximation of a Complex Rank-Two Tensor Family via Chebyshev and Jacobi Nodes | [PDF](paper/main.pdf) · [TeX](paper/main.tex) |
-| Tensor Rank and Border Rank Bounds from All Flattenings and Local Supports | [PDF](paper/flattenings.pdf) · [TeX](paper/flattenings.tex) |
+| Extremal Interpolation Nodes and Symmetry in Coefficient-Constrained Real Approximation of a Complex Rank-Two Tensor Family | [PDF](paper/main.pdf) · [TeX](paper/main.tex) |
+| Tensor Rank from All Flattenings and a Quadratic Border Rank Lower Bound for Qubits | [PDF](paper/flattenings.pdf) · [TeX](paper/flattenings.tex) |
+
+Use [v1.0.0](https://github.com/ixixi/flattening-border-rank/tree/v1.0.0) for the matching papers, proof guide and Lean library. [Commit 4bc465c](https://github.com/ixixi/flattening-border-rank/tree/4bc465ca1108f8208f0ffa36f773b26e285945c8) pins the Lean sources, dependency versions and checks. Its papers and proof guide are from the preceding version.
 
 How many real products are needed to approximate the real part of a single complex product? For the family below the answer comes from a binomial tail. For instance, at order 100 and nonzero amplitude, the least number of terms for a relative Frobenius error of at most 10% is [62](FlatteningBorderRank/Algebra/RealCases.lean).
 
@@ -37,13 +39,21 @@ For nonzero amplitude, the squared relative infimum is the probability that a fa
 
 Fix $d$, $c\ne0$ and $2\le k<d$. Write each summand as a signed real coefficient times a product of unit vectors. Along **every** minimizing sequence, even the smallest absolute coefficient tends to infinity.
 
-Cap each absolute coefficient at $A\lvert c\rvert$. Define the excess by dividing the squared error by $\lvert c\rvert^2$ and subtracting the binomial sum above. Let $G(A)$ be the minimum excess over sums of $k$ products, and $G^{\rm sym}(A)$ the minimum for $k$ signed symmetric powers. For $t=A^{-1/(k-1)}$ and $C=\binom d{k+1}V_k$, some $D_0>0$ satisfies
+Cap each absolute coefficient at $A\lvert c\rvert$. Define the excess by dividing the squared error by $\lvert c\rvert^2$ and subtracting the binomial sum above. Let $G(A)$ be the minimum excess over sums of $k$ products, and $G^{\rm sym}(A)$ the minimum for $k$ signed symmetric powers. The normalized minima are [independent of the nonzero amplitude](FlatteningBorderRank/Algebra/CapUniform.lean) at every $A\ge0$.
+
+**For all sufficiently large finite caps, imposing symmetry costs nothing.** Set $t=A^{-1/(k-1)}$. For fixed $d,k$ there is a function $F$ analytic at zero with
 
 $$
-Ct^2-D_0t^4 \le G(A) \le G^{\rm sym}(A) \le Ct^2+D_0t^4
+G(A)=G^{\rm sym}(A)=F(t^2)=\binom d{k+1}V_k t^2+B_{d,k}t^4+O_{d,k}(t^6).
 $$
 
-for all sufficiently large $A$. The estimate gives no numerical starting budget. For the samples in §7 with fixed distinct centered nodes, the [sampling identity](FlatteningBorderRank/Algebra/GapRate.lean#L53) gives the same leading term for any step $h$ with $h/t\to1$, using the sum of squared nodes in place of $V_k$. The [cap estimate](FlatteningBorderRank/Algebra/GapRate.lean#L127) uses feasible nodes and a suitable step $h=t(1+Bt^2)$. The constant $V_k$ is the minimum sum of squares of $k$ distinct real nodes with sum zero and $\prod_{j\ne i}\lvert y_i-y_j\rvert\ge 1$ at every node $i$.
+The threshold and the remainder bound work for every nonzero $c$. The proof gives no numerical threshold. The [fourth-order coefficient](FlatteningBorderRank/Algebra/CapCoefficients.lean) can have either sign. It is $1/4$ for $(d,k)=(3,2)$ and $-168$ for $(8,2)$.
+
+At these caps the minimizing tensors form a $(d-1)$-torus with exactly $d$ symmetric members. Each minimizing tensor has a unique feasible representation with $k$ terms up to permutations and compensated signs. After ordering by the common nodes, both coefficients attain the cap for $k=2$. For $k\ge3$ exactly the $k-2$ interior terms do.
+
+### An extremal problem for interpolation nodes
+
+The constant $V_k$ is the least sum of squares of $k$ centered real nodes with $\prod_{j\ne i}\lvert y_i-y_j\rvert\ge 1$ at each node. Equivalently, take any $k$ real numbers with $\sum_i x_i^2=1$ and form $\omega(X)=\prod_i(X-x_i)$. The largest possible value of $\min_i\lvert\omega'(x_i)\rvert$ is $(\sqrt{V_k})^{1-k}$. Its maximizers are the optimal nodes divided by $\sqrt{V_k}$, up to permutation.
 
 As $A\to\infty$, consider sums respecting the cap with excess divided by $G(A)$ tending to one. After relabeling the terms at each step, the absolute coefficients divided by $A\lvert c\rvert$ have the following limits.
 
@@ -59,6 +69,11 @@ For example, with $k=11$ the **least** cap required to halve a small allowed exc
 
 | Result | Lean file and principal declarations in `FlatteningBorderRank.RealExample` |
 |---|---|
+| Optimal nodes on the sphere | [NodeExtremal](FlatteningBorderRank/Algebra/NodeExtremal.lean) · `leastNodeDerivative_max` |
+| Alignment and exact equality | [CapSymmetry](FlatteningBorderRank/Algebra/CapSymmetry.lean) · `capProfile`, `gap_eq_symGap` |
+| Optimal decompositions and tensor orbits | [CapClassification](FlatteningBorderRank/Algebra/CapClassification.lean) · `capClassification` |
+| Analytic coordinates and active terms | [CapMain](FlatteningBorderRank/Algebra/CapMain.lean) · `gap_profiles`, `gap_saturation` |
+| Expansion with uniform error | [CapMain](FlatteningBorderRank/Algebra/CapMain.lean) · `gap_analytic`, `gap_sixth`, [CapExamples](FlatteningBorderRank/Algebra/CapExamples.lean) · `capB_examples` |
 | Binary forms and the chosen multiple root | [Bombieri](FlatteningBorderRank/Algebra/Bombieri.lean) · `bombieri_minimum`, `bombieri_root_order` |
 | Quantitative bound on every coefficient | [GapWeights](FlatteningBorderRank/Algebra/GapWeights.lean) · `individual_weight_lower`, `all_weights_escape` |
 | Leading constant for both constraints | [GapLimit](FlatteningBorderRank/Algebra/GapLimit.lean) · `gap_limit`, `symGap_limit` |
@@ -83,8 +98,17 @@ $$
 (d-t+1)\ell^{t-1}D(r).
 $$
 
-In Lean, `local_complex` and `local_real` use the singleton ranks. The unrestricted specializations are `sharp_complex` and `sharp_real`. See `support_rank`, `order_complex` and `order_real` for the other ordinary bounds. The [numerical comparison](FlatteningBorderRank/Comparison.lean) checks Cala’s formula, the [earlier general constant](https://github.com/ixixi/flattening-border-rank/tree/b239f465b05416412a42fb3e6554ab0dca74e5ec), the new general and binary bounds and the general lower bounds at caps two through five. Omitting the singleton information, the general constant improves by a factor of $r^{\lfloor(r-1)/2\rfloor}$.
+In Lean, `local_complex` and `local_real` use the singleton ranks. The unrestricted specializations are `sharp_complex` and `sharp_real`. See `support_rank`, `order_complex` and `order_real` for the other ordinary bounds. See the [comparison with Cala](FlatteningBorderRank/Comparison.lean) and the exponents for He in [LocalLower](FlatteningBorderRank/LocalLower.lean).
 
+**A lower bound already holds on qubits.** For $r\ge3$ there are tensors on $r-2$ binary factors with entries in the nonnegative integers supported on strings of weight at most three, all flattening ranks at most $r$, and complex border rank at least
+
+$$
+\left\lceil \frac{r^2-5r+12}{6} \right\rceil.
+$$
+
+On each cut, rows and columns of weight at most one cover the allowed entries. A dimension count on this support gives the lower bound. Thus every fixed $\ell\ge2$ requires at least quadratic growth in $r$. Whether exponential growth is necessary remains open here.
+
+- [LocalLower](FlatteningBorderRank/LocalLower.lean) proves `LocalLower.binary`, `LocalLower.quadratic` and `LocalLower.universal_bound`. For five qubits `LocalLower.five_qubits` gives a lower bound of six at $r=4$.
 - The [complex W tensor](FlatteningBorderRank/WExample.lean) has border rank two and ordinary rank $d$ for $d\ge2$.
 - [Three-axis examples](FlatteningBorderRank/Lower.lean) give a necessary bound of at least $r^3/(3r-2)$. At $r=3$, the [alternating tensor](FlatteningBorderRank/Alternating.lean) has complex border rank at least five.
 - The [approximation corollary](FlatteningBorderRank/Approximation.lean#L164) starts from a common approximant supplied by [SimApprox v1.1.0](https://github.com/ixixi/simultaneous-flattening-approximation/tree/v1.1.0). A [product of local maps](FlatteningBorderRank/Approximation.lean#L81) moves it into the input’s local supports without increasing the error or any cut rank. The resulting tensor satisfies the rank bounds for any singleton cap on either the input or the resulting tensor.
@@ -99,7 +123,7 @@ lake build FlatteningBorderRank +SimApprox.Hilbert +SimApprox.Obstruction
 lake env lean -DautoImplicit=false -DwarningAsError=true checks/Verify.lean
 ```
 
-The checks cover all 1,047 explicitly named library declarations, including private lemmas and both named instances, and 39 selected SimApprox declarations. Generated constructors, projections and anonymous examples have no separate checks. The final listing gives source locations from the compiled Lean modules.
+The checks cover all 1,455 explicitly named library declarations, including private lemmas and all three named instances, and 39 selected SimApprox declarations. Generated constructors, projections and anonymous examples have no separate checks. The final listing gives source locations from the compiled Lean modules.
 
 For each declaration, Lean prints the type (`#check`), a formatted view of the body or structure (`#print`), and its transitive axiom dependencies (`#print axioms`). The formatted output can abbreviate subterms with `⋯`. Follow the links in the [proof guide](FORMALIZATION.md) to read the source. The axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
 
