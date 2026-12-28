@@ -1,0 +1,1027 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{xcolor,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{gray}{0.08}
+\definecolor{mist}{gray}{0.89}
+\definecolor{faint}{gray}{0.97}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\tikzset{
+  chart/.style={font=\small,>=Stealth,line width=.55pt},
+  block/.style={draw=ink,fill=mist,minimum height=7.3mm,align=center,inner sep=3pt},
+  probe/.style={draw=black!75,dashed,fill=white,minimum height=7.3mm,align=center,inner sep=3pt},
+  plate/.style={draw=black!75,fill=faint,minimum height=7.3mm,align=center,inner sep=3pt},
+  flowarrow/.style={->,draw=ink,line width=.75pt},
+  mute/.style={font=\small\sffamily,text=black!85}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\br}{\underline{R}_{\CC}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\smallhead}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\allowdisplaybreaks[1]
+\setlength\emergencystretch{1.5em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\newcommand{\rbr}{\underline{R}_{\RR}}
+\newcommand{\PaperTitle}{Symmetry Breaking in Three-Term Approximation of Binary Harmonic Tensors}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries\fontsize{16}{20}\selectfont
+  Symmetry Breaking in Three-Term Approximation\\of Binary Harmonic Tensors}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 28 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We approximate a nonzero real binary harmonic tensor
+$T_d(c)=\Real(c(e_0+\ii e_1)^{\otimes d})$ by three real products
+with unit factors and coefficients bounded by $A|c|$ in magnitude.
+For $d\ge18$ and $0<A\le13/10$, restricting the terms to symmetric
+powers increases the minimum squared Frobenius error by more than
+$A^2|c|^2/100$. Moreover, no optimal tensor is symmetric, even
+when its three products can be arbitrary.
+
+Our construction singles out one slot. Conversely, suppose that
+after dividing all coefficients by $A|c|$ the weighted products
+nearly cancel and the sum of the absolute weights exceeds two
+by a fixed margin. Deleting one slot then makes the remaining
+unit products nearly parallel up to sign. This reduces the leading
+cost for $A/d\to a>0$ to a planar
+triangle problem. The leading costs differ precisely below
+a critical ratio $a_*$ determined by a one-variable maximum,
+with $0.19805009405654215<a_*<0.19805009405654216$.
+For each $0<a<a_*$ and all sufficiently large $d$, no optimal
+tensor is symmetric anywhere in $0<A\le ad$.
+\end{abstract}
+
+\section{Three terms under a common bound}\label{sec:intro}
+
+A best rank-one approximation to a real symmetric tensor can
+always be chosen symmetric \cite[Theorem~9]{friedone}. Can symmetry
+persist with several terms whose individual sizes are bounded?
+Consider
+\[
+ T_d(c)=\Real(c(e_0+\ii e_1)^{\otimes d}),\qquad c\in\CC\setminus\{0\},
+ \qquad d\ge1,
+\]
+where $e_0,e_1$ are the coordinate vectors of $\RR^2$.
+These are all nonzero real symmetric trace-free tensors on
+the plane \cite[Lemma~1.1]{approximation}. With two terms the
+answer is positive at every cap for $d\ge3$
+\cite[Theorem~1.1]{symmetry}. With three terms we exhibit a
+range of caps where powers incur a strict loss and no optimal
+\emph{sum} is symmetric.
+
+\subsection{What fails at a finite cap}
+
+Let $A>0$. For $j=0,1,2$ take real unit vectors $v_{ji}$ in the
+plane and real coefficients $\lambda_j$ with $|\lambda_j|\le A|c|$.
+Put
+\[
+ P_j=\bigotimes_{i=1}^d v_{ji},\qquad Y=\sum_{j=0}^2\lambda_jP_j .
+\]
+Write $E_d(A,c)$ for the minimum of $\norm{T_d(c)-Y}_F^2$, where
+the Frobenius norm is the Euclidean norm of the entries. For
+$E_d^{\rm sym}(A,c)$ require each $P_j$ to be a power $v_j^{\otimes d}$.
+The coefficients remain signed, also when $d$ is even. Both minima
+exist by compactness.
+
+\begin{theorem}[Symmetry breaking]\label{thm:breaking}
+For $d\ge18$, $0<A\le13/10$ and $c\ne0$,
+\[
+ E_d^{\rm sym}(A,c)-E_d(A,c)>A^2|c|^2/100.
+\]
+No tensor attaining $E_d(A,c)$ is invariant under every
+permutation of the slots.
+\end{theorem}
+
+The displayed difference divided by $2^{d-1}|c|^2$ gives the gap in
+squared relative error, since $\norm{T_d(c)}_F^2=2^{d-1}|c|^2$.
+We do not claim that order $18$ is necessary.
+
+\smallhead{Removing the amplitude}
+Identify unit vectors with complex numbers of modulus one. Pairing
+$T_d(c)$ with a unit product gives $\Real(c\prod_i v_i)$.
+Rotating every slot by the same unit complex number $q$ with
+$q^d=c/|c|$ and dividing by $|c|$ carries the problem to
+$T=T_d(1)$. The rotation commutes with all slot permutations.
+In these new coordinates write the approximant as $AZ$ with
+\[
+ Z=\sum_{j=0}^2 b_jP_j,\qquad |b_j|\le1 .
+\]
+The products now refer to the rotated factors. Put
+\begin{equation}\label{eq:cost}
+ \mathcal E_A(Z)
+ =\norm Z_F^2+\frac2A(3-\langle T,Z\rangle)
+ =\frac{\norm{T-AZ}_F^2-\norm T_F^2+6A}{A^2}.
+\end{equation}
+Both summands in the middle expression are nonnegative, since
+$\langle T,Z\rangle\le\sum_j|b_j|\le3$. Denote the minima of
+$\mathcal E_A$ over all products and over powers by $e_d(A)$
+and $e_d^{\rm sym}(A)$ respectively. Then
+\begin{equation}\label{eq:gap}
+ E_d^{\rm sym}(A,c)-E_d(A,c)
+ =|c|^2 A^2\big(e_d^{\rm sym}(A)-e_d(A)\big).
+\end{equation}
+
+\subsection{The cost as the order grows}
+
+At bounded caps, the contrast can be large on the scale of
+\eqref{eq:cost}. The unrestricted minimum tends to zero, while
+the minimum over powers stays away from zero in the following range.
+
+\begin{theorem}[Bounded caps]\label{thm:bounded}
+For every sequence with $0<A_d\le5/4$,
+\[
+ e_d^{\rm sym}(A_d)\longrightarrow 3-3\cdot2^{-1/3}.
+\]
+\end{theorem}
+
+A different scale appears as $d$ grows. The unrestricted problem then
+has a description by a single triangle in the complex plane. Take
+$x,y\in\mathbb C$ and $u,v\in\mathbb R$ with
+$|x|,|y|,|x+y|\le1$. The three vectors are $x,y,-x-y$ and the three
+angles are $u,v,0$. Define
+\begin{equation}\label{eq:trial}
+  \begin{gathered}
+  V=|ux+vy|,\qquad
+  S=|x e^{\mathrm i u}+y e^{\mathrm i v}-(x+y)|,\\
+  H(a)=\inf_{x,y,u,v}\left(V^2+\frac2a(3-S)\right)
+  \quad (a>0).
+  \end{gathered}
+\end{equation}
+The zero angle fixes a common shift. Since the three vectors sum to
+zero, adding the same number to all three angles preserves both
+$V$ and $S$. The first moment $V$ measures the cost of spreading the
+angles over many slots. The sum $S$ measures the correlation attainable
+after a common rotation.
+
+\begin{theorem}[Leading costs and critical ratio]\label{thm:critical}
+Let $A_d>0$. If $A_d/d\to0$, then
+$d\,e_d(A_d)\to 4\pi^2/3$. If $A_d/d\to a\in(0,\infty)$, then
+\[
+ d\,e_d(A_d)\longrightarrow H(a),\qquad
+ d\,e_d^{\mathrm{sym}}(A_d)\longrightarrow 2/a.
+\]
+We have $H(a)<2/a$ for $0<a<a_*$ and $H(a)=2/a$
+for $a\ge a_*$, where
+\begin{equation}\label{eq:critical}
+ \begin{gathered}
+ a_* = \max_{\pi/3\le t\le 2\pi/3}
+        \frac{2(\sqrt3\sin t-1-\cos t)}{3t^2},\\
+ 0.19805009405654215 < a_* < 0.19805009405654216 .
+ \end{gathered}
+\end{equation}
+\end{theorem}
+
+Equality of leading costs need not by itself give an exact power
+minimizer. To discuss exact equality define, for $d\ge18$,
+\begin{equation}\label{eq:first}
+ A_{\rm first}(d)=\inf\{A>0:e_d(A)=e_d^{\rm sym}(A)\}.
+\end{equation}
+The two minima coincide for all sufficiently large caps at each
+fixed order $d>3$ by \cite[Theorem~1.2]{symmetry}.
+
+\begin{corollary}[First return of a power minimizer]\label{cor:return}
+For $d\ge18$ the infimum in \eqref{eq:first} is attained and
+$A_{\rm first}(d)>13/10$. For each $0<a<a_*$, all sufficiently
+large orders satisfy $A_{\rm first}(d)>ad$. Throughout $0<A\le ad$
+at these orders and for every $c\ne0$, all optimal tensors are
+nonsymmetric.
+\end{corollary}
+
+We leave open the behavior of the exact equality set beyond
+its first point and whether $A_{\rm first}(d)/d$ tends to $a_*$.
+
+\subsection{Related results and proof outline}
+
+The two-term reduction of \cite[Section~2]{symmetry} compares
+all products with powers under a coefficient bound. Eisenmann
+and Uschmajew \cite[Proposition~3.1]{eu} compare Frobenius and
+spectral norms under symmetrization for rank-two tensors.
+Under orthogonality constraints, Mickelin and Karaman
+\cite[Theorem~4.13]{mk} already exhibit a symmetric target
+with no symmetric optimal rank-two approximation. The products
+here need satisfy no mutual orthogonality. Phan, Tichavsk\'y and
+Cichocki \cite[(3), (4) and (36)]{phan} consider a sum of squared
+coefficients in low-rank approximation. We impose three separate
+bounds, one per coefficient.
+
+For these targets, removing the cap when $d>3$ gives an unattained
+infimum with three products \cite[Theorem~1.2]{approximation}.
+Symmetric nearest tensors do exist in the real border rank
+closure \cite[Theorem~3.1]{approximation}. The constrained
+problem has an optimum at each cap. Proving the absence of
+symmetric optima requires two distinct arguments. First we
+separate powers from general products in
+Sections~\ref{sec:witness} and~\ref{sec:obstruction}.
+Then Section~\ref{sec:output} shows that a symmetric output with
+a different representation cannot close the gap. The same lower
+bound for powers gives Theorem~\ref{thm:bounded} in
+Section~\ref{sec:bounded}.
+
+For the asymptotic comparison, Section~\ref{sec:slot} locates
+one exceptional slot. Sections~\ref{sec:limit} and~\ref{sec:critical}
+reduce the unrestricted problem to \eqref{eq:trial} and find
+the critical ratio. Section~\ref{sec:return} completes the
+comparison and makes the strict inequality uniform down to
+arbitrarily small positive caps.
+
+\section{One large angle and many small ones}\label{sec:witness}
+
+Let $d=n+1$, $n\ge1$, and $u(x)=(\cos x,\sin x)$. Set
+\[
+ P(x)=u(x)\otimes u(-x/n)^{\otimes n}.
+\]
+The sum of the angles is zero. Thus $\langle T,P(x)\rangle=1$
+for every $x$, and the second summand of \eqref{eq:cost} vanishes
+for $Z=P(0)+P(x)+P(-x)$. The first slot can carry a large angle
+while the other $n$ slots share the correction
+(Figure~\ref{fig:witness}). Taking inner products gives
+\begin{equation}\label{eq:ray}
+ e_d(A)\le 3+4\cos x\,\cos^n(x/n)+2\cos(2x)\cos^n(2x/n).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[chart]
+ \foreach \p/\tit in {0/{first slot},7.6/{each of the other $n$ slots}}{
+  \begin{scope}[xshift=\p cm]
+   \node[mute] at (0,2.04) {\tit};
+   \draw[black!40] (0,0) circle[radius=1.43cm];
+   \draw[flowarrow] (0,0)--(1.43,0) node[right] {$0$};
+  \end{scope}
+ }
+ \draw[flowarrow] (0,0)--(135:1.43) node[left] {$x$};
+ \draw[flowarrow,dashed] (0,0)--(-135:1.43) node[left] {$-x$};
+ \draw[flowarrow] (7.6,0)--++(-22:1.43) node[right] {$-x/n$};
+ \draw[flowarrow,dashed] (7.6,0)--++(22:1.43) node[right] {$x/n$};
+ \node at (3.8,.35) {$x+n(-x/n)=0$};
+ \node at (3.8,-.35) {$-x+n(x/n)=0$};
+\end{tikzpicture}
+\caption{Three directions in each slot for $d\ge18$ and $x=3\pi/4$.
+The sloping directions on the left are perpendicular. The small angles
+on the right are exaggerated. Match the horizontal, solid sloping and
+dashed arrows across slots. Each product has unit correlation with the target.}
+\label{fig:witness}
+\end{figure}
+
+For $x=3\pi/4$, the last summand in \eqref{eq:ray} is zero.
+We claim that for every $A>0$,
+\begin{equation}\label{eq:witness}
+ e_d(A)\le 3-2\sqrt2\,\cos^n(3\pi/(4n))<599/1000
+ \qquad(d\ge18).
+\end{equation}
+Here are rational checks that keep the smallest order in the
+range. Write $z_n=3(3.1416)/(4n)$ and
+$\tau=(12005/10000)/(141421/100000)$. We use
+$\pi<3.1416$, $\sqrt2>141421/100000$ and $\cos y\ge1-y^2/2$.
+For $n\ge19$, Bernoulli's inequality gives
+\[
+ \cos^n(3\pi/(4n))\ge(1-z_n^2/2)^n
+ \ge1-n z_n^2/2\ge1-19 z_{19}^2/2>\tau .
+\]
+For $n=18$, direct substitution gives $(1-z_{18}^2/2)^{18}>\tau$.
+For $n=17$ start with $p=1-(z_{17}/4)^2/2$ and apply the
+double-angle formula twice. Both $p$ and $2p^2-1$ are positive,
+and
+\[
+ \cos^{17}(3\pi/68)\ge\big(2(2p^2-1)^2-1\big)^{17}>\tau .
+\]
+The last comparisons follow by clearing positive denominators.
+This proves \eqref{eq:witness}.
+
+\section{Why three powers cost more}\label{sec:obstruction}
+
+We first impose full magnitude on each of the three coefficients.
+Define
+\begin{equation}\label{eq:mean}
+ m_d=\min_{0\le h\le1} R_d(h),\qquad
+ R_d(h)=3-4\left(\frac{1+h}{2}\right)^{d/2}+2h^d.
+\end{equation}
+This is a continuous minimum, and $m_d\le1$ by taking $h=1$.
+
+\begin{lemma}[Three signed powers]\label{lem:angles}
+For $d\ge2$ and $V_j=\pm v_j^{\otimes d}$ with $\norm{v_j}=1$,
+\[
+ \norm{V_0+V_1+V_2}_F^2\ge m_d .
+\]
+The sequence $m_d$ is nondecreasing, with $m_{18}>60915/100000$.
+\end{lemma}
+\begin{proof}
+Let $a,b,c'$ be the three pairwise inner products of the
+vectors, and $p,q,r$ the corresponding inner products of the
+signed powers. The determinant of their planar vector Gram
+matrix vanishes, and the power signs cancel in the product.
+\[
+ a^2+b^2+(c')^2=1+2abc',\qquad pqr=(abc')^d.
+\]
+If $p,q,r$ are all negative, $abc'<0$, so
+$|p|+|q|+|r|\le a^2+b^2+(c')^2\le1$ and the squared norm
+is at least one.
+
+Otherwise relabel so $r\ge0$ and write
+$|a|=\cos\alpha$, $|b|=\cos\beta$ with
+$\alpha,\beta\in[0,\pi/2]$. The squared norm is at least
+$3-2|a|^d-2|b|^d+2|c'|^d$. If $\alpha+\beta\ge\pi/2$,
+then $\cos^d\alpha+\cos^d\beta\le1$ and we are done.
+If $\alpha+\beta\le\pi/2$, the Gram equation gives
+$|ab-c'|=\sin\alpha\sin\beta$. Consequently
+$|c'|\ge\cos(\alpha+\beta)$, and a lower bound is
+\[
+ F(\alpha,\beta)
+ =3-2\cos^d\alpha-2\cos^d\beta+2\cos^d(\alpha+\beta).
+\]
+On the boundary of the closed triangle this function is at
+least one. At an interior minimum,
+\[
+ g(\alpha)=g(\beta)=g(\alpha+\beta),\qquad
+ g(x)=\sin x\cos^{d-1}x .
+\]
+On $(0,\pi/2)$ the derivative of $g$ has the sign of
+$1-d\sin^2 x$, so it vanishes at most once. Rolle's theorem
+excludes three distinct arguments. Hence $\alpha=\beta$.
+Here $F(\alpha,\alpha)=R_d(\cos(2\alpha))$, proving the bound.
+
+For $1\le n\le d$, convexity with exponent $s=d/n$ gives
+$((1+h)/2)^s\le(1+h^s)/2$. Thus
+$R_d(h)\ge R_n(h^s)\ge m_n$. For $d=18$ the endpoint values
+exceed $60915/100000$. Any interior minimum satisfies
+\[
+ 2h^{17}=((1+h)/2)^8,\qquad
+ 2h^9\left(\frac{2h}{1+h}\right)^8=1 .
+\]
+The function on the left of the second equation increases with $h$.
+Substitution bounds
+a solution between $\ell=948283/10^6$ and $r_0=948284/10^6$.
+Consequently $R_{18}(h)\ge3-4((1+r_0)/2)^9+2\ell^{18}
+>60915/100000$ at such a minimum.
+\end{proof}
+
+\smallhead{Allowing shorter coefficients}
+Let $Z$ be any feasible sum of three powers and put
+$L=\sum_j(1-|b_j|)$. Increasing each magnitude to one, with
+either sign at zero, changes the norm by at most $L$. Thus
+$\norm Z_F+L\ge\sqrt{m_d}$. Also $3-\langle T,Z\rangle\ge L$.
+For every $s\ge0$ with $As\le1$, use
+$\norm Z_F^2\ge2s\norm Z_F-s^2$ to obtain
+\begin{equation}\label{eq:penalty}
+ e_d^{\rm sym}(A)\ge2s\sqrt{m_d}-s^2
+ \qquad(d\ge2).
+\end{equation}
+For $d\ge18$, Lemma~\ref{lem:angles} gives
+$\sqrt{m_d}>78048/100000$. Taking $s=10/13$ for $0<A\le13/10$
+gives $e_d^{\rm sym}(A)>609/1000$. Together
+with \eqref{eq:witness} and \eqref{eq:gap} this proves the first
+claim of Theorem~\ref{thm:breaking}.
+
+\section{Ruling out symmetric outputs}\label{sec:output}
+
+Could nonsymmetric products still give a symmetric optimum?
+For three nonzero terms we test symmetry on two slots at a time.
+
+\begin{lemma}\label{lem:power}
+Let $d\ge6$ and $Z=\sum_j b_jP_j$ be symmetric, with three
+terms and $0<|b_j|\le1$. Either every term is a power up to
+sign or
+\[
+ Z=\lambda u^{\otimes d}+\mu v^{\otimes d},
+ \qquad \norm u=\norm v=1,\quad |\mu|\le1 .
+\]
+\end{lemma}
+\begin{proof}
+If all terms have a common factor line in one slot, the tensor
+is a multiple of a power. Indeed, in a common basis starting
+with that direction, any entry using the second direction in
+this slot vanishes. Symmetry then gives the same conclusion
+in every slot. We may take $\mu=0$.
+
+Suppose next that every pair of terms differs in factor line
+in at least four slots. Fix a term and any two slots. Outside
+the pair, choose two distinct slots in which to eliminate the
+other terms, one per slot. First choose a slot where the first
+rival differs from the fixed term. For the second rival there
+is still a slot outside the three already reserved. Contract
+there against the respective perpendiculars and in all remaining
+slots outside the pair against the fixed factors. A nonzero
+multiple of the fixed two-factor product survives. It must be
+symmetric, so the two factor lines agree. This proves the first
+alternative.
+
+In the remaining case two terms have the same factor line
+outside a set $B$ of at most three slots. Assume there is no
+slot with a line common to all three terms. For any two slots,
+there is a slot outside them and $B$, since $d\ge6$. There
+one perpendicular kills both terms and preserves the third.
+The same two-slot test shows that the third term is a power
+up to sign. Subtract it. What remains is symmetric with a
+common line in a slot, hence is a multiple of a power. The
+subtracted term keeps its original magnitude, giving the
+required bound on $|\mu|$.
+\end{proof}
+
+\begin{lemma}\label{lem:asymmetric}
+For $d\ge6$, if some $s\ge0$ with $As\le1$ satisfies
+\[
+ e_d(A)<\min\{e_d^{\rm sym}(A),2s-s^2\},
+\]
+then no minimizing tensor is symmetric.
+\end{lemma}
+\begin{proof}
+At an unrestricted optimum all three weights are nonzero by
+the bound $|\lambda_j|\ge\min\{1,A\}|c|$ of
+\cite[Theorem~1.1]{symmetry}. Suppose that $Z$ is symmetric.
+In the first case of Lemma~\ref{lem:power} we can absorb
+the signs into the coefficients. This would attain $e_d(A)$
+with powers. In the second case $|\lambda|\le\norm Z_F+|\mu|$,
+so $\langle T,Z\rangle\le|\lambda|+|\mu|\le\norm Z_F+2$.
+As $3-\langle T,Z\rangle\ge0$,
+\[
+ \mathcal E_A(Z)
+ \ge \norm Z_F^2+2s(3-\langle T,Z\rangle)
+ \ge \norm Z_F^2+2s(1-\norm Z_F)\ge2s-s^2 .
+\]
+Both cases contradict the hypotheses. The common rotation and
+rescaling preserve symmetry, giving the assertion for every $c\ne0$.
+\end{proof}
+
+With $s=10/13$, \eqref{eq:witness} gives $e_d(A)<2s-s^2$
+for $d\ge18$. This completes Theorem~\ref{thm:breaking}.
+
+\section{A positive limiting cost for powers}\label{sec:bounded}
+
+Set $\beta=2^{-1/3}$ and $m_\infty=3-3\beta$. For every $d\ge1$,
+\begin{equation}\label{eq:close}
+ m_\infty-\frac2d\le m_d\le m_\infty<\frac{16}{25}.
+\end{equation}
+Indeed, let $q=(1+h)/2$ for $h\in[0,1]$. Since
+$q^2-h=(1-q)^2$, the difference of powers satisfies
+\[
+ 0\le q^{2d}-h^d\le d(1-q)^2q^{2d-2}\le 1/d.
+\]
+The last inequality follows by squaring $d(1-q)q^{d-1}\le1$,
+which is Bernoulli's inequality at $(1-q)/q$ after dropping
+the nonnegative term $q^d$. Put $x=q^{d/2}$. Then
+\[
+ 3-4x+2x^4-m_\infty
+ =2(x-\beta)^2\big((x+\beta)^2+2\beta^2\big)\ge0 .
+\]
+Thus $R_d(h)\ge m_\infty-2/d$. Conversely, taking
+$h=\beta^{4/d}$ gives $x\ge\beta$ by the arithmetic-geometric
+mean inequality, and hence $R_d(h)\le m_\infty$. Finally
+$\beta>79/100$ by cubing, proving \eqref{eq:close}.
+
+\smallhead{Matching the norm and correlation}
+For $A\le5/4$ and $d\ge18$, take $s=\sqrt{m_d}$ in
+\eqref{eq:penalty}. This is allowed by \eqref{eq:close} and
+gives $e_d^{\rm sym}(A)\ge m_d$. For an upper bound take the
+power at angle zero with weight $1$, and the two powers at
+$\pm\theta$ with weights $-b$, $0\le b\le1$. If $\cos(d\theta)=-1$,
+\begin{equation}\label{eq:power-trial}
+ e_d^{\rm sym}(A)\le
+ 1+2b^2-4b\cos^d\theta+2b^2\cos^d(2\theta)+\frac2A(2-2b).
+\end{equation}
+Take $b=1$, $x=\sqrt{2\log 2/3}$ and
+\[
+ \theta_d=\frac{\pi}{d}
+ \left(2\left\lfloor\frac{x\sqrt d}{2\pi}\right\rfloor+1\right).
+\]
+Then $\cos(d\theta_d)=-1$ and
+$|\sqrt d\,\theta_d-x|\le\pi/\sqrt d$. Since
+$1-\cos\theta=2\sin^2(\theta/2)$, we have
+$d(\cos\theta_d-1)\to-x^2/2$ and
+$\cos^d\theta_d\to e^{-x^2/2}=\beta$.
+Likewise $\cos^d(2\theta_d)\to\beta^4$. The right side of
+\eqref{eq:power-trial} tends to $3-4\beta+2\beta^4=m_\infty$.
+This proves Theorem~\ref{thm:bounded}.
+
+\section{One exceptional slot}\label{sec:slot}
+
+We now allow the factors of each product to vary from slot to slot.
+The regime of interest has $\norm{Z}_F$ small and
+$\sum_j|b_j|$ appreciably larger than two. Then all three products
+are nearly parallel up to sign after deletion of a single slot. The two real
+coordinates in that slot will supply the complex vectors in
+\eqref{eq:trial}.
+
+\begin{lemma}\label{lem:slot}
+Let $0<r\le1/4$, $\norm{Z}_F\le r^6$ and $\sum_j|b_j|\ge2+2r$.
+For a set $I$ of slots put
+\[
+ D_{jk}(I)=\prod_{i\in I}\langle v_{ji},v_{ki}\rangle,\qquad
+ \delta_{jk}(I)=1-D_{jk}(I)^2 .
+\]
+There is a slot $h$ such that $E=\{h\}^c$ satisfies
+$\delta_{2j}(E)<r^2$ for every $j$.
+\end{lemma}
+\begin{proof}
+Write $a_j=|b_j|$, so $2r\le a_j\le1$. First, on the full set of
+slots $\Omega$, we have $\delta_{jk}(\Omega)\ge3r^2$ for distinct
+$j,k$. Indeed, let $\ell$ be the remaining index and take the inner
+product of $Z$ with $b_jP_j+b_kP_k-b_\ell P_\ell$. This gives
+\[
+ |a_j^2+a_k^2+2b_jb_k D_{jk}(\Omega)-a_\ell^2|\le 3r^6 .
+\]
+Each triangle inequality for the $a_j$ has slack at least $2r$.
+Thus $(a_j+a_k)^2-a_\ell^2$ and $a_\ell^2-(a_j-a_k)^2$ are
+both at least $4r^2$. Consequently
+$2a_ja_k(1-|D_{jk}(\Omega)|)\ge4r^2-3r^6\ge7r^2/2$.
+Squaring the bound $|D_{jk}(\Omega)|\le1-7r^2/4$ proves the claim.
+
+Next split the slots into $I,I^c$ and write $P_j^I$ for the
+restricted product. Test $Z$ against
+\[
+ (P_j^I-D_{jk}(I)P_k^I)\otimes
+ (P_j^{I^c}-D_{j\ell}(I^c)P_\ell^{I^c}).
+\]
+Only term $j$ can contribute. Expanding the test into four unit products
+with coefficients of magnitude at most one gives
+\[
+ a_j\delta_{jk}(I)\delta_{j\ell}(I^c)\le4r^6 .
+\]
+Hence the two deficits cannot both reach $r^2$.
+
+Choose an inclusion-minimal $I$ with $\delta_{01}(I)\ge r^2$.
+Then $\delta_{02}(I^c)<r^2$. For any proper subset $J$ of $I$,
+$\delta_{01}(J)<r^2$ implies $\delta_{01}(J^c)\ge r^2$, since
+deficits are subadditive on disjoint unions. It follows that
+$\delta_{02}(J)<r^2$. If $I$ split into two nonempty parts,
+their deficits together with that of $I^c$ would give
+$\delta_{02}(\Omega)<3r^2$. Figure~\ref{fig:slot} shows this
+contradiction. Thus $I=\{h\}$, and the test with $j=1,k=0$
+also gives $\delta_{12}(I^c)<r^2$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[chart]
+\node[mute,anchor=east] at (-.25,1.9) {pair $0,1$};
+\node[mute,anchor=east] at (-.25,0) {pair $0,2$};
+\draw[fill=mist] (0,1.56) rectangle (6,2.24);
+\draw[dashed] (6,1.56) rectangle (9,2.24);
+\node at (3,1.9) {$I$ minimal with $\delta_{01}(I)\ge r^2$};
+\node at (7.5,1.9) {$I^c$};
+\foreach \x/\tag in {1.5/J,4.5/{I\setminus J},7.5/{I^c}}{
+\draw[fill=faint] (\x-1.5,-.35) rectangle (\x+1.5,.35);
+\node at (\x,0) {$\delta_{02}(\tag)<r^2$};
+\draw[flowarrow] (\x,1.56) -- (\x,.35);}
+\node[fill=white] at (3,.95) {proper parts};
+\node[fill=white] at (7.5,.95) {cut test};
+\end{tikzpicture}
+\caption{Why a minimal set is a singleton. In a hypothetical split into
+two nonempty parts, each arrow applies the cut test, using minimality
+on the left. The three lower boxes cover all slots, yet their sum
+falls below the required full deficit $3r^2$.}\label{fig:slot}
+\end{figure}
+
+\begin{lemma}\label{lem:trial}
+Under the assumptions of Lemma~\ref{lem:slot} there is a choice in
+\eqref{eq:trial} with
+\[
+ V^2\le d\norm{Z}_F^2,\qquad \langle T_d(1),Z\rangle\le S+28r^2 .
+\]
+\end{lemma}
+\begin{proof}
+Identify each factor with its unit complex coordinate. For $i\in E$
+write $\overline{v_{2i}}v_{ji}=\alpha_{ji}(1+\ii q_{ji})$ with
+$\alpha_{ji},q_{ji}$ real. This is possible because the product of
+the real parts, $D_{2j}(E)$, is nonzero. Set
+\[
+ z_j=b_jD_{2j}(E)\overline{v_{2h}}v_{jh},\qquad
+ t_j=\sum_{i\in E} q_{ji},\qquad t_2=0 .
+\]
+In the product basis with first direction $v_{2i}$ and second
+direction $\ii v_{2i}$, group coordinates into complex pairs at $h$.
+The pair using the second direction precisely on $J\subseteq E$
+outside $h$ is $\sum_j z_j\prod_{i\in J}q_{ji}$. The empty set and
+the singletons therefore give
+\begin{equation}\label{eq:projections}
+ \left|\sum_jz_j\right|\le\norm{Z}_F,\qquad
+ \left|\sum_jz_j t_j\right|^2\le
+ d\sum_{i\in E}\left|\sum_jz_jq_{ji}\right|^2\le d\norm{Z}_F^2 .
+\end{equation}
+For a single slot,
+$|\alpha(1+\ii q)-\alpha e^{\ii q}|\le8(1-|\alpha|)$.
+For $|\alpha|<3/4$ use the triangle inequality. Otherwise $|q|\le1$
+and $|e^{\ii q}-1-\ii q|\le q^2$ with
+$|\alpha|q^2=(1-\alpha^2)/|\alpha|$. A telescoping product gives
+error at most $8(1-|D_{2j}(E)|)\le8r^2$ for term $j$, since each
+preceding replacement contributes a factor $|\alpha|$ to the next
+error. Removing the common unit phase $\prod_i v_{2i}$ now yields
+\[
+ \langle T_d(1),Z\rangle\le\left|\sum_j z_je^{\ii t_j}\right|+24r^2.
+\]
+Take $x=z_0/(1+r^6)$, $y=z_1/(1+r^6)$ and $u=t_0,v=t_1$.
+By \eqref{eq:projections}, $|z_0+z_1|\le1+r^6$, so this is feasible
+and the bound on $V$ holds. Replacing $z_2$ by $-z_0-z_1$ costs at
+most $r^6$. The resulting modulus is $(1+r^6)S$ and $S\le3$.
+\end{proof}
+
+\section{Passing to the triangle problem}\label{sec:limit}
+
+\smallhead{Realizing a triangle}
+We now reverse the construction and realize each fixed triangle
+by three products. For a choice in \eqref{eq:trial} put
+$(z_0,z_1,z_2)=(x,y,-x-y)$ and $(t_0,t_1,t_2)=(u,v,0)$.
+In order $d=n+1$ take the first factor, including its coefficient,
+to be $\lambda z_j$ and the other $n$ factors to be
+$e^{\ii t_j/n}$. Choose $|\lambda|=1$ to make the correlation $S$.
+A zero factor means a zero coefficient with arbitrary unit direction.
+Since $\sum_jz_j=0$, the squared norm is
+\[
+ \norm{Z}_F^2=-2\sum_{j<\ell}\Real(z_j\overline{z_\ell})
+ \left(1-\cos^n((t_j-t_\ell)/n)\right).
+\]
+For fixed $w$, write $c_n=\cos(w/n)$. Then
+$n^2(1-c_n)\to w^2/2$ by the half-angle identity. For large $n$
+the geometric sum and Bernoulli's inequality give
+\[
+ n(1-c_n)(1-n(1-c_n))\le 1-c_n^n\le n(1-c_n).
+\]
+Thus
+$d\norm{Z}_F^2\to-\sum_{j<\ell}\Real(z_j\overline{z_\ell})
+(t_j-t_\ell)^2=V^2$.
+
+\smallhead{A uniform lower bound}
+Suppose $c\ge0$, $B\le c$, and $B\le V^2+c(3-S)$ for every
+feasible choice. For $0<r\le1/4$ we claim
+\begin{equation}\label{eq:uniform}
+ B\le d r^{12},\quad c-r\le2d/A
+ \quad\Longrightarrow\quad
+ d\,e_d(A)\ge B-(28c+6)r .
+\end{equation}
+Indeed, the squared norm alone suffices if $\norm{Z}_F>r^6$.
+Otherwise replacing $2d/A$ by $c$ in the penalty can increase
+the scaled cost by at most $6r$. If $\sum_j|b_j|\le2+2r$,
+the new penalty is at least $c(1-2r)\ge B-2cr$.
+For larger coefficient mass apply Lemma~\ref{lem:trial} to obtain
+a lower bound $B-28cr^2$ for the new cost.
+
+\smallhead{Linear caps}
+At $x=y=1/2$ and $(u,v)=(\pi,-\pi)$ one has $V=0$ and $S=2$.
+Thus $H(a)\le2/a$. When $A_d/d\to a>0$, apply \eqref{eq:uniform}
+with $B=H(a)$ and $c=2/a$ for each fixed $r$, then let $r\downarrow0$.
+The construction above bounds the upper limit by the cost of every
+triangle, which proves convergence to $H(a)$.
+
+\section{The critical ratio and the sublinear limit}\label{sec:critical}
+
+Write $T_0=2\pi/3$ in this section. We will prove the sharp inequality
+\begin{equation}\label{eq:sharp}
+  2(S-2)\le a_* V^2 .
+\end{equation}
+To see the source of the constant, take
+$x=e^{-\ii\pi/3}$, $y=e^{\ii\pi/3}$ and angles $-t,t,0$.
+For $0\le t\le T_0$,
+\begin{equation}\label{eq:equilateral}
+ V^2=3t^2,\qquad S=1-\cos t+\sqrt3\sin t=1+2\cos(t-T_0).
+\end{equation}
+The maximum in \eqref{eq:critical} exists by compactness. Testing
+$t=\pi/2$ gives $a_*>4/21$. A maximizing $t$ in
+\eqref{eq:equilateral} gives equality in \eqref{eq:sharp} with $V>0$.
+
+\subsection{Two bounds for the correlation}
+
+Order the three real angles and subtract the middle one. Denote
+the resulting angles by $-u,0,v$, where $u,v\ge0$, and the two
+outer vectors by $X,Y$. Then $V=|vY-uX|$. Put
+\[
+ t=(u+v)/2,\quad s=(u-v)/2,\quad C=\cos t,\quad k=\sin t/t .
+\]
+We may take $t>0$ since $S=0$ at $t=0$. Multiplication by
+$e^{\ii s}$ gives
+\begin{align*}
+ S&=|Xe^{-\ii t}+Ye^{\ii t}-(X+Y)e^{\ii s}|\\
+  &=|(X+Y)(C+\ii k s-e^{\ii s})+\ii k(vY-uX)|.
+\end{align*}
+It follows that
+\begin{equation}\label{eq:line}
+ S\le 1-C+kV\quad(0<t\le\pi),\qquad
+ S\le 2-uvk^2/2+|k|V\quad(t>0).
+\end{equation}
+For the first bound, concavity of sine gives
+$k|s|\le\sin|s|$ for $|s|\le t\le\pi$. Also $k^2\ge C$, since
+$\tan(t/2)\ge t/2$ implies $k\ge(1+C)/2$ for $t<\pi$ and the
+endpoint follows directly. Using $2(1-\cos s)\le s^2$ when $C>0$,
+we obtain
+\[
+ |C+\ii k s-e^{\ii s}|^2-(1-C)^2
+   =2C(1-\cos s)+k^2s^2-2ks\sin s\le0 .
+\]
+For the second use $|C+\ii k s|^2=1-uvk^2$.
+
+The next bound is independent of $V$. For $\pi/3\le t\le T_0$,
+\begin{equation}\label{eq:steiner}
+ S\le 1-C+\sqrt3\sin t .
+\end{equation}
+To prove it, subtract a common point $W$ from the three unit complex
+numbers in the first formula for $S$. Since $|X|,|Y|,|X+Y|\le1$,
+the sum of their distances to $W$ bounds $S$. We choose $W$ on a
+segment ending at the middle point $B=e^{\ii s}$, as in
+Figure~\ref{fig:three-distances}. Compare the Fermat--Torricelli
+construction \cite[Theorems~1 and~2]{oprea}. The calculation
+below also covers degenerate triangles.
+
+Let $\alpha=\sin t/\sqrt3$, $q=C-3\alpha$, $D=|B-q|$ and
+$l+\ii m=(B-q)/D$. We have $\alpha\ge C$ and $q<0$ since
+$|C|\le1/2$. Also $l\ge\sqrt3|m|$, by expanding
+$\cos(|s|+\pi/3)\ge\cos(t+\pi/3)$. The identity
+\[
+ D^2-4\alpha l D=2(\cos s-C)(\alpha-C)\ge0
+\]
+places $W=q+4\alpha l(l+\ii m)$ on $[q,B]$. Direct squaring, using
+$l^2+m^2=1$, gives
+\[
+ |e^{\pm\ii t}-W|=2\alpha(l\mp\sqrt3 m).
+\]
+These lengths add up to $4\alpha l=|W-q|$. Including $|B-W|$
+gives $D\le1-q$ and proves \eqref{eq:steiner}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[chart,x=2.1cm,y=2.1cm]
+\coordinate (Q) at (-1.73205,0);
+\coordinate (U) at (0,1);
+\coordinate (L) at (0,-1);
+\coordinate (M) at (.866025,.5);
+\coordinate (W) at (.494872,.428571);
+\draw[black!50] (0,0) circle[radius=1];
+\draw[densely dashed,black!70] (U)--(Q)--(L)--cycle;
+\draw[line width=.95pt] (U)--(W)--(L) (W)--(M);
+\draw[black!70,line width=.75pt] (Q)--(W);
+\foreach \p in {Q,U,L,M,W}{\fill (\p) circle[radius=1.55pt];}
+\node[left] at (Q) {$q$};
+\node[above] at (U) {$e^{\ii t}$};
+\node[below] at (L) {$e^{-\ii t}$};
+\node[anchor=west] at (M) {$B=e^{\ii s}$};
+\node[anchor=north west] at (W) {$W$};
+\node[above=3pt] at ($(Q)!.46!(W)$) {$4\alpha l$};
+\node[anchor=west,align=left] at (1.34,-.12)
+{$|e^{\ii t}-W|+|e^{-\ii t}-W|$\\[2pt]
+$\displaystyle\quad=|W-q|$\\[7pt]
+$|W-q|+|B-W|=D$};
+\end{tikzpicture}
+\caption{The three distances for $\pi/3\le t\le 2\pi/3$.
+The dashed triangle locates $q$ in this illustration. The two
+lengths from $W$ to its upper and lower vertices add to the length
+of the gray segment from $q$ to $W$. The three bold segments
+therefore have total length $D$.}\label{fig:three-distances}
+\end{figure}
+
+\subsection{Proof of the sharp inequality}
+
+For $t\le\pi/3$ the two chords from the middle angle give
+$S\le 2\sin(u/2)+2\sin(v/2)\le4\sin(t/2)\le2$.
+For $\pi/3\le t\le\pi$, put $p=\sqrt3t$ and $M=1+C$.
+
+\smallhead{The range $t\le T_0$ and $kp\le2M$}
+Equations \eqref{eq:line} and \eqref{eq:steiner} give
+$S-2\le\min(kV-M,kp-M)$. Also $2(kp-M)\le a_*p^2$ by
+\eqref{eq:critical}. This suffices for $V\ge p$. For $V\le p$ use
+\[
+ (kp-M)V^2-(kV-M)p^2
+  =(p-V)\bigl(M(p+V)-kpV\bigr)\ge0 .
+\]
+
+\smallhead{The remaining range up to $\pi$}
+There is a $b\in[\pi/3,\min(t,T_0)]$ with
+$\sqrt3\sin b=2(1+\cos b)$, by continuity and the signs at
+$\pi/3$ and $\min(t,T_0)$. Squaring gives
+$3(1-\cos b)=4(1+\cos b)$, so \eqref{eq:critical} gives
+$1-\cos b\le2a_*b^2$. Concavity of sine on the half angles extends
+this to $1-C\le2a_*t^2$. Hence $k^2\le2Ma_*$. The first bound
+in \eqref{eq:line} and $(kV-2M)^2\ge0$ yield \eqref{eq:sharp}
+when $M>0$. At $M=0$ we have $k=0$.
+
+\smallhead{The range $t>\pi$}
+If $uv\ge21/4$, completing the square in the second bound of
+\eqref{eq:line} gives $2(S-2)\le V^2/(uv)\le4V^2/21$.
+Otherwise $u+v>2\pi$ forces the smaller of $u,v$ to be less
+than one and the larger to exceed five. Indeed, if both were at
+least one, $uv\ge u+v-1>21/4$. Let $\beta$ be the modulus of
+the vector at the larger angle in absolute value. The chord at
+the smaller has length at most one, so $S\le1+2\beta$, while
+$V\ge5\beta-1$. For $\beta\le1/2$ this suffices. Otherwise
+$(5\beta-4)^2\ge0$ gives $2(S-2)\le(2/15)V^2$.
+
+This proves \eqref{eq:sharp}. A trial beats $2/a$ precisely when
+$aV^2<2(S-2)$. The equality example and $H(a)\le2/a$ therefore
+give the two regimes in Theorem~\ref{thm:critical}.
+
+\smallhead{Certifying the decimals}
+Let $q_0=0.4950925$ and $b=T_0-q_0$. Use nine terms of each
+alternating series with the first omitted term as error bound, and
+a twenty-decimal enclosure of $\pi$. This gives strict lower
+bounds for $\cos q_0,\sin q_0,b$, respectively,
+\[
+ 0.8799247656439081895,\quad
+ 0.4751130463442497910,\quad
+ 1.5993026023931954923 ,
+\]
+with upper bounds obtained by adding $10^{-19}$ to each. The
+ratio at $b$ exceeds the lower endpoint in \eqref{eq:critical}.
+For the upper endpoint $U$, use the tangent
+$\cos(t-T_0)\le\cos q_0+\sin q_0(t-b)$. Writing $c_+,s_+$ for the
+upper trigonometric bounds and $s_-,b_-$ for the lower sine and
+angle bounds, direct rational arithmetic gives
+\[
+ 4c_+-4s_-b_- -2+\frac{4s_+^2}{3U}<0 .
+\]
+Thus $4\cos(t-T_0)-2<3Ut^2$ by completing the square.
+
+\subsection{Sublinear caps}
+
+At $t=T_0$ the choice \eqref{eq:equilateral} has $S=3$ and
+$V^2=4\pi^2/3$. The construction of Section~\ref{sec:limit}
+attains correlation three exactly, so it gives the required upper
+limit for every positive cap sequence, even one tending to zero.
+
+For the reverse bound fix $0<L<\sqrt3 T_0$. We claim that $S$ is
+uniformly bounded away from three whenever $V\le L$. For
+$t\le\pi/3$ we have $S\le2$. For $t>\pi$ use
+$|\sin t|\le\min(1,t-\pi)$ to get $|k|\le1/(\pi+1)$.
+Hence $S\le2+L/(\pi+1)<3$ by \eqref{eq:line}.
+On the compact interval $[\pi/3,\pi]$ an upper bound is
+\[
+ \min\left(1+2\cos(t-T_0),\,1-\cos t+\frac{\sin t}{t}L\right).
+\]
+By \eqref{eq:line} the second entry bounds $S$ throughout, and
+\eqref{eq:steiner} gives the first bound up to $T_0$.
+For $T_0<t\le\pi$ the second is no larger than the first since
+$L<\sqrt3t$ and $\sin t\ge0$. At $t=\pi$ both equal two.
+The first entry is strictly below three except at $T_0$, where the
+second is strictly below three. The maximum is thus less than three.
+
+Take $M<3$ bounding $S$ whenever $V\le L$ and set
+$B=L^2$, $c=\max(B,B/(3-M))$. Then $V^2+c(3-S)\ge B$ for
+every trial, by splitting at $V=L$. As $A_d/d\to0$, the hypotheses
+of \eqref{eq:uniform} hold eventually for every fixed $r$ in its
+range. Let $r\downarrow0$ and then $L\uparrow\sqrt3 T_0$. This
+proves the sublinear assertion of Theorem~\ref{thm:critical}.
+
+\section{The cost of powers and the first return}\label{sec:return}
+
+\subsection{Powers at a linear cap}
+
+We now use Lemma~\ref{lem:slot} to show why powers behave
+differently from general products. For $d\ge2$ and $0<r\le1/4$,
+a sum of three powers with $|b_j|\le1$ satisfies
+\begin{equation}\label{eq:mass}
+ \norm Z_F\le r^6\quad\Longrightarrow\quad
+ \sum_j|b_j|<2+2r.
+\end{equation}
+Indeed, if the sum of the magnitudes reached $2+2r$, that lemma
+would give a slot $h$ with $\delta_{20}(\{h\}^c)<r^2$.
+For powers, the local inner product is the same in every slot.
+As $d-1\ge1$, we have
+$\delta_{20}(\{h\})\le\delta_{20}(\{h\}^c)$. Subadditivity then
+gives $\delta_{20}(\Omega)<2r^2$, contradicting the full deficit
+bound $3r^2$ in the proof of the lemma. Hence
+\[
+ e_d^{\rm sym}(A)\le r^{12}
+ \quad\Longrightarrow\quad
+ A e_d^{\rm sym}(A)\ge2(1-2r)
+\]
+by the correlation penalty.
+
+For $A_d/d\to a>0$, take $b=1/2$, $\theta=\pi/d$ in
+\eqref{eq:power-trial}. Then
+\[
+ e_d^{\rm sym}(A_d)\le
+ 2(1-\cos^d(\pi/d))-\tfrac12(1-\cos^d(2\pi/d))+\frac2{A_d}.
+\]
+Upon multiplication by $d$, the first two limits cancel by
+Section~\ref{sec:limit}. This gives an upper limit of at most
+$2/a$. In particular $e_d^{\rm sym}(A_d)\to0$, so the preceding
+lower bound applies eventually for each fixed $r$. Letting
+$r\downarrow0$ gives the limit $2/a$. This completes
+Theorem~\ref{thm:critical}. In particular,
+\begin{equation}\label{eq:lead-diff}
+ d\big(e_d^{\rm sym}(A_d)-e_d(A_d)\big)
+ \longrightarrow 2/a-H(a),
+\end{equation}
+which is positive exactly for $0<a<a_*$.
+
+\subsection{Uniform strictness below the critical ratio}
+
+We prove Corollary~\ref{cor:return}. Both minima are continuous
+in $A>0$ by compactness of the fixed parameter spaces in
+\eqref{eq:cost}. The equality set in \eqref{eq:first} is nonempty
+by the large-cap result of \cite[Theorem~1.2]{symmetry}. By
+Theorem~\ref{thm:breaking} it lies above $13/10$, so its infimum
+is positive and belongs to the set.
+
+Now fix $0<a<a_*$. Choose a trial in \eqref{eq:trial} and
+$0<r\le1/4$ such that
+\[
+ aV^2+2(3-S)<2(1-2r).
+\]
+This is possible since $H(a)<2/a$. Realize the trial as in
+Section~\ref{sec:limit}, obtaining sums $Z_d$ with correlation
+$S$ and $d\norm{Z_d}_F^2\to V^2$. For all sufficiently large
+$d$, uniformly over $0<A\le ad$,
+\begin{equation}\label{eq:strict}
+ A e_d(A)\le ad\norm{Z_d}_F^2+2(3-S)<2(1-2r),
+ \qquad e_d(A)<r^{12}.
+\end{equation}
+For the second inequality use a separate trial. Taking
+$x=2\pi/3$ in \eqref{eq:ray} gives the bound
+$3-2\cos^n(x/n)-\cos^n(2x/n)$, which tends to zero
+independently of $A$.
+
+By \eqref{eq:mass} and its consequence, \eqref{eq:strict} rules
+out equality. Hence $A_{\rm first}(d)>ad$.
+
+\begin{samepage}
+Finally take $s=\min(r,1/A)$ in Lemma~\ref{lem:asymmetric}.
+If $s=r$, the bound $e_d(A)<r^{12}$ gives $e_d(A)<2s-s^2$.
+If $s=1/A$, then $A(2s-s^2)=2-1/A\ge2-r$ and the first
+inequality in \eqref{eq:strict} suffices. This excludes every
+symmetric optimal tensor throughout the interval.
+\end{samepage}
+
+\smallhead{Formalization and assistance}
+The distribution at
+\href{https://github.com/ixixi/flattening-border-rank/tree/v1.2.0}{%
+\texttt{ixixi/flattening-border-rank}, tag \texttt{v1.2.0}},
+contains this paper, the matching statement index
+\texttt{FORMALIZATION.md} and checks in \texttt{checks/Verify.lean}.
+The \href{https://github.com/ixixi/flattening-border-rank/tree/d037951740ab4cbd1cfb6b3172c1a899a540485d/FlatteningBorderRank}{%
+Lean source at commit \texttt{d037951740ab}} uses the conventions of \cite{sim}.
+
+AI systems contributed to proofs, literature searches, formalization,
+writing, diagrams and typesetting. An AI-generated note supplied the three-term
+construction, the obstruction for powers and a proposed asymptotic
+analysis. The proofs here sharpen the finite estimates and use a
+different reduction to the triangle problem and a three-distance
+bound for the critical ratio.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.2pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{eu}
+H.~Eisenmann and A.~Uschmajew,
+\emph{Maximum relative distance between real rank-two and rank-one tensors}.
+\href{https://arxiv.org/abs/2111.12611v3}{arXiv:2111.12611v3} (2022).
+
+\bibitem{friedone}
+S.~Friedland, \emph{Best rank one approximation of real symmetric tensors can be chosen symmetric}.
+\href{https://arxiv.org/abs/1110.5689v3}{arXiv:1110.5689v3} (2012).
+
+\bibitem{mk}
+O.~Mickelin and S.~Karaman,
+\emph{Optimal orthogonal approximations to symmetric tensors cannot always be chosen symmetric}.
+\href{https://arxiv.org/abs/1906.06407v1}{arXiv:1906.06407v1} (2019).
+
+\bibitem{approximation}
+Y.~Odagiri, \emph{Exact Low-Rank Approximation Errors for Real Binary Harmonic Tensors}.
+\href{https://github.com/ixixi/flattening-border-rank/blob/v1.2.0/paper/approximation.pdf}{Companion preprint} (2026).
+
+\bibitem{sim}
+Y.~Odagiri,
+\emph{Simultaneous approximation by tensors of bounded flattening rank}.
+\href{https://github.com/ixixi/simultaneous-flattening-approximation/tree/v1.1.1}{Preprint v1.1.1} (2026).
+Lean dependency pinned to
+\href{https://github.com/ixixi/simultaneous-flattening-approximation/tree/v1.1.0}{tag v1.1.0}.
+
+\bibitem{symmetry}
+Y.~Odagiri, \emph{Symmetry and Uniqueness in Coefficient-Constrained Approximation of Binary Harmonic Tensors}.
+\href{https://github.com/ixixi/flattening-border-rank/blob/v1.2.0/paper/symmetry.pdf}{Companion preprint} (2026).
+
+\bibitem{oprea}
+C.~Oprea, \emph{The Torricelli point and some applications in algebra}.
+\href{https://amj-math.com/wp-content/uploads/2015/12/AMJ2014-vol1iss2.pdf}{Arhimede Mathematical Journal \textbf{1} (2014), no.~2, 59--72}.
+
+\bibitem{phan}
+A.-H.~Phan, P.~Tichavsk\'y and A.~Cichocki,
+\emph{Error preserving correction for CPD and bounded-norm CPD}.
+\href{https://arxiv.org/abs/1709.08349v1}{arXiv:1709.08349v1} (2017).
+
+\end{thebibliography}
+\endgroup
+\end{document}

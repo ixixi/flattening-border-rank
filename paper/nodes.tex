@@ -1,0 +1,813 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{xcolor,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{gray}{0.08}
+\definecolor{mist}{gray}{0.89}
+\definecolor{faint}{gray}{0.97}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\tikzset{
+  chart/.style={font=\small,>=Stealth,line width=.55pt},
+  block/.style={draw=ink,fill=mist,minimum height=7.3mm,align=center,inner sep=3pt},
+  probe/.style={draw=black!75,dashed,fill=white,minimum height=7.3mm,align=center,inner sep=3pt},
+  plate/.style={draw=black!75,fill=faint,minimum height=7.3mm,align=center,inner sep=3pt},
+  flowarrow/.style={->,draw=ink,line width=.75pt},
+  mute/.style={font=\small\sffamily,text=black!85}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\br}{\underline{R}_{\CC}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\smallhead}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\allowdisplaybreaks[1]
+\setlength\emergencystretch{1.5em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\newcommand{\rbr}{\underline{R}_{\RR}}
+\newcommand{\PaperTitle}{Maximizing the Minimum Absolute Derivative at the Roots of a Polynomial}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries\fontsize{16}{20}\selectfont
+  Maximizing the Minimum Absolute Derivative\\at the Roots of a Polynomial}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 28 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Among monic polynomials of degree $k\ge2$ with all roots real
+and their squares summing to one, we maximize the least absolute derivative at a root.
+There is a unique maximizing polynomial. Its roots are simple and
+symmetric about zero. For odd $k$ they are scaled Chebyshev extrema.
+For even $k\ge4$ the interior roots come from two reflected Jacobi
+polynomials with a parameter fixed by one vanishing integral.
+We compute the optimum without finding those roots. For $k\ge3$ the ratio of the absolute
+derivatives at an interior root and at an endpoint is $1/2$ for odd $k$ and
+a smaller number $a_{k-1}$ for even $k$, with $(k-1)^3(1/2-a_{k-1})\to8/\pi^2$.
+\end{abstract}
+
+\section{A derivative bound at every root}\label{sec:intro}
+
+Let $\omega_y(X)=\prod_{j=0}^{k-1}(X-y_j)$, with real roots listed
+with multiplicity. If $\sum_j y_j^2=1$, how large can we make
+the smallest of $|\omega_y'(y_0)|,\ldots,|\omega_y'(y_{k-1})|$?
+The normalization fixes scale but leaves the center of the roots
+free. For simple roots this amounts to minimizing the largest
+absolute value of the unscaled barycentric weights $1/\omega_y'(y_j)$.
+
+\smallhead{Extremal roots}
+Schur's discriminant problem, as stated by Popoviciu
+\cite[Theorem~XIII, p.~84]{pop}, also bounds the sum of squares of
+the roots by one. It maximizes the discriminant and leads to scaled
+Hermite zeros. We maximize the \emph{least} absolute derivative at
+a root. For divided differences on an interval, Rogers
+\cite[Theorem~3]{rogers} minimizes the sum of the absolute reciprocal
+derivatives. Section~\ref{sec:odd} compares the resulting grids.
+
+Our motivation comes from approximation by sums of products.
+There, reciprocal derivatives describe the limiting fractions of
+a coefficient bound used by the terms \cite{symmetry}. Here all
+parameters concern the roots alone.
+
+\smallhead{A change of scale}
+For any real tuple put $D_j(y)=\prod_{\ell\ne j}(y_j-y_\ell)$
+and define
+\begin{equation}\label{eq:nodes}
+ V_k=\min\left\{\sum_j y_j^2\,\middle|\,
+ y_0>\cdots>y_{k-1},\quad \sum_j y_j=0,\quad
+ |D_j(y)|\ge1\ \text{for all }j\right\}.
+\end{equation}
+These are real nodes. Their inverse products $1/D_j$ are the leading
+coefficients of the Lagrange basis polynomials.
+
+The ordered minimizer $y^*$ exists and is unique
+(Lemma~\ref{lem:nodes}). We show that it gives the entire set
+of maximizers for the original question.
+
+\begin{theorem}[Least nodal derivative]\label{thm:extremal}
+Let $k\ge2$ and $\omega_y(X)=\prod_{j=0}^{k-1}(X-y_j)$ for
+$y\in\RR^k$. Then
+\[
+ \max_{\sum_j y_j^2=1}\min_j|\omega_y'(y_j)|
+       =(\sqrt{V_k})^{-(k-1)}.
+\]
+All maximizers are permutations of $y^*/\sqrt{V_k}$. In particular,
+every maximizer is centered. To obtain the maximizing nodes,
+normalize the pair $(1,-1)$ for $k=2$, the Chebyshev extrema in
+Theorem~\ref{thm:odd} for odd $k\ge3$, or the roots of the balanced
+Jacobi product with endpoints in Theorem~\ref{thm:even} for even $k\ge4$.
+\end{theorem}
+
+For example, the four optimal roots are proportional to
+$\sqrt5,1,-1,-\sqrt5$. The two inner roots have the least
+absolute derivative. The ratio of this derivative magnitude
+to that at either endpoint is $1/\sqrt5$. Figure~\ref{fig:nodes}
+compares the reciprocal derivatives for four and five nodes.
+
+\smallhead{How to construct the polynomial}
+Section~\ref{sec:nodes} proves the scale change. The main issue
+then is how to certify a candidate on which all interior constraints
+are tight. Section~\ref{sec:odd} represents the multipliers by an
+interpolation polynomial. For odd $k$ this works on the Chebyshev
+grid. For even $k\ge4$, Section~\ref{sec:even} constructs the
+reflected pair of Jacobi factors, and Section~\ref{sec:balance}
+uses a zero integral to produce the required signs. Finally
+Section~\ref{sec:values} gives an equation in one variable and the
+asymptotics of the endpoint weights.
+
+\section{The interpolation problem}\label{sec:nodes}
+
+\begin{lemma}[Centered nodes]\label{lem:nodes}
+For $k\ge2$ the feasible set in \eqref{eq:nodes} is nonempty, closed and convex.
+There is a unique optimizer $y^*$, with $y^*_j=-y^*_{k-1-j}$ and
+$V_k>0$. Without the ordering constraint the optimizers are exactly
+its permutations.
+\end{lemma}
+\begin{proof}
+Subtract the indices $0,\ldots,k-1$ from their mean. The resulting
+nodes are centered and all pairwise distances are at least one.
+The inequalities $|D_j|\ge1$ exclude collisions, so replacing strict
+order by weak order gives the same closed set. The sublevel of the
+sum of squares determined by this test point is compact after
+intersection with the feasible set. On the ordered chamber every
+$|y_i-y_j|$ with $i\ne j$ is positive affine. Thus $\log|D_i|$ is
+concave and its nonnegative superlevel set is convex. The objective
+is strictly convex, so the minimizer is unique. Reflection followed
+by reversal preserves feasibility and the objective, giving the stated
+symmetry. Distinctness implies positivity. Sorting any unordered
+tuple preserves the objective and permutes the constraints.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extremal}]
+Differentiating the product gives $\omega_y'(y_j)=D_j(y)$ even
+with coincident nodes, which make the minimum zero. At $y^*$ some
+$|D_j|=1$, since otherwise a small contraction of the tuple would
+preserve feasibility and improve the objective.
+
+Let $r=\sqrt{V_k}$. If a unit tuple $y$ has minimum at least
+$r^{-(k-1)}$, then $z=ry$ satisfies all derivative bounds in
+\eqref{eq:nodes} and has squared norm $V_k$. Subtracting its mean
+$m$ preserves all differences and reduces the squared norm to
+$V_k-km^2$. Lemma~\ref{lem:nodes} forces $m=0$ and identifies $z$
+up to permutation. Conversely each permutation of $y^*/r$ has unit
+norm and attains the proposed value by the tight constraint.
+The explicit forms follow from Proposition~\ref{prop:small} and
+Theorems~\ref{thm:odd} and~\ref{thm:even}.
+\end{proof}
+
+\begin{proposition}[Small degrees]\label{prop:small}
+The first three optimizing tuples and values are
+\[
+\begin{array}{ccl}
+ k & V_k & y^*\\ \hline
+ 2 & 1/2 & (1/2,-1/2)\\
+ 3 & 2 & (1,0,-1)\\
+ 4 & 3 & (\sqrt5/2,1/2,-1/2,-\sqrt5/2).
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+The displayed nodes are feasible by substitution. For $k=2$ the
+squared distance is at most twice the sum of squares. For $k=3$
+the middle constraint on the symmetric optimizer $(b,0,-b)$ gives
+$b^2\ge1$. For $k=4$ write the optimizer as $(b,a,-a,-b)$ with
+$0<a<b$. The constraint at $a$ gives $2a(b^2-a^2)\ge1$. Hence
+\[
+ a(2a^2+2b^2-3)
+ =[2a(b^2-a^2)-1]+(2a-1)^2(a+1)\ge0.
+\]
+This gives the stated lower bounds and uniqueness finishes the proof.
+\end{proof}
+
+\section{The Chebyshev bound and its equality cases}\label{sec:odd}
+
+On $[-1,1]$, Rogers \cite[Theorem~3]{rogers} shows that the
+Chebyshev extrema uniquely minimize the operator norm
+$\sum_j |D_j|^{-1}$ of the divided difference. Their endpoint
+weights have half the magnitude of
+the interior weights \cite[(5.4)]{bary}. In \eqref{eq:nodes} we bound
+each $|D_j|^{-1}$ separately and minimize the sum of squares of the
+nodes. For $k\ge3$ the same grid after scaling gives an upper
+bound. Its optimality depends on parity.
+
+\subsection{Certifying a minimum}
+
+For strictly decreasing $x$ and real multipliers $\mu_i$ write
+\[
+ s_i(x,\mu)=\sum_{j\ne i}\frac{\mu_i+\mu_j}{x_i-x_j}.
+\]
+\begin{lemma}\label{lem:slope}
+Suppose $y$ is feasible and there exist $\mu_i\ge0$ and $\rho>0$
+with $\mu_i\log|D_i(y)|=0$ and $s_i(y,\mu)=\rho y_i$ for all $i$.
+Then $y=y^*$.
+\end{lemma}
+\begin{proof}
+For any feasible $z$ put $v=z-y$. Apply $\log t\le t-1$ to
+$t=(z_i-z_j)/(y_i-y_j)>0$. Then
+\[
+ \begin{aligned}
+ 0&\le\sum_i\mu_i(\log|D_i(z)|-\log|D_i(y)|)\\
+ &\le\sum_i\mu_i\sum_{j\ne i}\frac{v_i-v_j}{y_i-y_j}
+ =\sum_i s_i(y,\mu)v_i=\rho\, y\cdot v .
+ \end{aligned}
+\]
+Expanding $\norm{y+v}^2$ gives $\norm{z}^2\ge\norm{y}^2$.
+Use Lemma~\ref{lem:nodes}.
+\end{proof}
+
+There is a polynomial way to compute all the $s_i$ at once.
+Write $k=n+1$, and let $H$ be a nonzero scalar multiple of
+$\prod_{j=0}^n(X-x_j)$. The polynomial $B$ of degree at most $n$
+with $B(x_i)=\mu_i H'(x_i)$ satisfies
+\[
+ B(X)=\sum_j\mu_j\frac{H(X)}{X-x_j},\qquad
+ B'(x_i)=H'(x_i)s_i(x,\mu).
+\]
+The first equality is interpolation. In the derivative at $x_i$
+the terms with $j\ne i$ give $\mu_j H'(x_i)/(x_i-x_j)$.
+Differentiating the product with $X-x_i$ removed gives the remaining
+contribution $\mu_i H'(x_i)\sum_{j\ne i}(x_i-x_j)^{-1}$.
+
+\subsection{A polynomial for the multipliers}
+
+\begin{theorem}\label{thm:odd}
+For $n\ge2$ set $x_i=\cos(i\pi/n)$, $0\le i\le n$, and
+$a=(2^{n-1}/n)^{1/n}$. The nodes $a x$ are feasible for $k=n+1$,
+with
+\[
+ D_i(a x)=(-1)^i
+ \begin{cases}
+ 2&i=0,n,\\
+ 1&0<i<n.
+ \end{cases}
+\]
+If $n$ is even, $y^*=a x$ and $V_{n+1}=\tfrac{n+2}{2}a^2$.
+The reciprocal derivative magnitudes at $y^*$ in this case are
+$1/2$ at the two endpoints and $1$ at each interior node.
+\end{theorem}
+
+\begin{proof}
+The nodes $x_i$ decrease strictly and sum to zero by reflection.
+The double-angle formula and $\sum_{i=0}^{n-1}\cos(2i\pi/n)=0$
+give $\sum_i x_i^2=(n+2)/2$. Write $T=T_n$, $U=U_{n-1}$ for
+the Chebyshev polynomials given by $T_r(\cos\theta)=\cos(r\theta)$,
+$U_{r-1}(\cos\theta)\sin\theta=\sin(r\theta)$. We use the identities
+\[
+ H=(X^2-1)U=2^{n-1}\prod_{i=0}^n(X-x_i),\qquad
+ nT=XU+(X^2-1)U',\qquad H'=nT+XU .
+\]
+The factorization follows from the roots of $U$ and its leading
+coefficient $2^{n-1}$. The middle identity is the standard Chebyshev
+derivative relation. The product rule gives the last equality. At interior nodes $U(x_i)=0$,
+and at the endpoints $x_i U(x_i)=nT(x_i)$. Since
+$T(x_i)=(-1)^i$, the equality $D_i(a x)=a^n H'(x_i)/2^{n-1}$
+gives the stated products and hence feasibility.
+
+Take $n$ even. The case $n=2$ follows from the sum of squares
+$2=V_3$ in Proposition~\ref{prop:small}. For $n>2$ set
+\[
+ \mu_i=1-x_i^2-\frac{2}{n^2}\big(1-(-1)^i\big).
+\]
+Both endpoint multipliers vanish. At interior nodes
+$\sin(i\pi/n)\ge2/n$ by reflection and the chord bound on
+$[0,\pi/2]$. Thus $\mu_i\ge0$ and $|D_i(a x)|=1$ wherever
+$\mu_i>0$.
+
+The required interpolating polynomial is
+\[
+ \begin{aligned}
+ B&=n\big[(1-X^2)T+XH\big]+\frac2n(1-T)\\
+  &=n(X^2-1)U_{n-2}+\frac2n(1-T).
+ \end{aligned}
+\]
+The second expression uses $T=XU-U_{n-2}$ and shows $\deg B\le n$.
+In the first expression, substitution of $H(x_i)=0$ and
+$T(x_i)=(-1)^i$ gives $B(x_i)=\mu_i H'(x_i)$, including zero
+at both ends. Differentiate the first expression using $T'=nU$
+and $H'=nT+XU$. Evaluating at $x_i$ removes the term $nH$ and gives
+\[
+ B'(x_i)-(n-2)x_i H'(x_i)=(2-n^2)(x_i^2-1)U(x_i)=0 .
+\]
+Thus $s_i(x,\mu)=(n-2)x_i$ and
+$s_i(a x,\mu)=(n-2)(a x_i)/a^2$. Lemma~\ref{lem:slope}
+applies with $\rho=(n-2)/a^2>0$. The sum of squares gives $V_{n+1}$
+and the products give the reciprocal derivative magnitudes.
+\end{proof}
+
+What if $n\ge3$ is odd? The factor $1-(-1)^i$ now survives at the
+left endpoint $i=n$, so the proposed multiplier fails to vanish there.
+In fact the grid loses optimality.
+
+\begin{corollary}\label{cor:cheb}
+For every $n=k-1\ge1$,
+\[
+ V_{n+1}\le\frac{n+2}{2}\left(\frac{2^{n-1}}n\right)^{2/n},
+\]
+with equality exactly for odd $k$.
+\end{corollary}
+\begin{proof}
+For $n=1$, compare $V_2=1/2$ with $3/2$. For $n\ge2$ the right
+side is the sum of squares of the feasible Chebyshev grid of
+Theorem~\ref{thm:odd}, optimal for even $n$. For odd $n\ge3$ the
+Jacobi construction below gives an optimizer with reciprocal endpoint
+products strictly less than $1/2$. The grid has endpoint values
+$1/2$, so uniqueness implies strict inequality. We prove
+Theorem~\ref{thm:even} independently of this comparison.
+\end{proof}
+
+Figure~\ref{fig:nodes} compares the reciprocal derivatives for two
+successive degrees. The four-node example in
+Proposition~\ref{prop:small} already displays the change at the
+endpoints. At $k=2$ both $|D_j(y^*)|$ are one.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[chart]
+ \foreach \u/\title in {0/{odd $k=5$},7.35/{even $k=4$}}{
+  \begin{scope}[xshift=\u cm]
+   \draw[black!70] (-2.95,0)--(2.95,0);
+   \draw[dashed] (-2.95,1.22)--(2.95,1.22);
+   \draw[dotted] (-2.95,2.44)--(2.95,2.44);
+   \node[mute] at (0,3.02) {\title};
+  \end{scope}
+ }
+ \node at (3.675,1.22) {$1/2$};
+ \node at (3.675,2.44) {$1$};
+ \foreach \j in {0,...,4}{
+    \pgfmathsetmacro{\x}{2.65*cos(45*\j)}
+    \pgfmathsetmacro{\h}{(\j==0 || \j==4) ? 1.22 : 2.44}
+    \draw[line width=1pt] (\x,0)--(\x,\h);
+    \fill (\x,\h) circle[radius=2.5pt];
+    \draw (\x,0)--(\x,-.07) node[below] {$y^*_{\j}$};
+ }
+ \foreach \j/\w in {0/1,1/{1/sqrt(5)},2/{-1/sqrt(5)},3/-1}{
+    \pgfmathsetmacro{\x}{7.35+2.65*(\w)}
+    \pgfmathsetmacro{\h}{(\j==0 || \j==3) ? 2.44/sqrt(5) : 2.44}
+    \draw[line width=1pt] (\x,0)--(\x,\h);
+    \fill (\x,\h) circle[radius=2.5pt];
+    \draw (\x,0)--(\x,-.07) node[below] {$y^*_{\j}$};
+ }
+ \node at (0,-.96) {endpoint fraction $1/2$};
+ \node at (7.35,-.96) {endpoint fraction $1/\sqrt5$};
+\end{tikzpicture}
+\caption{The heights are $1/|D_j(y^*)|$ at the minimizing nodes
+in~\eqref{eq:nodes}. Dashed and dotted lines mark $1/2$ and $1$.
+The optimal nodes run from right to left in increasing index order.
+Each panel scales the horizontal axis by its own outermost node.}
+\label{fig:nodes}
+\end{figure}
+
+\section{An even number of nodes}\label{sec:even}
+
+Put $k=2m+2$, $m\ge1$, so $n=k-1=2m+1$.
+We seek $2m$ interior roots with equal derivative magnitudes and
+alternating signs. A product of two reflected factors lets us assign
+one sign to the zeros of each factor. The Wronskian below controls
+both signs at once, leaving a parameter free to make the two
+endpoint multipliers vanish.
+
+Write $p=X^2-1$ and $L=m(m+1)$. For $0\le a\le1/2$ let $f_a$ be
+the monic Jacobi polynomial of degree $m$ with parameters $(-a,a)$.
+In the convention of \cite[Table~18.8.1, row~1]{dlmf}, this means
+the monic solution of
+\begin{equation}\label{eq:jacobi}
+ (p f_a')'=2a f_a'+L f_a .
+\end{equation}
+Define
+\[
+ g_a(X)=(-1)^m f_a(-X),\qquad F_a=f_a g_a,\qquad
+ H_a=pF_a,\qquad I_a(x)=\int_x^1 H_a(t)\,dt .
+\]
+Thus $H_a$ is even and monic of degree $n+1$.
+
+\begin{theorem}[Jacobi nodes]\label{thm:even}
+There is a unique $a=a_n\in(0,1/2)$ satisfying
+\[
+ I_a(-1)=\int_{-1}^{1}H_a(t)\,dt=0.
+\]
+For this $a$, $H_a$ has $n+1$ distinct roots
+$1=x_0>x_1>\cdots>x_n=-1$. With $b=(2aF_a(1))^{-1/n}>0$,
+\[
+ y_i^*=b x_i,\qquad
+ V_{n+1}=b^2\left(\frac{n+2}{2}-\frac{1-4a^2}{2(n-2)}\right),
+ \qquad
+ \frac{1}{|D_i(y^*)|}=
+ \begin{cases}
+ a & i=0,n,\\
+ 1 & 0<i<n .
+ \end{cases}
+\]
+\end{theorem}
+
+For comparison, Wang, Huybrechs and Vandewalle
+\cite[Corollary~3.8]{whv} give barycentric weights for
+Gauss--Jacobi--Lobatto grids, whose interior nodes come from a
+single Jacobi polynomial. Here the interior polynomial is a product.
+The proof of Theorem~\ref{thm:even} occupies this section and Section~\ref{sec:balance}.
+
+\subsection{Two identities for the product}
+
+If $f_a=\sum_{j=0}^m h_jX^j$, equating coefficients in
+\eqref{eq:jacobi} with $h_m=1$, $h_{m+1}=0$ gives
+\[
+ (L-j(j+1))h_j=-(j+1)\big((j+2)h_{j+2}+2a h_{j+1}\big),
+ \qquad 0\le j<m.
+\]
+This determines $f_a$ uniquely and its coefficients are polynomial
+in $a$. Reflection gives the equation for $g_a$ with $a$ replaced
+by $-a$. Suppress subscripts and put $W=f'g-fg'$. Subtraction
+gives $(pW)'=2aF'$, so evaluation at $1$ yields
+\begin{equation}\label{eq:wronskian}
+ pW=2a(F-F(1)).
+\end{equation}
+At a simple interior zero of $H$, the product rule gives
+$H'=pW=-2aF(1)$ if $f$ vanishes and $H'=-pW=2aF(1)$ if $g$
+vanishes. We still have to prove that the desired roots exist
+and are simple.
+
+For $R=(pf')(pg')$ the same equations give
+\[
+ R'=LpF',\qquad p(pF')'=2apW+2LpF+2R.
+\]
+Differentiating the second identity yields
+$[p(pF')']'=4a^2F'+4L(XF+pF')$.
+Thus if $u=1-4a^2$, the polynomial $F$ satisfies $\mathcal L F=0$ for
+\[
+ \mathcal L P=(n^2-1)(XP+pP')+(1-u)P'-[p(pP')']'.
+\]
+A nonzero polynomial of degree $q<2m$ cannot solve this equation.
+In $\mathcal L P$ its leading coefficient is multiplied by
+$(q+1)(2m-q)(2m+q+2)$ at $X^{q+1}$.
+
+\subsection{A triangular expansion}
+
+The operator $\mathcal L$ allows us to compare $F_a$ pointwise
+for different $a$. Sums over frequencies $j,\ell$ use only
+$1,3,\ldots,n$. Starting with $c_n=1$, compute in
+descending order
+\begin{equation}\label{eq:jacrec}
+ j c_j(u)=u\sum_{\ell>j}
+       \frac{\ell^2-j^2}{n^2-j^2}\,c_\ell(u),\qquad j<n .
+\end{equation}
+In particular $c_{n-2}=u/(n-2)$. We claim
+\begin{equation}\label{eq:chebexp}
+ 2^{n-1} F_a=\sum_j c_j(u) U_{j-1},\qquad
+ 2^{n-1} F_a(1)=\sum_j j c_j(u).
+\end{equation}
+
+Indeed, for $U=U_{j-1}$ we have $XU+pU'=jT_j$ and $T_j'=jU$,
+so $(pU')'=(j^2-1)U-XU'$. Multiplying by $p$, differentiating
+and substituting for $(pU')'$ gives
+\[
+ \mathcal L U_{j-1}=(n^2-j^2)jT_j-uU'_{j-1}.
+\]
+The last term uses only lower frequencies, since
+\[
+ U'_{\ell-1}=\sum_{j<\ell}(\ell^2-j^2)T_j .
+\]
+To verify this, start at $\ell=1$ and differentiate
+$U_{\ell+1}-U_{\ell-1}=2T_{\ell+1}$. The derivative of the right
+side is $2(\ell+1)U_\ell=4(\ell+1)\sum_{j\le\ell}T_j$, by
+telescoping the same Chebyshev recurrence. This gives the induction
+step since $(\ell+2)^2-\ell^2=4(\ell+1)$.
+
+In $\mathcal L(\sum_j c_j U_{j-1})$ each $T_j$ term now cancels
+by \eqref{eq:jacrec}. The leading term of the sum is
+$2^{n-1}X^{n-1}$, so its difference from $2^{n-1}F_a$ solves
+the equation in degree below $2m$ and vanishes. Evaluation at
+$1$ proves the second equality in \eqref{eq:chebexp}.
+The recurrence gives polynomials $c_j$ in $u$ with nonnegative
+coefficients, strictly positive in value for $u>0$.
+Thus $F_a(1)>0$ throughout and $2^{n-1}F_{1/2}=U_{n-1}$.
+
+\subsection{Pointwise comparison}
+
+For $0\le u_1<u_2\le1$ put $d_j=c_j(u_2)-c_j(u_1)$. In the
+difference of the recurrences each
+$u_2c_\ell(u_2)-u_1c_\ell(u_1)$ is nonnegative, strictly so at
+$\ell=n$. Hence $d_j>0$ for $j<n$. For fixed $\ell$ the multiplier
+$(\ell^2-j^2)/(n^2-j^2)$ is nonincreasing as $j$ increases to
+$\ell$, with terms omitted once $j\ge\ell$. Thus $j d_j$ is
+nonincreasing for $j<n$, so the $d_j$ decrease strictly to $d_n=0$.
+
+Individual $U_{j-1}$ can change sign. Their partial sums
+$S_r=\sum_{i=0}^{r-1}U_{2i}$ are nonnegative on $(-1,1)$.
+Indeed $2(1-X^2)S_r=1-T_{2r}$ by telescoping the Chebyshev
+identities. Hence
+\[
+ \sum_j d_j U_{j-1}(x)
+ =\sum_{r=1}^{m}(d_{2r-1}-d_{2r+1})S_r(x)>0\qquad(-1<x<1),
+\]
+since $S_1=1$. Increasing $a$ decreases $u$, and $p(x)<0$
+in the interior. We conclude that for $0\le a<a'\le1/2$,
+\begin{equation}\label{eq:jacorder}
+ F_a(x)>F_{a'}(x),\qquad H_a(x)<H_{a'}(x)
+ \qquad(-1<x<1).
+\end{equation}
+
+\section{From a zero integral to optimal nodes}\label{sec:balance}
+
+The total integral $I_a(-1)$ is continuous in $a$ and strictly
+increasing by \eqref{eq:jacorder}. At $a=0$ the two Jacobi factors
+coincide by uniqueness, so $H_0=p f_0^2$ has negative integral.
+To find the sign at $a=1/2$ we compute the entire primitive.
+Its values at the Chebyshev extrema will also locate the roots
+for the parameter at which the integral vanishes.
+
+\subsection{Testing at Chebyshev extrema}
+
+For each odd frequency $j$ put
+\begin{equation}\label{eq:primitive}
+ P_j=\frac{j}{j^2-4}
+ \left[(1-X^2)T_j+\frac{2}{j^2}(1-T_j)
+       +\frac2j Xp U_{j-1}\right].
+\end{equation}
+Differentiating with $T_j'=jU_{j-1}$ and
+$XU_{j-1}+pU'_{j-1}=jT_j$ gives $P_j'=-pU_{j-1}$.
+Also $P_j(1)=0$ and $P_j(-1)=4/[j(j^2-4)]$.
+Thus $I_a=2^{1-n}\sum_j c_j(u)P_j$ by \eqref{eq:chebexp}.
+
+At $a=1/2$ only the term $2^{1-n}P_n$ remains. Put $z_i=\cos(i\pi/n)$
+and $C_n=2^{1-n}n/(n^2-4)>0$. Since $pU_{n-1}$ vanishes at $z_i$,
+\[
+ I_{1/2}(z_i)=C_n\left((1-z_i^2)(-1)^i+
+                      \frac2{n^2}(1-(-1)^i)\right).
+\]
+In particular $I_{1/2}(-1)=4C_n/n^2>0$. This proves existence
+and uniqueness of $a_n$. For the rest of this section use
+$a=a_n$ and drop the subscript on $I,H,F$.
+
+The difference $H_{1/2}-H$ is nonnegative, with integral
+$4C_n/n^2$. Hence
+\[
+ I_{1/2}(x)-4C_n/n^2\le I(x)\le I_{1/2}(x)\qquad(-1\le x\le1).
+\]
+For $0<i<n$, reflection and the strict chord inequality on
+$[0,\pi/2]$ give
+$\sin(i\pi/n)\ge\sin(\pi/n)>2/n$.
+Thus $1-z_i^2>4/n^2$. Using the lower bound for even $i$
+and the upper bound for odd $i$ yields
+\begin{equation}\label{eq:jacsign}
+ (-1)^i I(z_i)>0\qquad(0<i<n).
+\end{equation}
+
+\subsection{Transferring signs to the roots}
+
+Set $r_0=1$, $r_{n-1}=-1$. Choose one zero
+$r_i\in(z_{i+1},z_i)$ of $I$ for each $1\le i<n-1$
+by \eqref{eq:jacsign}. On $[r_i,r_{i-1}]$, $1\le i<n$,
+maximize $(-1)^i I$. Its value at $z_i$ is positive and both
+endpoint values are zero. A maximizer $x_i$ lies in the interior,
+so $H(x_i)=-I'(x_i)=0$ and $(-1)^i I(x_i)>0$.
+Figure~\ref{fig:alternation} tracks each sign through this step.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[chart]
+ \foreach \x/\lab in {0/{r_0=1},2.6/{r_1},5.2/{r_2},7.8/{r_3},10.4/{r_4=-1}}{
+    \node at (\x,1.2) {$\lab$};
+    \draw[dashed,black!65] (\x,.92)--(\x,-2.45);
+ }
+ \node[mute,anchor=east] at (-.85,1.2) {zeros of $I$};
+ \foreach \x in {1.3,3.9,6.5,9.1}
+    \node at (\x,1.2) {$>$};
+ \node[mute,anchor=east] at (-.3,.43) {test};
+ \node[mute,anchor=east] at (-.3,-.83) {extremum};
+ \node[mute,anchor=east] at (-.3,-1.78) {derivative};
+ \foreach \x/\i/\sg in {1.3/1/<,3.9/2/>,6.5/3/<,9.1/4/>}{
+   \node[plate,minimum width=22mm] (a\i) at (\x,.43) {$I(z_{\i})\sg 0$};
+   \node[block,minimum width=22mm] (b\i) at (\x,-.83) {$I(x_{\i})\sg 0$};
+   \node at (\x,-1.78) {$H'(x_{\i})\sg 0$};
+   \draw[flowarrow] (a\i)--(b\i);
+   \draw[black!60] (\x-1,-2.23)--(\x+1,-2.23);
+   \node at (\x,-2.64) {$\mu_{\i}>0$};
+ }
+\end{tikzpicture}
+\caption{Sign transfer for $k=6$. From left to right the zeros
+run from $1$ to $-1$. Dashed lines separate the intervals of maximization.
+An arrow transfers the sign from the test value to an extremum in
+the same interval. Each column groups points by interval.
+Matching signs of $I$ and $H'$ make the interior
+multipliers in \eqref{eq:jacmu} positive.}
+\label{fig:alternation}
+\end{figure}
+
+Adjoin $x_0=1$ and $x_n=-1$. The $n+1$ roots are strictly
+decreasing and exhaust the degree of $H$. Thus
+$H=\prod_i(X-x_i)$. Evenness gives $\sum_i x_i=0$ by comparing
+the coefficient of $X^n$.
+
+\subsection{A certificate from the primitive}
+
+At either endpoint $|H'|=2F(1)$. At an interior root exactly one
+of $f,g$ vanishes by simplicity. The product rule gives $H'=pW$
+if $f$ vanishes and $H'=-pW$ if $g$ vanishes. By
+\eqref{eq:wronskian}, $|H'|=2aF(1)$ at every interior root.
+Scaling by $b$ as in Theorem~\ref{thm:even} gives
+$D_i(bx)=b^nH'(x_i)$. Hence $bx$ is feasible, with the claimed
+reciprocal products.
+
+The integral condition now serves a second purpose. Set
+\begin{equation}\label{eq:jacmu}
+ B=XH+(n+2)I,\qquad
+ \mu_i=\frac{B(x_i)}{H'(x_i)}
+      =\frac{(n+2)I(x_i)}{H'(x_i)} .
+\end{equation}
+Both endpoint multipliers vanish. Every interior one is positive
+because exactly $i$ factors of $H'(x_i)$ are negative.
+Since $I'=-H$, we have $B'=XH'-(n+1)H$. The leading terms cancel in $B'$
+and the coefficient of $X^n$ vanishes by centering. Thus
+$\deg B\le n$. The interpolation identity in Section~\ref{sec:odd}
+gives $s_i(x,\mu)=B'(x_i)/H'(x_i)=x_i$. Consequently
+$s_i(bx,\mu)=b^{-2}(bx_i)$, and Lemma~\ref{lem:slope} proves
+optimality.
+
+\smallhead{Reading the value from the differential equation}
+Use $2m=n-1$ and $q=[X^{2m-2}]F$. To find $q$, compare
+$X^{2m-1}$ in $[p(pF')']'=4a^2F'+2m(2m+2)(XF+pF')$.
+Using $[X^{j+1}](pP')=j[X^j]P-(j+2)[X^{j+2}]P$ and dividing
+by $2m$ gives
+\[
+ (2m-1)((2m-2)q-2m)-2m(2m+1)
+ =4a^2+(2m+2)((2m-1)q-2m).
+\]
+Thus $4q=(1-4a^2)/(2m-1)-(2m-1)$. Since the roots sum to zero,
+expanding the product for $H$ gives
+\begin{equation}\label{eq:jacvalue}
+ \sum_i x_i^2=-2[X^{n-1}]H=2-2q
+ =\frac{n+2}{2}-\frac{1-4a^2}{2(n-2)} .
+\end{equation}
+Multiplication by $b^2$ completes Theorem~\ref{thm:even}.
+
+\section{Computing the endpoint fractions}\label{sec:values}
+
+For odd $n=2m+1\ge3$, the value $V_{n+1}$ and the endpoint
+fraction $a_n$ can be found without computing any interior roots.
+
+\subsection{One equation in one parameter}
+
+By \eqref{eq:primitive} and \eqref{eq:chebexp}, the balance and
+scale equations at $a=a_n$, $u=1-4a^2$, are
+\begin{equation}\label{eq:scalar}
+ \sum_j\frac{c_j(u)}{j(j^2-4)}=0,\qquad
+ b^n=\frac{2^{n-1}}{2a\sum_j j c_j(u)} .
+\end{equation}
+The first sum is $2^{n-1}I_a(-1)/4$, strictly increasing in $a$
+on $[0,1/2]$. Thus one can bracket its root by signs alone,
+computing the coefficients with \eqref{eq:jacrec}.
+At $k=4$ the integral is $4(5a^2-1)/15$, giving
+$a_3=1/\sqrt5$ and $b=\sqrt5/2$.
+At $k=6$ it is $-4(35a^4-91a^2+20)/945$, giving
+$a_5^2=(91-3\sqrt{609})/70$.
+
+\begin{table}[!ht]
+\centering
+\caption{Even degrees $k=n+1$. The three decimal columns
+are rounded to the places shown. The last column specifies a
+rational lower endpoint $\ell$ with $\ell<a_n<\ell+10^{-13}$.}
+\label{tbl:even}
+\smallskip
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$k$ & $a_n$ & $V_k$ & $n^3(1/2-a_n)$ & $10^{13}\ell$\\
+\midrule
+4  & 0.4472135955 &  3.00000000 & 1.425233 & 4472135954999\\
+6  & 0.4923155771 &  5.57284767 & 0.960553 & 4923155771378\\
+8  & 0.4974309195 &  8.46843784 & 0.881195 & 4974309194940\\
+10 & 0.4988312258 & 11.57370968 & 0.852036 & 4988312258053\\
+20 & 0.4998805093 & 28.63889631 & 0.819587 & 4998805092921\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For each row of Table~\ref{tbl:even} the first sum in
+\eqref{eq:scalar} has opposite signs at $\ell$ and $r=\ell+10^{-13}$.
+To check the rounding of $V_k$, set
+\[
+ S(t)=\sum_j j c_j(1-4t^2),\qquad
+ Q(t)=\frac{n+2}{2}-\frac{1-4t^2}{2(n-2)} .
+\]
+On $[\ell,r]$ both are positive, $S$ is nonincreasing by
+\eqref{eq:jacrec} and $Q$ is nondecreasing. Hence
+\[
+ \left(\frac{2^{n-1}}{2r S(\ell)}\right)^2 Q(\ell)^n
+ \le V_k^n\le
+ \left(\frac{2^{n-1}}{2\ell S(r)}\right)^2 Q(r)^n .
+\]
+Comparing these bounds with the $n$th powers of the rounding
+endpoints uses only rational arithmetic. For $k=4$ one may use
+$V_4=3$ directly.
+
+\subsection{Approach to one half}
+
+\begin{theorem}\label{thm:endpoint}
+As $n\to\infty$ through odd integers,
+\[
+ n^3(1-4a_n^2)\longrightarrow\frac{32}{\pi^2},
+ \qquad n^3(1/2-a_n)\longrightarrow\frac8{\pi^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $u=1-4a_n^2$, $A_j=j c_j(u)$,
+$w_j=1/[j^2(j^2-4)]$, $W=\sum_{j<n}w_j$ and $q=1/[n(n^2-4)]$.
+Here and below indices are positive odd integers. Since
+$4w_j=1/(j^2-4)-1/j^2$, telescoping gives
+\[
+ 4W=-\frac14\left(\frac1{n-2}+\frac1n\right)
+        -\sum_{j<n}\frac1{j^2}.
+\]
+Thus $W\le-1/4$ and $W\to-\pi^2/32$ by removing the even terms
+from $\sum_{r\ge1}1/r^2=\pi^2/6$, where $r$ runs over all integers
+starting at one.
+
+For $j<n$, the term $\ell=n$ in \eqref{eq:jacrec} and
+the comparison with $u_1=0$, $u_2=u$ in Section~\ref{sec:even}
+give $u\le A_j\le A_1$. Isolating $j=n$ in \eqref{eq:scalar}
+gives $\sum_{j<n}A_jw_j=-q$. Only $w_1=-1/3$ is negative, so
+\[
+ uW-\frac{A_1-u}{3}\le -q\le A_1 W\le uW .
+\]
+In particular $A_1\le4q$. On the other hand, in the recurrence
+for $A_1$ the multipliers are at most one and $c_\ell\le A_1$
+for $\ell<n$, so $A_1\le u(1+mA_1)$. Combining the bounds gives
+\begin{equation}\label{eq:jacbound}
+ -W\le\frac{q}{u}\le -W+\frac{4m q}{3}.
+\end{equation}
+Now $n^3q\to1$ and $m q\to0$, so $q/u\to\pi^2/32$ and
+$n^3u\to32/\pi^2$. Hence $a_n\to1/2$. The identity
+$1/2-a_n=u/[2(1+2a_n)]$ proves the second limit.
+\end{proof}
+
+\smallhead{Formalization and assistance}
+The distribution at
+\href{https://github.com/ixixi/flattening-border-rank/tree/v1.2.0}{%
+\texttt{ixixi/flattening-border-rank}, tag \texttt{v1.2.0}},
+contains this paper, the matching statement index
+\texttt{FORMALIZATION.md} and checks in \texttt{checks/Verify.lean}.
+The \href{https://github.com/ixixi/flattening-border-rank/tree/d037951740ab4cbd1cfb6b3172c1a899a540485d/FlatteningBorderRank}{%
+Lean source at commit \texttt{d037951740ab}} covers the statements above.
+
+AI systems contributed to proofs, literature searches, formalization,
+writing, diagrams and typesetting. AI-generated notes suggested the Chebyshev and
+Jacobi constructions and the endpoint asymptotic. A review suggested
+the formulation in terms of a monic polynomial on the unit sphere
+of root tuples.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.2pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{dlmf}
+\emph{NIST Digital Library of Mathematical Functions}.
+\href{https://dlmf.nist.gov/18.8#T1}{Table 18.8.1, Classical orthogonal polynomials, differential equations}.
+
+\bibitem{bary}
+J.-P.~Berrut and L.~N.~Trefethen,
+\emph{Barycentric Lagrange interpolation}.
+\href{https://doi.org/10.1137/S0036144502417715}{SIAM Rev. \textbf{46} (2004), 501--517}.
+
+\bibitem{symmetry}
+Y.~Odagiri, \emph{Symmetry and Uniqueness in Coefficient-Constrained Approximation of Binary Harmonic Tensors}.
+\href{https://github.com/ixixi/flattening-border-rank/blob/v1.2.0/paper/symmetry.pdf}{Companion preprint} (2026).
+
+\bibitem{pop}
+T.~Popoviciu, \emph{Sur certains probl\`emes de maximum de Stieltjes}.
+\href{https://ictp.acad.ro/on-some-maximum-problems-of-stieltjes/}{Bull.
+Math. Soc. Roumaine Sci. \textbf{38} (1936), 73--96}.
+
+\bibitem{rogers}
+K.~Rogers, \emph{Sharp van der Corput estimates and minimal divided differences}.
+\href{https://arxiv.org/abs/math/0311013v1}{arXiv:math/0311013v1} (2003).
+
+\bibitem{whv}
+H.~Wang, D.~Huybrechs and S.~Vandewalle,
+\emph{Explicit barycentric weights for polynomial interpolation in the roots or extrema of classical orthogonal polynomials}.
+\href{https://arxiv.org/abs/1202.0154v3}{arXiv:1202.0154v3} (2012).
+
+\end{thebibliography}
+\endgroup
+\end{document}
