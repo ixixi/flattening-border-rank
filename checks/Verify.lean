@@ -172,6 +172,63 @@ import all FlatteningBorderRank.Algebra.CapManyUnique
 import all FlatteningBorderRank.Algebra.CapMovingNodes
 import all FlatteningBorderRank.Algebra.CapMovingPowers
 import all FlatteningBorderRank.Algebra.CapIdentification
+import all FlatteningBorderRank.Algebra.BinaryHarmonic
+import all FlatteningBorderRank.Algebra.PronyLocal
+import all FlatteningBorderRank.Algebra.TripleCost
+import all FlatteningBorderRank.Algebra.TripleCos
+import all FlatteningBorderRank.Algebra.TripleLines
+import all FlatteningBorderRank.PathPolar
+import all FlatteningBorderRank.QubitDiagonal
+import all FlatteningBorderRank.Unequal
+import all FlatteningBorderRank.Algebra.TripleAngles
+import all FlatteningBorderRank.Algebra.TripleCut
+import all FlatteningBorderRank.Algebra.TripleWitness
+import all FlatteningBorderRank.Algebra.TripleDecompose
+import all FlatteningBorderRank.PathPacket
+import all FlatteningBorderRank.Algebra.TripleMean
+import all FlatteningBorderRank.Algebra.TripleSlot
+import all FlatteningBorderRank.Algebra.PronyChart
+import all FlatteningBorderRank.PathChains
+import all FlatteningBorderRank.Algebra.TripleGram
+import all FlatteningBorderRank.Algebra.TripleMLimit
+import all FlatteningBorderRank.Algebra.TriplePhase
+import all FlatteningBorderRank.Algebra.PronyFactors
+import all FlatteningBorderRank.PathPieces
+import all FlatteningBorderRank.Algebra.TriplePenalty
+import all FlatteningBorderRank.Algebra.TripleProjection
+import all FlatteningBorderRank.Algebra.PronyDimension
+import all FlatteningBorderRank.PathShift
+import all FlatteningBorderRank.PathTriangle
+import all FlatteningBorderRank.Algebra.TripleBreak
+import all FlatteningBorderRank.Algebra.TripleTrial
+import all FlatteningBorderRank.PathCount
+import all FlatteningBorderRank.PathFlag
+import all FlatteningBorderRank.Algebra.TripleSymLinear
+import all FlatteningBorderRank.Algebra.TripleSpread
+import all FlatteningBorderRank.PathBounds
+import all FlatteningBorderRank.PathSplit
+import all FlatteningBorderRank.Algebra.TripleSymLimit
+import all FlatteningBorderRank.Algebra.TripleLinear
+import all FlatteningBorderRank.PathCompare
+import all FlatteningBorderRank.PathMatrix
+import all FlatteningBorderRank.Algebra.TripleOrder
+import all FlatteningBorderRank.Algebra.TripleRange
+import all FlatteningBorderRank.PathExact
+import all FlatteningBorderRank.PathLimit
+import all FlatteningBorderRank.PathRoot
+import all FlatteningBorderRank.Algebra.TripleSteiner
+import all FlatteningBorderRank.PathEnds
+import all FlatteningBorderRank.PathReal
+import all FlatteningBorderRank.Algebra.TripleLine
+import all FlatteningBorderRank.PathPivot
+import all FlatteningBorderRank.Algebra.TriplePeak
+import all FlatteningBorderRank.PathRanks
+import all FlatteningBorderRank.Algebra.TripleShort
+import all FlatteningBorderRank.PathApproximation
+import all FlatteningBorderRank.Algebra.TripleCritical
+import all FlatteningBorderRank.Algebra.TripleFrontier
+import all FlatteningBorderRank.Algebra.TripleSublinear
+import all FlatteningBorderRank.Algebra.TripleDecimal
 import all SimApprox.Basic
 import all SimApprox.Hilbert
 import all SimApprox.Obstruction
@@ -2250,6 +2307,472 @@ audit RealExample.capMovingFactors
 audit RealExample.capMinimum_slopes
 audit RealExample.capMinimum_many
 audit RealExample.capMinimum_unique
+
+-- FlatteningBorderRank.Algebra.BinaryHarmonic
+audit RealExample.BinaryHarmonic
+audit RealExample.harmonic_entry
+audit RealExample.harmonic_T
+audit RealExample.binaryHarmonic_iff
+
+-- FlatteningBorderRank.Algebra.PronyLocal
+audit RealExample.PronyData
+audit RealExample.pronyMap
+audit RealExample.pronyMap_analytic
+audit RealExample.pronyMap_test
+audit RealExample.pronyMap_kernel
+audit RealExample.pronyMap_inverse
+
+-- FlatteningBorderRank.Algebra.TripleCost
+audit RealExample.tripleCost
+audit RealExample.tripleMin
+audit RealExample.tripleSymMin
+audit RealExample.tripleCorr
+audit RealExample.tripleCost_norm
+audit RealExample.tripleNorm
+audit RealExample.tripleCost_gap
+audit RealExample.tripleMin_le
+audit RealExample.tripleSymMin_le
+audit RealExample.tripleMin_exists
+audit RealExample.tripleSymMin_exists
+
+-- FlatteningBorderRank.Algebra.TripleCos
+audit RealExample.tripleCos
+
+-- FlatteningBorderRank.Algebra.TripleLines
+audit RealExample.tripleSeparate
+audit RealExample.tripleAvoid
+audit RealExample.triplePowerLines
+audit RealExample.capDistinct_powers
+audit RealExample.tripleShared_line
+
+-- FlatteningBorderRank.PathPolar
+audit Paths.sign
+audit Paths.diff
+audit Paths.diff_insert
+audit Paths.diff_power
+audit Paths.diff_pow_prod
+audit Paths.diff_swap
+
+-- FlatteningBorderRank.QubitDiagonal
+audit LocalLower.diagonal
+audit LocalLower.diagonal_rank
+audit LocalLower.qubit_diagonal
+audit LocalLower.diagonal_universal
+
+-- FlatteningBorderRank.Unequal
+audit Unequal.Param
+audit Unequal.Factors
+audit Unequal.chart
+audit Unequal.full
+audit Unequal.normalize
+audit Unequal.relation_full
+audit Unequal.relation_rank
+audit Unequal.relation_border
+audit Unequal.obstruction
+
+-- FlatteningBorderRank.Algebra.TripleAngles
+audit RealExample.tripleG
+audit RealExample.tripleG_deriv
+audit RealExample.tripleG_two
+audit RealExample.tripleF
+audit RealExample.tripleF_stationary
+audit RealExample.tripleF_boundary
+audit RealExample.tripleF_diagonal
+
+-- FlatteningBorderRank.Algebra.TripleCut
+audit RealExample.tripleDot
+audit RealExample.tripleDot_comm
+audit RealExample.tripleDot_self
+audit RealExample.tripleDot_le
+audit RealExample.tripleTest
+audit RealExample.tripleCut
+audit RealExample.tripleDot_sep
+
+-- FlatteningBorderRank.Algebra.TripleWitness
+audit RealExample.tripleExp
+audit RealExample.tripleRay
+audit RealExample.tripleRay_phase
+audit RealExample.tripleRay_dot
+audit RealExample.tripleTrial
+audit RealExample.tripleCos_lower
+audit RealExample.tripleMin_finite
+
+-- FlatteningBorderRank.Algebra.TripleDecompose
+audit RealExample.capPower_signs
+audit RealExample.tripleShared_power
+audit RealExample.tripleOutside
+audit RealExample.tripleDecompose
+
+-- FlatteningBorderRank.PathPacket
+audit Paths.affine
+audit Paths.affine_coeff
+audit Paths.rays
+audit Paths.rays_coeff
+audit Paths.Choices
+audit Paths.coeffFn
+audit Paths.coeffFn_insert
+
+-- FlatteningBorderRank.Algebra.TripleMean
+audit RealExample.tripleR
+audit RealExample.tripleM
+audit RealExample.tripleM_min
+audit RealExample.tripleM_one
+audit RealExample.tripleM_diag
+audit RealExample.tripleM_mono
+audit RealExample.tripleM_numeric
+
+-- FlatteningBorderRank.Algebra.TripleSlot
+audit RealExample.tripleDot_union
+audit RealExample.tripleSingleton
+audit RealExample.tripleSlot
+
+-- FlatteningBorderRank.Algebra.PronyChart
+audit RealExample.PronyParam
+audit RealExample.pronyTail
+audit RealExample.pronyInsert
+audit RealExample.pronyInsert_analytic
+audit RealExample.pronyTail_analytic
+audit RealExample.pronyInsert_eq
+audit RealExample.pronyTail_eq
+audit RealExample.pronySum
+audit RealExample.pronySum_eq
+audit RealExample.pronyMap_equiv
+audit RealExample.pronyChart
+
+-- FlatteningBorderRank.PathChains
+audit Paths.Lowers
+audit Paths.Chains
+audit Paths.Chains.step
+audit Paths.Lowers.chains_aux
+audit Paths.Lowers.chains
+
+-- FlatteningBorderRank.Algebra.TripleGram
+audit RealExample.tripleGram
+audit RealExample.tripleAlong
+audit RealExample.tripleGram_lower
+audit RealExample.tripleGram_signed
+audit RealExample.tripleNorm_signed
+
+-- FlatteningBorderRank.Algebra.TripleMLimit
+audit RealExample.tripleBeta
+audit RealExample.tripleInfinity
+audit RealExample.tripleBeta_cube
+audit RealExample.tripleInfinity_bound
+audit RealExample.tripleQuartic
+audit RealExample.tripleMean_error
+audit RealExample.tripleM_close
+audit RealExample.tripleM_limit
+
+-- FlatteningBorderRank.Algebra.TriplePhase
+audit RealExample.tripleSlope
+audit RealExample.triplePhase_one
+audit RealExample.triplePhase
+
+-- FlatteningBorderRank.Algebra.PronyFactors
+audit RealExample.PronyRep
+audit RealExample.pronyRep
+audit RealExample.pronyRep_cont
+audit RealExample.pronyLocal
+audit RealExample.pronyLocal_rep
+audit RealExample.pronySlope
+audit RealExample.pronySlope_left
+audit RealExample.pronySlope_right
+audit RealExample.pronyBack
+audit RealExample.pronyBack_rep
+audit RealExample.pronyRay_pos
+audit RealExample.pronyBack_cont
+audit RealExample.pronyLand
+
+-- FlatteningBorderRank.PathPieces
+audit Paths.Prices
+audit Paths.Packet
+audit Paths.Product
+audit Paths.Appendable
+audit Paths.packet_append
+audit Paths.product_append
+audit Paths.Pieces
+audit Paths.Pieces.congr
+audit Paths.Pieces.sum
+audit Paths.Pieces.sum_const
+audit Paths.Pieces.lift
+
+-- FlatteningBorderRank.Algebra.TriplePenalty
+audit RealExample.tripleTriangle
+audit RealExample.tripleAtom
+audit RealExample.tripleWeight_le
+audit RealExample.tripleRestore
+audit RealExample.triplePenalty
+audit RealExample.tripleSymMin_finite
+
+-- FlatteningBorderRank.Algebra.TripleProjection
+audit RealExample.tripleVector
+audit RealExample.tripleAngle
+audit RealExample.tripleProj_formula
+audit RealExample.tripleCauchy
+audit RealExample.tripleProjection
+
+-- FlatteningBorderRank.Algebra.PronyDimension
+audit RealExample.capMinimum_dimension
+
+-- FlatteningBorderRank.PathShift
+audit Paths.Pieces.shift_left
+audit Paths.Pieces.shift_right
+
+-- FlatteningBorderRank.PathTriangle
+audit Paths.Cross
+audit Paths.word
+audit Paths.group
+audit Paths.Chains.pieces
+audit Paths.polar
+audit Paths.polar_eq
+audit Paths.word_powerset
+audit Paths.total
+audit Paths.triangular
+
+-- FlatteningBorderRank.Algebra.TripleBreak
+audit RealExample.tripleGap_diff
+audit RealExample.gap_three_break
+audit RealExample.tripleCorr_eq
+audit RealExample.tripleSymmetric_cost
+audit RealExample.tripleAsymmetric
+audit RealExample.gap_three_asymmetric
+audit RealExample.tripleThreshold
+audit RealExample.tripleThreshold_min
+
+-- FlatteningBorderRank.Algebra.TripleTrial
+audit RealExample.tripleFeasible
+audit RealExample.tripleV
+audit RealExample.tripleS
+audit RealExample.tripleH
+audit RealExample.tripleS_le
+audit RealExample.triplePhase_sum
+audit RealExample.tripleExtract
+
+-- FlatteningBorderRank.PathCount
+audit Paths.paths
+audit Paths.paths_eq
+audit Paths.paths_succ
+audit Paths.paths_ge
+audit Paths.paths_mono
+audit Paths.paths_add
+audit Paths.FitsSplit
+audit Paths.paths_split
+audit Paths.FitsSplit.mul
+audit Paths.total_paths
+audit Paths.liftPrice
+audit Paths.weighted
+audit Paths.total_lift_le
+audit Paths.weighted_le
+audit Paths.weighted_bound
+audit Paths.weighted_small
+audit Paths.weighted_split
+audit Paths.price_growth
+audit Paths.real_cost
+
+-- FlatteningBorderRank.PathFlag
+audit Paths.Stable
+audit Paths.Away
+audit Paths.LocalAt
+audit Paths.maximal_space
+audit Paths.LocalAt.singular_add
+audit Paths.cyclic
+audit Paths.site_drop
+audit Paths.family_drop
+audit Paths.flag_exists
+audit Paths.local_triangular
+
+-- FlatteningBorderRank.Algebra.TripleSymLinear
+audit RealExample.tripleSym_mass
+audit RealExample.tripleSym_floor
+audit RealExample.tripleSym_trial
+audit RealExample.tripleSym_upper
+audit RealExample.tripleSymLinear
+
+-- FlatteningBorderRank.Algebra.TripleSpread
+audit RealExample.tripleScalar
+audit RealExample.tripleKernel
+audit RealExample.tripleSpread
+audit RealExample.tripleSpread_limit
+audit RealExample.tripleFactor
+audit RealExample.tripleFactor_prod
+audit RealExample.tripleFactor_dot
+audit RealExample.tripleFactor_scalar
+audit RealExample.tripleSpread_le
+
+-- FlatteningBorderRank.PathBounds
+audit pathK
+audit pathOrderK
+
+-- FlatteningBorderRank.PathSplit
+audit Paths.Cross.mono
+audit Paths.word_step
+audit Paths.block
+audit Paths.proj_comm
+audit Paths.Respects
+audit Paths.block_cross
+audit Paths.block_word
+audit Paths.block_diag
+audit Paths.blocks
+audit Paths.fitting_split
+
+-- FlatteningBorderRank.Algebra.TripleSymLimit
+audit RealExample.tripleRounded
+audit RealExample.tripleGauss
+audit RealExample.tripleSym_limit
+
+-- FlatteningBorderRank.Algebra.TripleLinear
+audit RealExample.tripleH_le
+audit RealExample.tripleH_bound
+audit RealExample.tripleLower
+audit RealExample.tripleLower_eventually
+audit RealExample.tripleLinear
+
+-- FlatteningBorderRank.PathCompare
+audit pathK_formula
+audit pathK_binary
+audit pathK_ratio
+audit pathOrderK_ratio
+audit path_ratio_step
+audit path_count_improves
+audit path_binary_improves
+audit pathK_compare
+audit pathOrderK_compare
+audit pathOrderK_two
+audit pathOrderK_direct
+audit pathOrderK_small
+audit pathK_direct
+audit pathK_values
+audit pathK_32
+
+-- FlatteningBorderRank.PathMatrix
+audit Paths.matrix_induction
+audit Paths.packet_matrix
+audit Paths.complex_matrix
+audit Paths.weighted_matrix
+
+-- FlatteningBorderRank.Algebra.TripleOrder
+audit RealExample.tripleTranslate
+audit RealExample.tripleMove
+audit RealExample.tripleOrder
+audit RealExample.tripleChord
+audit RealExample.tripleS_chord
+
+-- FlatteningBorderRank.Algebra.TripleRange
+audit RealExample.tripleMin_uniform
+audit RealExample.tripleStrict
+audit RealExample.tripleRange
+audit RealExample.tripleThreshold_bound
+
+-- FlatteningBorderRank.PathExact
+audit Paths.Via
+audit Paths.Samples
+audit Paths.Samples.pieces
+audit Paths.direction
+audit Paths.direction_exact
+audit Paths.direction_real
+audit Paths.coeffFn_directions
+audit Paths.Pieces.exact
+audit Paths.exactDirections
+audit Paths.coeffFn_exact
+audit Paths.Pieces.real_samples
+
+-- FlatteningBorderRank.PathLimit
+audit Paths.rays_limit
+audit Paths.rays_pieces
+audit Paths.Pieces.limit
+
+-- FlatteningBorderRank.PathRoot
+audit Paths.Away.poly
+audit Paths.Away.correct
+audit Paths.singular_factor
+audit Paths.complex_structure
+
+-- FlatteningBorderRank.Algebra.TripleSteiner
+audit RealExample.tripleS_center
+audit RealExample.tripleSteiner_side
+audit RealExample.tripleSteiner_point
+audit RealExample.tripleS_steiner
+
+-- FlatteningBorderRank.PathEnds
+audit Paths.rank_product
+audit Paths.rank_one_end
+audit Paths.read
+audit Paths.Pieces.rank
+audit Paths.Pieces.border
+
+-- FlatteningBorderRank.PathReal
+audit Paths.complexModule
+audit Paths.Pieces.realify
+audit Paths.word_same
+audit Paths.real_from_complex
+audit Paths.real_matrix
+
+-- FlatteningBorderRank.Algebra.TripleLine
+audit RealExample.tripleSin
+audit RealExample.tripleSinc
+audit RealExample.tripleLine
+audit RealExample.tripleLine_dist
+audit RealExample.tripleS_line
+audit RealExample.tripleS_short
+audit RealExample.tripleS_long
+
+-- FlatteningBorderRank.PathPivot
+audit Pivot.path_ends
+audit path_reduction
+
+-- FlatteningBorderRank.Algebra.TriplePeak
+audit RealExample.tripleRatio
+audit RealExample.tripleCritical
+audit RealExample.triplePeak
+audit RealExample.tripleCritical_test
+audit RealExample.tripleCritical_pos
+audit RealExample.tripleRatio_bound
+audit RealExample.tripleEquilateral
+audit RealExample.tripleCritical_attained
+
+-- FlatteningBorderRank.PathRanks
+audit pathAtK
+audit pathAtK_le
+audit pathAtK_cost
+audit pathOrderK_cost
+audit path_ordinary
+audit path_border
+audit path_complex
+audit path_real
+
+-- FlatteningBorderRank.Algebra.TripleShort
+audit RealExample.tripleShort_core
+audit RealExample.tripleShort_cross
+audit RealExample.tripleShort_far
+audit RealExample.tripleS_small
+audit RealExample.tripleShort
+
+-- FlatteningBorderRank.PathApproximation
+audit PathApproximationClaim
+audit path_simultaneous_product_bounds
+
+-- FlatteningBorderRank.Algebra.TripleCritical
+audit RealExample.tripleWide
+audit RealExample.tripleLong
+audit RealExample.tripleCritical_bound
+audit RealExample.tripleH_lt_iff
+audit RealExample.tripleH_eq_iff
+
+-- FlatteningBorderRank.Algebra.TripleFrontier
+audit RealExample.gap_three_uniform
+audit RealExample.tripleSym_asymptotic
+
+-- FlatteningBorderRank.Algebra.TripleSublinear
+audit RealExample.tripleTriangle_cos
+audit RealExample.tripleEnvelope
+audit RealExample.tripleEnvelope_max
+audit RealExample.tripleNear
+audit RealExample.tripleSublinear
+
+-- FlatteningBorderRank.Algebra.TripleDecimal
+audit RealExample.tripleSample
+audit RealExample.tripleTangent
+audit RealExample.tripleDecimal
 
 -- Output for comparing the audit list with the compiled source declarations.
 -- Recover source locations from the elaborated modules. Structure
