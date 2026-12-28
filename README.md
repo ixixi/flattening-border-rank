@@ -13,7 +13,7 @@ How many real products are needed to approximate the real part of a single compl
 
 ## Real approximation at every budget
 
-Let $d\ge1$, $c\in\mathbb C$ and $T_d(c)=\operatorname{Re}(c(e_0+\mathrm i e_1)^{\otimes d})$. With at most $k$ real products, the infimum of squared Frobenius error is
+Let $d\ge1$, $c\in\mathbb C$ and $T_d(c)=\mathrm{Re}(c(e_0+\mathrm i e_1)^{\otimes d})$. With at most $k$ real products, the infimum of squared Frobenius error is
 
 $$
 \lvert c\rvert^2\sum_{j=k}^{d-1}\binom{d-1}{j}.
