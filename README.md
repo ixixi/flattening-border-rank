@@ -92,7 +92,7 @@ $$
 D(r)=\binom{2r-2}{r-1},\qquad K_\ell^*(r)=\ell^{2r-3}D(r)\quad(r\ge2).
 $$
 
-The [main bounds](FlatteningBorderRank/Refinement.lean) give complex border rank at most $K_\ell^*(r)$, complexifying real input, and ordinary rank at most $\min\{\ell^{d-1},d K_\ell^*(r)\}$ over the original field. For fixed local support cap $\ell$, the border bound is at most $(4\ell^2)^{r-1}$. For $r,\ell\ge2$, put $t=\min\{d,2r-2\}$. The ordinary rank is also at most
+The [main bounds](FlatteningBorderRank/Refinement.lean) give complex border rank at most $K_\ell^{\ast}(r)$, complexifying real input, and ordinary rank at most $\min\lbrace \ell^{d-1},d K_\ell^{\ast}(r)\rbrace$ over the original field. For fixed local support cap $\ell$, the border bound is at most $(4\ell^2)^{r-1}$. For $r,\ell\ge2$, put $t=\min\lbrace d,2r-2\rbrace$. The ordinary rank is also at most
 
 $$
 (d-t+1)\ell^{t-1}D(r).
