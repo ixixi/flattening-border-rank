@@ -46,12 +46,11 @@
 \setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
 \setlength{\intextsep}{14pt plus 2pt minus 2pt}
 \newcommand{\rbr}{\underline{R}_{\RR}}
-\newcommand{\PaperTitle}{Extremal Interpolation Nodes and Symmetry in Coefficient-Constrained Real Approximation of a Complex Rank-Two Tensor Family}
+\newcommand{\PaperTitle}{Symmetry, Saturation and Extremal Nodes in Coefficient-Constrained Real Tensor Approximation}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries\fontsize{16}{20}\selectfont
-  Extremal Interpolation Nodes and Symmetry in\\
-  Coefficient-Constrained Real Approximation of a\\
-  Complex Rank-Two Tensor Family}
+  Symmetry, Saturation and Extremal Nodes in\\
+  Coefficient-Constrained Real Tensor Approximation}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Preprint \enspace$\cdot$\enspace 28 December 2026}
 
@@ -61,28 +60,38 @@
 \begin{abstract}
 For $T_d(c)=\Real(c(e_0+\ii e_1)^{\otimes d})$, $d\ge1$, $c\ne0$, the infimum
 of the squared relative Frobenius error with $k$ real products is
-$\Pr\{\mathrm{Bin}(d-1,1/2)\ge k\}$. For $2\le k<d$ it is unattained,
-and every coefficient diverges in magnitude along minimizing sequences
-with unit factors.
+$\Pr\{\mathrm{Bin}(d-1,1/2)\ge k\}$. For $2\le k<d$ this infimum is
+unattained, and every coefficient diverges in magnitude along any
+minimizing sequence with unit factors.
 
-In this range we require unit factors and bound each coefficient
-in absolute value by $A|c|$.
-For every finite $A>A_0(d,k)$ and every $c\ne0$, a sum of signed
-symmetric powers minimizes the error among all sums of $k$ real
-products obeying the cap. All minimizing
-decompositions agree up to slot rotations of total phase one, factor
-signs and permutations. The minimizing tensors form a $(d-1)$-torus
-with exactly $d$ symmetric points. Precisely $k-2$ coefficients attain
-the bound for $k\ge3$, and both do for $k=2$.
+Now bound each coefficient by $A|c|$ in absolute value. For
+$2\le k<d$ all $k$ coefficients reach the cap at every minimum
+when $0\le A\le1$. For two terms and $d\ge3$ both reach it at
+every cap. An angle and a phase determine an optimal difference of
+symmetric powers.
 
-With $t=A^{-1/(k-1)}$, the increase in squared error divided by $|c|^2$
-is analytic in $t^2$ near zero. We compute its first two coefficients,
-giving $\binom d{k+1}V_k t^2+B t^4+O(t^6)$. The same $V_k$ solves an
-independent extremal problem. We maximize the least absolute derivative at a root among
-monic polynomials of degree $k\ge2$ with real roots $y_j$ satisfying
-$\sum_j y_j^2=1$. The unique optimal root set comes from Chebyshev extrema
-for odd $k$ and a reflected pair of Jacobi polynomials with the endpoints
-adjoined for even $k\ge4$. For $k=2$ the roots are $\pm1/\sqrt2$.
+We classify all minimizing decompositions for $k=2<d$ at every
+$A>0$ and for $3\le k<d$ at all sufficiently large $A$. They
+arise from one signed power sum by permutations, compensated
+factor signs and rotations whose complex phases multiply to one.
+The minimizing tensors form a $(d-1)$-torus with exactly $d$
+symmetric points. For $k\ge3$ precisely $k-2$ coefficients reach
+a sufficiently large cap.
+
+Every minimizing tensor in these regimes has a unique feasible
+$k$-term decomposition up to signs and order. For $d\ge2k-1$ this
+uniqueness persists without the cap. For $d\le2k-2$ any increase in
+the bound allows infinitely many decompositions of the same tensor.
+
+For fixed $2\le k<d$, let $G(A)$ be the excess of the capped minimum
+squared Frobenius error over the uncapped infimum, divided by $|c|^2$.
+With $t=A^{-1/(k-1)}$, $G(A)$ is analytic in $t^2$ near zero and equals
+$\binom d{k+1}V_k t^2+B t^4+O(t^6)$. The same $V_k$ determines
+the maximum of the least absolute derivative at a root among monic
+polynomials of degree $k$ with real roots whose squares sum to one. For $k\ge3$ the
+unique optimal root set comes from Chebyshev extrema for odd $k$
+and a reflected pair of Jacobi polynomials with endpoints adjoined
+for even $k$.
 \end{abstract}
 
 \section{Real products, bounded coefficients and optimal nodes}\label{sec:intro}
@@ -99,12 +108,18 @@ products requires cancellation among large terms. With a bound on
 their size, which factors should we choose and which terms should
 reach the bound?
 
-For this family we obtain all the optimal decompositions once the
-bound is sufficiently large. The proof turns on a choice of real
-interpolation nodes. The same nodes that describe the limit give
-the multipliers needed to determine the exact optimizer at a finite
-bound. Theorems~\ref{thm:cap} and~\ref{thm:extremal} state the two
-results.
+For $k=2<d$ we classify all optimal pairs at any positive bound
+(Theorem~\ref{thm:small}). For $3\le k<d$ the pattern changes. At small bounds all terms
+reach the cap. At sufficiently large bounds, two fall short.
+They correspond to the endpoints of an optimal set of interpolation
+nodes. Their limiting fractions of the cap are $1/2$ for odd $k$
+and strictly less than $1/2$ for even $k$. In this regime the
+minimizing tensors form a torus with exactly $d$ symmetric points
+(Theorem~\ref{thm:cap}). Once we fix one of these tensors,
+does it determine its terms? The cap can make the difference.
+For $k=3$ at large caps, any relaxation destroys uniqueness in
+order four, whereas in order five the terms are unique even with
+no bound, up to signs and order (Theorem~\ref{thm:identify}).
 
 Use the coordinate basis $e_0,e_1$ of $\RR^2$ and let $d\ge1$.
 For an array $X$ over $\FF=\RR$ or
@@ -244,13 +259,17 @@ reach the cap for $k\ge3$. For $k=2$ both reach it.
 $(S^1)^{d-1}$, with exactly $d$ symmetric points. Each minimizing tensor has a unique
 decomposition of the form~\eqref{eq:gap} obeying the bound, up to
 signs and permutations.
+\item For $d\ge2k-1$ uniqueness holds among all decompositions
+of the form~\eqref{eq:gap}. For $d\le2k-2$ and every $\Lambda>A|c|$,
+each fixed minimizing tensor admits infinitely many inequivalent
+such decompositions with $|\lambda_j|<\Lambda$ for all $j$.
 \end{enumerate}
 \end{theorem}
 
 For example, $d=3$, $k=2$ gives
 $G(A)=1/(2A^2)+1/(4A^4)+O(A^{-6})$.
-The proof gives no effective starting cap. The threshold may vary
-with both the order and the number of terms.
+For $k\ge3$ the proof gives no effective starting cap for this
+classification. For $k=2$ the orbit description holds at every positive cap by Theorem~\ref{thm:small}.
 
 \smallhead{An extremal problem on the real line}
 The nodes admit a formulation that requires no tensor parameters
@@ -268,6 +287,48 @@ every maximizer is centered. To obtain the maximizing nodes,
 normalize the pair $(1,-1)$ for $k=2$, the Chebyshev extrema in
 Theorem~\ref{thm:odd} for odd $k\ge3$, or the roots of the balanced
 Jacobi product with endpoints in Theorem~\ref{thm:even} for even $k\ge4$.
+\end{theorem}
+
+\smallhead{Results for all caps}
+For two products we can work directly with the angle between
+their factors. This gives an exact formula even where the expansion
+in Theorem~\ref{thm:cap} need not apply.
+
+\begin{theorem}[Saturation and two-term orbits]\label{thm:small}
+Let $c\ne0$ and $A\ge0$. Extend the definitions of $G,G^{\rm sym}$ and
+\eqref{eq:gap} to $1\le k\le d$.
+Every decomposition attaining $G(A)$ under the cap satisfies
+\begin{equation}\label{eq:floor}
+ \min\{A,1\}|c|\le|\lambda_j|\le A|c|\qquad(0\le j<k).
+\end{equation}
+In particular, all coefficients reach the cap for $A\le1$.
+
+For $k=2$ and $d\ge3$, both coefficients reach the cap for all
+$A$, and
+\begin{equation}\label{eq:pair}
+ G(A)=G^{\rm sym}(A)=
+ d+\min_{0\le\theta\le\pi/d}
+ \left\{2A^2(1-\cos^d\theta)-4A\sin(d\theta/2)\right\}.
+\end{equation}
+For $A>0$ the minimizing angle $\theta$ lies in $(0,\pi/d)$
+and is the unique solution in $[0,\pi/d]$ of
+\begin{equation}\label{eq:angle}
+ A\sin\theta=\frac{\cos(d\theta/2)}{\cos^{d-1}\theta}.
+\end{equation}
+Put $r=e^{\ii\theta}$ and choose any $u\in S^1$ with
+\begin{equation}\label{eq:pairphase}
+ c(1-r^d)u^d=|c(1-r^d)|.
+\end{equation}
+Then $A|c|\big(u^{\otimes d}-(ru)^{\otimes d}\big)$ is optimal.
+All minimizing decompositions arise from it by $\mathcal T$,
+factor signs with compensating coefficient signs, and term
+permutations. The minimizing tensors form a $(d-1)$-torus with
+exactly $d$ symmetric points. Each minimizing tensor has a unique two-term
+decomposition with unit factors up to signs and permutation,
+even without imposing the cap on the decomposition.
+
+For $k=d=2$ the two minima coincide and equal
+$2(1-\min\{A,1\})^2$ for all $A\ge0$.
 \end{theorem}
 
 \subsection{Relation to earlier results}\label{sec:related}
@@ -296,14 +357,31 @@ theorem of de Silva and Lim on real $2\times2\times2$ tensors of rank
 three \cite[Theorem~8.1]{dsl}.
 
 \smallhead{Symmetry of a closest tensor}
-For one term see Friedland \cite{friedone}. For $d\ge3$ and
+For one term see Friedland \cite[Theorem~9]{friedone}. For $m\ge2$, $d\ge3$ and
 $2\le k\le N(m,d)$ in their notation, Friedland and Stawiska
 \cite[Theorem~8.2]{fs} obtain a unique symmetric best approximation
 of border rank at most $k$ on an open semialgebraic set of real
-symmetric tensors of local dimension $m$. Our nearest set in the
-real closure is a torus. Theorem~\ref{thm:cap} concerns a separate
-constraint on each term and also identifies all minimizing
-decompositions.
+symmetric tensors of local dimension $m$. For $c\ne0$ and $1\le k<d$,
+our nearest tensors in the real closure form a torus. With a separate constraint on each term,
+Theorems~\ref{thm:cap} and~\ref{thm:small} classify all minimizing
+decompositions for large caps and, for two terms of order at
+least three, at every positive cap.
+
+\smallhead{Uniqueness of the terms}
+The boundary $d=2k-1$ has classical sources. For $k\ge2$ and
+distinct factor lines in every slot, the Kruskal condition for
+$k$ nonzero terms reduces to $2k\le d+1$
+\cite[Theorem~1]{lp}. For a sum of binary powers, see
+Sylvester's criterion and its field dependence in
+\cite[Theorem~2.1 and Corollary~2.2]{reznick}.
+In affine coordinates the power sums lead to the real Prony
+problem. Goldman, Salman and Yomdin \cite[Theorem~2.3]{gsy}
+describe the solution sets for prescribed moments, including
+the freedom left by moments through degree $2k-2$ on $k$ nodes.
+We give direct proofs in Section~\ref{sec:orbit}. What matters
+here is that the cap selects one decomposition of \emph{each}
+minimizer even when an arbitrarily small relaxation permits an
+interval of them.
 
 \smallhead{Extremal roots}
 Schur's discriminant problem, as stated by Popoviciu
@@ -363,23 +441,33 @@ recurrence for the squared error. Equality determines one line per
 slot (Sections~\ref{sec:real}--\ref{sec:nearest}). Sections~\ref{sec:accuracy}
 and~\ref{sec:weights} quantify the number and size of the terms.
 
-To study coefficient bounds, we first pass to a limit. A Vandermonde
-system gives a symmetric construction. Mixed moments recover its
-nodes from arbitrary near-optimal products
+A spare slot gives the coefficient floor \eqref{eq:floor}.
+For two terms a common angle reduces the problem to three
+scalar variables (Section~\ref{sec:pair}). For $d\ge3$ the
+stationarity equations then force both weights to the cap.
+Equality in the angle comparison determines all optimal pairs.
+A test with one conjugated factor detects the rotations fixing a
+given minimizer (Section~\ref{sec:pairclass}).
+
+For general $k$ we let $A$ grow. A Vandermonde system gives a
+symmetric construction. Mixed moments recover its nodes from
+arbitrary near-optimal products
 (Sections~\ref{sec:nodes}--\ref{sec:profile}). Readers interested
 in Theorem~\ref{thm:extremal} can start at Section~\ref{sec:nodes}
 and go directly to Sections~\ref{sec:odd}--\ref{sec:values}, where
 we construct polynomial certificates of optimality.
 
-The central difficulty at a finite cap is that replacing the factors
+The central difficulty at a large finite cap is that replacing the factors
 by their averages could violate a coefficient bound. In
 Section~\ref{sec:alignment} we preserve the low moments and dilate
 the nodes just enough to restore feasibility. The gain in squared
 error forces exact alignment. The certificates then give positive
 multipliers for an analytic family of strict minima
-(Section~\ref{sec:branch}). We classify the full orbit in
-Section~\ref{sec:orbit} and use stationarity to compute the next
-term of the minimum in Section~\ref{sec:quartic}. Finally
+(Section~\ref{sec:branch}). Section~\ref{sec:orbit} classifies
+the orbit. There we use perpendicular contractions to prove
+uniqueness and interpolation on two lists of nodes to exhibit
+its failure when the bound is relaxed. We use stationarity to
+compute the next term of the minimum in Section~\ref{sec:quartic}. Finally
 Section~\ref{sec:budget} inverts the leading error law.
 
 \section{The error at every real rank}\label{sec:real}
@@ -565,7 +653,7 @@ a limit of sums of $k$ signed real symmetric powers.
 
 Let $Y$ be nearest, $E=T_d(c)-Y$. Since
 $B_{d,k-1}-B_{d,k}=\binom{d-1}{k-1}>0$, the border rank is exactly $k$.
-Choose a sequence $Y_n\to Y$ of sums of at most $k$ products.
+Choose a sequence $Y_\nu\to Y$ of sums of at most $k$ products.
 Eventually each sum requires $k$ nonzero terms, since otherwise a
 subsequence would put $Y$ in the closure for $k-1$. Pass to a
 subsequence on which the unit directions of all $kd$ factors converge,
@@ -577,7 +665,7 @@ the border rank upper bound by continuity, so
  Q(x)=\norm{C_xE}_F^2-|c|^2 B_{d-1,k}\norm{x}^2\ge0.
 \end{equation}
 If $u$ is the limiting unit direction of one term in this slot,
-contract $Y_n$ perpendicular to the corresponding factor. The
+contract $Y_\nu$ perpendicular to the corresponding factor. The
 result loses that term and tends to $C_wY$ with $w=u^\perp$.
 Hence $\rbr(C_wY)\le k-1$. Applying the two bounds in
 \eqref{eq:pascal} to these contractions of $Y$ leaves no slack, so
@@ -596,9 +684,9 @@ obtaining a frame $(u_i,w_i)$ with $w_i=u_i^\perp$.
 In the limiting frames, $Y$ vanishes at every word of weight at
 least $k$. Assign to each term a distinct slot marked $w_i$ in
 the word, as in Figure~\ref{fig:lines}. In each remaining slot
-choose any term. Keep these choices fixed as $n$ varies.
-Let $h_{n,i}$ be the unit direction in slot $i$ of the chosen term of
-$Y_n$. Test the word in the frames $(h_{n,i},h_{n,i}^\perp)$.
+choose any term. Keep these choices fixed as $\nu$ varies.
+Let $h_{\nu,i}$ be the unit direction in slot $i$ of the chosen term of
+$Y_\nu$. Test the word in the frames $(h_{\nu,i},h_{\nu,i}^\perp)$.
 Each term gives a zero inner product in its assigned slot. Since the limiting lines
 agree across terms, the test word tends to the prescribed word
 up to sign. Passing to the limit gives the desired zero coordinate.
@@ -746,14 +834,14 @@ in the range $d\ge3$.
 
 \section{The number of terms at fixed accuracy}\label{sec:accuracy}
 
-Assume $c\ne0$ and put $n=d-1$. On the uniformly distributed
-binary words of length $n$, let $Z$ count the ones. Exactly
-$\binom nj$ words have weight $j$, so $Z$ has the fair binomial law.
+Assume $c\ne0$ and put $N=d-1$. On the uniformly distributed
+binary words of length $N$, let $Z$ count the ones. Exactly
+$\binom Nj$ words have weight $j$, so $Z$ has the fair binomial law.
 By Theorem~\ref{thm:real},
 \begin{equation}\label{eq:relative}
  \inf_{R_{\RR}(Y)\le k}
  \frac{\norm{T_d(c)-Y}_F^2}{\norm{T_d(c)}_F^2}
- =2^{-n} B_{d,k}=\Pr(Z\ge k)=:p_k.
+ =2^{-N} B_{d,k}=\Pr(Z\ge k)=:p_k.
 \end{equation}
 In the closure this is a minimum. The infimum of the relative
 error itself is $\sqrt{p_k}$. We have $p_k\ge1/2$ exactly when
@@ -781,19 +869,19 @@ Then
 \]
 \end{corollary}
 \begin{proof}
-Pascal's rule gives $\sum_j\binom nj(2j-n)^2=n2^n$ by induction.
+Pascal's rule gives $\sum_j\binom Nj(2j-N)^2=N2^N$ by induction.
 Indeed each old deviation $x$ contributes squares of $x-1$ and
 $x+1$, totaling $2x^2+2$. Consequently
 \[
- p_j(2j-n)^2\le n\quad(2j\ge n),\qquad
- (1-p_j)(n-2j)^2\le n\quad(2j\le n)
+ p_j(2j-N)^2\le N\quad(2j\ge N),\qquad
+ (1-p_j)(N-2j)^2\le N\quad(2j\le N)
 \]
 by summing over the corresponding tail. Write $m=m_\varepsilon$.
 Since the zero sum has relative error one, $m\ge1$.
 Feasibility at $m$ gives $p_m\le\varepsilon^2$, and failure at $m-1$
-gives $p_{m-1}\ge\varepsilon^2$. Thus both $n-2m$ and $2(m-1)-n$ are
-at most $\sqrt{n}/\sqrt\mu$, using the tail bounds when these
-expressions are positive. Substitute $d=n+1$.
+gives $p_{m-1}\ge\varepsilon^2$. Thus both $N-2m$ and $2(m-1)-N$ are
+at most $\sqrt{N}/\sqrt\mu$, using the tail bounds when these
+expressions are positive. Substitute $d=N+1$.
 \end{proof}
 
 \begin{table}[!ht]
@@ -815,9 +903,297 @@ Error (\%) &98.90&70.71&39.68&14.81&11.52&8.78&0.74&0\\
 Table~\ref{tbl:accuracy} gives $m_{0.1}=62$ by the strict inequalities
 at $61$ and $62$. The complex rank of the same target is two.
 
-\section{How fast must each coefficient grow?}\label{sec:weights}
+\section{Which coefficients reach the cap?}\label{sec:weights}
 
-For tensor estimates in Sections~\ref{sec:weights}--\ref{sec:profile}
+We begin with Theorem~\ref{thm:small}. Throughout this section
+$c\ne0$ and $A\ge0$. We first use a spare slot,
+then study the geometry of two products.
+
+\subsection{A lower bound at every minimum}
+
+Take a minimizing decomposition with $1\le k\le d$. Fix a term
+and write $E$ for the target minus the other $k-1$ terms.
+There is a unit product $P$ with $\langle E,P\rangle=|c|$.
+Indeed, in $k-1$ distinct slots choose factors perpendicular to
+those of the other terms, one term per slot. All those products
+are now orthogonal to $P$. Choose the remaining unit factors
+so that $c\prod_i z(P_i)=|c|$, which is possible since at least
+one slot is free.
+
+Put $m=\min\{A,1\}|c|$. The choice $mP$ changes $\norm E_F^2$
+by $m^2-2m|c|\le-m^2$. Write the actual term as $wU$ and set
+$r=\langle E,U\rangle$. If $|w|<m$, comparison with both $mU$ and
+$-mU$ gives
+\[
+ w^2-2wr\le m^2\mp2mr,\qquad w-m\le 2r\le w+m .
+\]
+Thus $w^2-2wr\ge-m|w|>-m^2$, a contradiction.
+This proves \eqref{eq:floor}.
+
+\subsection{Reducing two products to a single angle}\label{sec:pair}
+
+Eisenmann and Uschmajew \cite[Proposition~3.1]{eu} symmetrize
+a real rank-two tensor while preserving its Frobenius norm and
+without increasing its spectral norm. Here we fix the magnitudes
+of both coefficients and minimize the error against a given target.
+
+Take $k=2$, $d\ge2$. Put $\rho=|c|$ and let $a,b\in[0,A\rho]$ be
+the magnitudes of the two coefficients. Absorb signs into one
+slot and write $Y=aP-bQ$ with unit products $P,Q$. Let $z_i$
+be the relative phase $z(Q_i)\overline{z(P_i)}$ and put
+$Z=\prod_i z_i$, $R=\prod_i\Real z_i$. Then
+\[
+ \norm Y_F^2=a^2+b^2-2abR,\qquad
+ \langle T_d(c),Y\rangle=\Real\Big(c\Big(a\prod_i z(P_i)
+                                       -b\prod_i z(Q_i)\Big)\Big).
+\]
+The complex difference inside the parentheses has length
+$D=(a^2+b^2-2ab\Real Z)^{1/2}$. In particular the correlation
+is at most $\rho D$.
+
+Choose $\theta=|\arg Z|/d$ with principal argument in $(-\pi,\pi]$.
+Figure~\ref{fig:pair} illustrates the key comparison
+\[
+ \Real Z=\cos(d\theta),\qquad R\le\cos^d\theta.
+\]
+If $R\le0$ the inequality follows from $\theta\le\pi/2$.
+Otherwise negate the even number of $z_i$ with negative real parts. This leaves
+both products $Z,R$ unchanged. Write the new phases as
+$e^{\ii x_i}$ with $|x_i|\le\pi/2$. By the arithmetic--geometric
+mean inequality and concavity of cosine on this interval,
+\[
+ R^{1/d}\le\frac1d\sum_i\cos x_i
+ \le\cos\Big(\frac1d\sum_i x_i\Big)\le\cos\theta.
+\]
+The last step uses $|\sum_i x_i|\ge|\arg Z|$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[chart]
+ \node[mute] at (1.95,1.25) {relative phases};
+ \node[mute] at (8.35,1.25) {one common angle};
+ \foreach \x/\a/\lab in {0/63/{x_1},1.95/12/{x_2},3.9/39/{x_3},
+                          6.4/38/{\theta},8.35/38/{\theta},10.3/38/{\theta}}{
+   \draw[black!55] (\x-.05,0) -- (\x+.98,0);
+   \draw[dashed,black!60] (\x+.88,0) arc[start angle=0,end angle=90,radius=.88];
+   \draw[flowarrow] (\x,0) -- ++(\a:.88);
+   \draw[black!70] (\x+.32,0) arc[start angle=0,end angle=\a,radius=.32];
+   \node at (\x+.42,-.39) {$\lab$};
+ }
+ \draw[flowarrow] (5.05,.3)--(6.15,.3);
+ \node[plate,minimum width=44mm] (leftp) at (2.32,-1.13) {$R=\prod_i\cos x_i$};
+ \node[block,minimum width=44mm] (rightp) at (8.75,-1.13) {$\cos^d\theta$};
+ \draw[flowarrow] (leftp)--node[above] {$\le$} (rightp);
+ \node at (5.55,-2.02) {$\cos(\sum_i x_i)=\cos(d\theta)$ \quad same length $D$};
+\end{tikzpicture}
+\caption{Why two powers suffice. The sketch illustrates three slots
+with $R>0$ after sign changes. Arrows in the dashed arcs show relative
+phases measured from the horizontal. Replacing the angles by
+$\theta=|\arg Z|/d$ preserves $\Real Z$ and can only increase the
+product of real parts. Thus the squared norm of the sum can only
+decrease at fixed $D$.}
+\label{fig:pair}
+\end{figure}
+
+Conversely take two powers whose unit directions are separated by
+$\theta$. Then $R=\cos^d\theta$. A common rotation multiplies the
+complex difference by a $d$th power of a unit phase. Choose it to
+attain correlation $\rho D$, using any rotation if $D=0$. Thus at fixed
+$a,b$ the minimum squared error minus $\norm{T_d(c)}_F^2$ is the
+minimum over $0\le\theta\le\pi/d$ of
+\begin{equation}\label{eq:paircost}
+ f(a,b,\theta)=a^2+b^2-2ab\cos^d\theta-2\rho D,\quad
+ D=\sqrt{a^2+b^2-2ab\cos(d\theta)}.
+\end{equation}
+The power construction works for every real $\theta$. Hence
+$G=G^{\rm sym}$ and a minimizing triple also minimizes $f$ with
+the angle unrestricted.
+
+\subsection{Why neither weight can fall short for two terms}
+
+Let $d\ge3$ and take the triple associated with any minimizing
+decomposition, ordered so that $a\le b$. For $A\le1$ we already
+have saturation. For $A>1$ we know $\rho\le a\le b\le A\rho$.
+At $\theta=0$ the value of $f$ is at least $-\rho^2$, whereas
+$f(\rho,\rho,\pi/d)\le-2\rho^2$. Thus $\theta>0$ and $D>0$.
+Write $q=\cos\theta$, $s=\sin\theta$, $\phi=d\theta/2$.
+
+Suppose $a<A\rho$. Both the angle and the first weight can vary
+freely near the minimum. Differentiating \eqref{eq:paircost} gives
+\[
+ D q^{d-1}s=\rho\sin(2\phi),\qquad
+ D(a-bq^d)=\rho(a-b\cos(2\phi)).
+\]
+These equalities contradict the strict inequality
+\begin{equation}\label{eq:slope}
+ \sin(2\phi)(a-bq^d)<(a-b\cos(2\phi))q^{d-1}s.
+\end{equation}
+
+To prove it, first observe that, for integers $j\ge1$ and
+$0\le x\le jx\le\pi/2$,
+\[
+ j\sin x\cos(jx)\le\cos x\sin(jx).
+\]
+Indeed, in passing from $j$ to $j+1$ the right side minus the
+left side becomes the previous difference times $\cos x$ plus
+$(j+1)\sin^2 x\sin(jx)$. Take $x=\theta/2$ and $j=d-2$.
+Multiplying by $2\sin x$ gives
+\[
+ (d-2)(1-q)\cos(\phi-\theta)\le s\sin(\phi-\theta).
+\]
+Since $0<q<1$ and $d-1>1$, the strict Bernoulli inequality yields
+\[
+ \cos\phi \le [1+(d-1)(q-1)]\cos(\phi-\theta)
+ < q^{d-1}\cos(\phi-\theta).
+\]
+Expand the last cosine and multiply by $2\sin\phi>0$ to obtain
+\[
+ \sin(2\phi)(1-q^d)<(1-\cos(2\phi))q^{d-1}s .
+\]
+Multiplying by $a$ gives \eqref{eq:slope} for $b=a$. Increasing
+$b$ adds $(b-a)q^{d-1}\sin((d-1)\theta)\ge0$ to the difference
+of the two sides, proving the claim. We conclude $a=b=A\rho$.
+
+\subsection{Determining the angle}
+
+For $0\le\theta\le\pi/d$ and equal weights $a=b$, $D=2a\sin(d\theta/2)$.
+Since $2^{d-1}-B_{d,2}=d$, saturation gives \eqref{eq:pair}.
+For $A>0$, the expression to be minimized in \eqref{eq:pair}
+still bounds $G(A)-d$ above for all real angles. Indeed the
+construction then gives the same expression with $|\sin\phi|$ in
+place of $\sin\phi$. Differentiation at a minimizing angle therefore
+gives \eqref{eq:angle}, excluding both endpoints.
+
+To check uniqueness, the left side of \eqref{eq:angle} is strictly
+increasing and the right side is nonincreasing. For the latter,
+use the preceding sine inequality again with $x=\theta/2$ and
+$j=d-2$. Multiplication by $2\cos x$, together with
+$\cos\phi\le\cos(\phi-\theta)$ and $\cos^2 x\le1$, gives
+\[
+ (d-2)\sin\theta\cos\phi\le2\sin(\phi-\theta).
+\]
+Expanding the sine gives
+$d\sin\theta\cos\phi\le2\sin\phi\cos\theta$. Multiply by $d/4$
+and use $d^2/4\ge d-1$. This yields
+$(d-1)\sin\theta\cos\phi\le(d/2)\sin\phi\cos\theta$,
+which gives the derivative sign.
+
+For $d=2$ and $A\le1$ saturation still holds by \eqref{eq:floor}.
+The normalized excess for the two powers is
+$2(1-A\sin\theta)^2$, minimized at $\pi/2$. For $A\ge1$ the same
+choice with coefficients of magnitude $\rho$ already gives zero.
+
+\subsection{All minimizing pairs at a positive cap}\label{sec:pairclass}
+
+Assume $d\ge3$ and $A>0$. Let $\theta$ be the solution of
+\eqref{eq:angle}, $r=e^{\ii\theta}$ and $a=A|c|$. Consider any
+minimizing pair. Use a sign change in one slot of each term if
+needed to write its sum as $aP-aQ$.
+
+\smallhead{Equality in the angle comparison}
+In Section~\ref{sec:pair} the angle $|\arg Z|/d$ gives an error
+no larger than that of the original pair. Hence this angle equals
+$\theta$, and we have equality both for the squared norm and for
+the correlation. In particular,
+$R=\cos^d\theta>0$. Negate the factors of $Q$ in the even number
+of slots where $\Real z_i<0$. All inequalities in the cosine
+comparison are equalities. By strict concavity, the corrected
+angles $x_i$ are all equal. Their common cosine is $\cos\theta$,
+so all are $\theta$ or all are $-\theta$. In the second case
+exchange $P,Q$ and negate one factor of each in the same slot.
+This preserves $aP-aQ$ and changes the common relative phase
+from $e^{-\ii\theta}$ to $e^{\ii\theta}$.
+
+Write $p_i$ for the first direction in slot $i$. The second is
+now $r p_i$. Since $0<d\theta<\pi$, $C=c(1-r^d)$ is nonzero.
+Equality in the correlation bound gives
+$\Real(C\prod_i p_i)=|C|$, hence $C\prod_i p_i=|C|$.
+For any choice in \eqref{eq:pairphase}, $q_i=p_i/u$ thus defines
+an element of $\mathcal T$. This yields the claimed representation.
+Conversely, the construction of Section~\ref{sec:pair} gives
+optimality at $u,ru$. Rotations in $\mathcal T$ preserve the
+target, the norm and the coefficient bound.
+
+\smallhead{The stabilizer of the difference}
+Let $Y=a(u^{\otimes d}-(ru)^{\otimes d})$. Test a tensor against
+$v=e_0+\ii e_1$ in every slot except $j$, using $\bar v$ there
+and extending the pairing bilinearly. Write $F_j$ for this
+functional. On a product of unit directions $p_i$ its value is
+$(\prod_i p_i)/p_j^2$. Thus for the rotation $R_q$ by $q\in\mathcal T$,
+\[
+ F_j(R_qY)=q_j^{-2} F_j(Y),\qquad
+ F_j(Y)=a u^{d-2}(1-r^{d-2})\ne0,
+\]
+since $0<(d-2)\theta<\pi$. A stabilizing rotation must have
+$q_j^2=1$ in every slot. Conversely, signs of product one fix
+every tensor.
+
+\smallhead{The orbit in squared phases}
+For any symmetric reference with this stabilizer, $R_qY=R_{q'}Y$
+precisely when $q_i^2=(q_i')^2$ for all $i$.
+The last $d-1$ squared phases determine the first. Any choice
+lifts to $\mathcal T$ by taking square roots in the last slots
+and fixing the first rotation by the product equation.
+The resulting map from $\mathcal T$ onto $(S^1)^{d-1}$ is a
+continuous surjection from a compact space to a Hausdorff space,
+hence a quotient map. The orbit map therefore descends to a
+continuous bijection from this torus onto the orbit, a homeomorphism
+by compactness. Slot permutations permute the squared phases.
+A symmetric tensor corresponds exactly to equal squares, whose
+common value is a $d$th root of unity. This gives $d$ points.
+
+\subsection{Uniqueness without a bound on the two coefficients}\label{sec:pairunique}
+
+In the pair just found, both weights are nonzero and the two
+factor lines are distinct in every slot. These conditions alone
+give uniqueness for $d\ge3$, a special case of Kruskal's theorem
+and its extension by Sidiropoulos and Bro, as stated in
+\cite[Theorem~1]{lp}. Here is a direct proof.
+
+Let $v_{it}$ denote the unit factors in such a decomposition,
+$t=0,1$. Consider any second two-term decomposition with unit
+factors $v'_{it}$. For distinct slots $i,j$, test the common
+tensor against a product perpendicular to $v'_{i0}$ at $i$ and
+to $v'_{j1}$ at $j$. In every other slot use a perpendicular to
+the original term $1-t$. The test kills both competing terms
+and, since a third slot exists, the original term $1-t$ as well.
+The original term $t$ must also vanish under the test. Its
+weight and all factors of the pairing outside $i,j$ are nonzero.
+Thus $v_{it}$ lies on the line of $v'_{i0}$ or $v_{jt}$ on that
+of $v'_{j1}$.
+
+Each of $v'_{i0}$ and $v'_{j1}$ can match only one original line
+in its slot. Together they must cover both labels $t$, so they
+match different original terms. Let $h_s(i)$ denote the original term
+matched by $v'_{is}$. For $\ell$ distinct from $i,j$, both
+$h_0(i)$ and $h_0(j)$ differ from $h_1(\ell)$, so they agree
+(Figure~\ref{fig:matching}). Thus $h_0,h_1$ give one permutation
+for all slots. Reorder and adjust signs to match directions.
+Testing against perpendiculars to the other term in every slot
+recovers each weight. This proves Theorem~\ref{thm:small}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[chart]
+ \node[plate,minimum width=25mm] (a) at (0,0) {$h_0(i)$};
+ \node[block,minimum width=25mm] (b) at (4.6,0) {$h_1(\ell)$};
+ \node[plate,minimum width=25mm] (c) at (9.2,0) {$h_0(j)$};
+ \draw (a)--node[fill=white] {$\ne$} (b);
+ \draw (b)--node[fill=white] {$\ne$} (c);
+ \draw[dashed] (a.south)--++(0,-.48)-| (c.south);
+ \node[fill=white] at (4.6,-.85) {same label};
+\end{tikzpicture}
+\caption{One permutation for all slots. For $i\ne j$ take a third
+slot $\ell$. Each solid edge compares different competing terms
+in distinct slots. Their labels must differ. With just two labels,
+both ends must agree, as indicated by the dashed line.}
+\label{fig:matching}
+\end{figure}
+
+\subsection{How fast must each coefficient grow?}
+
+We return to general sums, without assuming minimality.
+For the rest of this section and through Section~\ref{sec:profile}
 fix $c\ne0$ and $2\le k<d$.
 Use the normalization in \eqref{eq:gap}. Write $\delta=\delta(Y)$
 and $\Gamma=\binom{d-2}{k-1}\ge1$.
@@ -1049,11 +1425,11 @@ for a continuous function $Q_j$. For the leading term alone,
 $h=t(1+t)$ suffices since $t(1+t)^2Q_j(h)\to0$. For the sharper
 upper bound take
 \[
- B=1+\sum_j|Q_j(0)|,\qquad h=t(1+B t^2).
+ K_0=1+\sum_j|Q_j(0)|,\qquad h=t(1+K_0 t^2).
 \]
-For small $t>0$ we have $(1+B t^2)^2Q_j(h)\le B$ for all $j$ by
+For small $t>0$ we have $(1+K_0 t^2)^2Q_j(h)\le K_0$ for all $j$ by
 continuity. Thus the squared expression above is at most
-$1+B t^2\le(1+B t^2)^{2(k-1)}$, giving $|\lambda_j|\le A|c|$.
+$1+K_0 t^2\le(1+K_0 t^2)^{2(k-1)}$, giving $|\lambda_j|\le A|c|$.
 
 \smallhead{Computing the excess}
 For $m=|S|$, the normalized coordinate is
@@ -1077,10 +1453,10 @@ any path with $t\to0$ and $h/t\to1$. Then $h\to0$ and
 $\delta(Y)/t^2=(h/t)^2(C_y+h^2r(h))\to C_y$.
 The coefficient cap requires a separate check.
 
-To meet the cap, take $y=y^*$ and $h=t(1+B t^2)$ as above. Then
+To meet the cap, take $y=y^*$ and $h=t(1+K_0 t^2)$ as above. Then
 \[
  \frac{\delta(Y)-C_y t^2}{t^4}
- =(2B+B^2t^2)C_y+(1+B t^2)^4 r(h)
+ =(2K_0+K_0^2t^2)C_y+(1+K_0 t^2)^4 r(h)
 \]
 is bounded above near zero, proving the upper estimate in
 Theorem~\ref{thm:coefficients}. A matching leading term for arbitrary
@@ -1089,8 +1465,8 @@ products requires a separate lower bound.
 \section{Why independent factors give the same constant}\label{sec:profile}
 
 Consider any sequence of sums \eqref{eq:gap} with
-$A\to\infty$, $|\lambda_j|\le A|c|$ and $\delta/t^2\le B$ for
-some fixed $B\ge0$, where $t=A^{-1/(k-1)}$. We suppress the
+$A\to\infty$, $|\lambda_j|\le A|c|$ and $\delta/t^2\le M_0$ for
+some fixed $M_0\ge0$, where $t=A^{-1/(k-1)}$. We suppress the
 sequence index. The task is to find a single tuple of nodes in the
 limit, although the $d$ slots may use different factors.
 
@@ -1108,15 +1484,15 @@ $\sum_j p_j r_j=0$ and $\sum_j p_j^2\ge k/2$. Thus by \eqref{eq:across}
 \[
  \tfrac k2 r_j^2\le
  r_j^2\sum_\ell p_\ell^2+p_j^2\sum_\ell r_\ell^2
- =\sum_\ell(p_j r_\ell-r_j p_\ell)^2\le4kBt^2.
+ =\sum_\ell(p_j r_\ell-r_j p_\ell)^2\le4kM_0t^2.
 \]
-Eventually $r_{ij}^2\le8Bt^2\le1/2$ and $p_{ij}^2\ge1/2$. Set
+Eventually $r_{ij}^2\le8M_0t^2\le1/2$ and $p_{ij}^2\ge1/2$. Set
 \[
  x_{ij}=\frac{r_{ij}}{t p_{ij}},\qquad
  b_j=\frac{\lambda_j}{A|c|}\prod_i p_{ij},\qquad
  M_S=\sum_j b_j\prod_{i\in S}x_{ij}.
 \]
-We have $|x_{ij}|\le\sqrt{16B}$ and $|b_j|\le1$. In the frames
+We have $|x_{ij}|\le\sqrt{16M_0}$ and $|b_j|\le1$. In the frames
 just chosen,
 \begin{equation}\label{eq:chart}
  t^{k-1} Y_S=t^{|S|}M_S,\qquad
@@ -1149,7 +1525,7 @@ then gives
 Pass to a subsequence on which $u,b,x$ converge. Write $u,b,x$ also
 for their limits when evaluating expressions at $t=0$.
 The rows of the limiting array satisfy $\sum_j x_{ij}=0$ by
-\eqref{eq:chart}. Since $H$ is continuous and $\delta\le Bt^2$,
+\eqref{eq:chart}. Since $H$ is continuous and $\delta\le M_0t^2$,
 \eqref{eq:estimate} gives $\alpha_k\to0$ and $Y_S-\alpha_{|S|}\to0$
 for $|S|<k$. Thus $\alpha_{k-1}\to\sigma$ for some
 $\sigma\in\{1,-1\}$. Using $M_S=t^{k-1-|S|}Y_S$ for these weights
@@ -1224,9 +1600,9 @@ $\sigma\sum_j y_j^2/2$. Since $\alpha_{k+1}\to-\sigma$, we obtain
  H(0,u,b,x)=\binom d{k+1}\sum_j y_j^2
  \ \ge\ \binom d{k+1}V_k .
 \]
-By \eqref{eq:estimate}, $H(0,u,b,x)\le B$. Thus for any
-$0\le B<\binom d{k+1}V_k$ there cannot be a sequence of minimizers with
-$A\to\infty$ and $G(A)/t^2\le B$. Together with $G\le G^{\rm sym}$
+By \eqref{eq:estimate}, $H(0,u,b,x)\le M_0$. Thus for any
+$0\le M_0<\binom d{k+1}V_k$ there cannot be a sequence of minimizers with
+$A\to\infty$ and $G(A)/t^2\le M_0$. Together with $G\le G^{\rm sym}$
 and Section~\ref{sec:upper}, this proves both limits in
 Theorem~\ref{thm:coefficients}.
 
@@ -1266,7 +1642,7 @@ for $N=1,2,\ldots$ with
  G(A_N)<Ct_N^2-Nt_N^4,\qquad t_N=A_N^{-1/(k-1)}.
 \]
 Take minimizers and pass to a subsequence with convergent $u,b,x$
-as above, using $B=C$. Drop the subscript $N$ and use the current
+as above, using $M_0=C$. Drop the subscript $N$ and use the current
 values of these variables. Define
 \[
  e^2=\sum_{|S|<k}(Y_S-\alpha_{|S|})^2+\tfrac12\alpha_k^2,\qquad
@@ -1511,12 +1887,12 @@ Each panel scales the horizontal axis by its own outermost node.}
 
 \section{An even number of nodes}\label{sec:even}
 
-Put $k=2m+2$, $m\ge1$, so $n=k-1=2m+1$. We pair a Jacobi polynomial
-with its reflection. Once we establish simplicity of the roots,
-\eqref{eq:wronskian} will show that the derivative of the nodal
-polynomial has the same magnitude at every interior root. An integral
-condition will select the parameter that makes both endpoint
-multipliers vanish.
+Put $k=2m+2$, $m\ge1$, so $n=k-1=2m+1$.
+We seek $2m$ interior roots with equal derivative magnitudes and
+alternating signs. A product of two reflected factors lets us assign
+one sign to the zeros of each factor. The Wronskian below controls
+both signs at once, leaving a parameter free to make the two
+endpoint multipliers vanish.
 
 Write $p=X^2-1$ and $L=m(m+1)$. For $0\le a\le1/2$ let $f_a$ be
 the monic Jacobi polynomial of degree $m$ with parameters $(-a,a)$.
@@ -1572,9 +1948,10 @@ gives $(pW)'=2aF'$, so evaluation at $1$ yields
 \begin{equation}\label{eq:wronskian}
  pW=2a(F-F(1)).
 \end{equation}
-At any interior root of $H$ the right side is $-2aF(1)$,
-independent of the root. We return to this identity once we know
-that the roots exist.
+At a simple interior zero of $H$, the product rule gives
+$H'=pW=-2aF(1)$ if $f$ vanishes and $H'=-pW=2aF(1)$ if $g$
+vanishes. We still have to prove that the desired roots exist
+and are simple.
 
 For $R=(pf')(pg')$ the same equations give
 \[
@@ -1764,7 +2141,7 @@ The integral condition now serves a second purpose. Set
 \end{equation}
 Both endpoint multipliers vanish. Every interior one is positive
 because exactly $i$ factors of $H'(x_i)$ are negative.
-Also $B'=XH'-(n+1)H$, so the leading terms cancel in $B'$
+Since $I'=-H$, we have $B'=XH'-(n+1)H$. The leading terms cancel in $B'$
 and the coefficient of $X^n$ vanishes by centering. Thus
 $\deg B\le n$. The interpolation identity in Section~\ref{sec:odd}
 gives $s_i(x,\mu)=B'(x_i)/H'(x_i)=x_i$. Consequently
@@ -1772,15 +2149,15 @@ $s_i(bx,\mu)=b^{-2}(bx_i)$, and Lemma~\ref{lem:slope} proves
 optimality.
 
 \smallhead{Reading the value from the differential equation}
-Write $M=2m=n-1$ and $q=[X^{M-2}]F$. To find $q$, compare
-$X^{M-1}$ in $[p(pF')']'=4a^2F'+M(M+2)(XF+pF')$.
+Use $2m=n-1$ and $q=[X^{2m-2}]F$. To find $q$, compare
+$X^{2m-1}$ in $[p(pF')']'=4a^2F'+2m(2m+2)(XF+pF')$.
 Using $[X^{j+1}](pP')=j[X^j]P-(j+2)[X^{j+2}]P$ and dividing
-by $M$ gives
+by $2m$ gives
 \[
- (M-1)((M-2)q-M)-M(M+1)
- =4a^2+(M+2)((M-1)q-M).
+ (2m-1)((2m-2)q-2m)-2m(2m+1)
+ =4a^2+(2m+2)((2m-1)q-2m).
 \]
-Thus $4q=(1-4a^2)/(M-1)-(M-1)$. Since the roots sum to zero,
+Thus $4q=(1-4a^2)/(2m-1)-(2m-1)$. Since the roots sum to zero,
 expanding the product for $H$ gives
 \begin{equation}\label{eq:jacvalue}
  \sum_i x_i^2=-2[X^{n-1}]H=2-2q
@@ -1817,12 +2194,12 @@ $a_5^2=(91-3\sqrt{609})/70$.
 \centering
 \caption{Even term counts $k=n+1$. The three decimal columns
 are rounded to the places shown. The last column specifies a
-rational lower endpoint $l$ with $l<a_n<l+10^{-13}$.}
+rational lower endpoint $\ell$ with $\ell<a_n<\ell+10^{-13}$.}
 \label{tbl:even}
 \smallskip
 \begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
 \toprule
-$k$ & $a_n$ & $V_k$ & $n^3(1/2-a_n)$ & $10^{13}l$\\
+$k$ & $a_n$ & $V_k$ & $n^3(1/2-a_n)$ & $10^{13}\ell$\\
 \midrule
 4  & 0.4472135955 &  3.00000000 & 1.425233 & 4472135954999\\
 6  & 0.4923155771 &  5.57284767 & 0.960553 & 4923155771378\\
@@ -1834,18 +2211,18 @@ $k$ & $a_n$ & $V_k$ & $n^3(1/2-a_n)$ & $10^{13}l$\\
 \end{table}
 
 For each row of Table~\ref{tbl:even} the first sum in
-\eqref{eq:scalar} has opposite signs at $l$ and $r=l+10^{-13}$.
+\eqref{eq:scalar} has opposite signs at $\ell$ and $r=\ell+10^{-13}$.
 To check the rounding of $V_k$, set
 \[
  S(t)=\sum_j j c_j(1-4t^2),\qquad
  Q(t)=\frac{n+2}{2}-\frac{1-4t^2}{2(n-2)} .
 \]
-On $[l,r]$ both are positive, $S$ is nonincreasing by
+On $[\ell,r]$ both are positive, $S$ is nonincreasing by
 \eqref{eq:jacrec} and $Q$ is nondecreasing. Hence
 \[
- \left(\frac{2^{n-1}}{2r S(l)}\right)^2 Q(l)^n
+ \left(\frac{2^{n-1}}{2r S(\ell)}\right)^2 Q(\ell)^n
  \le V_k^n\le
- \left(\frac{2^{n-1}}{2l S(r)}\right)^2 Q(r)^n .
+ \left(\frac{2^{n-1}}{2\ell S(r)}\right)^2 Q(r)^n .
 \]
 Comparing these bounds with the $n$th powers of the rounding
 endpoints uses only rational arithmetic. For $k=4$ one may use
@@ -1921,8 +2298,9 @@ these frames so that
 Take a sequence of actual minima with $A\to\infty$. By
 Theorem~\ref{thm:coefficients}, $\delta/t^2\to MV$. Apply
 Section~\ref{sec:profile}, keeping the factors that give
-\eqref{eq:chart}. After subselection the frames converge, the
-low errors tend to zero, and $\alpha_n\to\sigma\in\{1,-1\}$.
+\eqref{eq:chart}. Pass to a subsequence along which the frames
+converge, the low errors tend to zero and
+$\alpha_n\to\sigma\in\{1,-1\}$.
 The common limiting tuple attains $V$, since the lower estimate
 in that section bounds its squared norm by $V$. Relabel so that
 $x_{ij}\to y_j^*$ and $b_j\to\sigma/D_j(y^*)$.
@@ -1991,7 +2369,7 @@ shows where we need exact interpolation and where an estimate suffices.
 \centering
 \begin{tikzpicture}[chart]
 \node[plate,minimum width=36mm] (old) at (0,0) {slot slopes $t x_{ij}$\\scaled weights $b_j$};
-\node[plate,minimum width=38mm] (avg) at (5,0) {means $y_j$\\moments $\overline M_m$};
+\node[plate,minimum width=38mm] (avg) at (5,0) {mean slopes $t y_j$\\layer averages $\overline M_m$};
 \node[block,minimum width=42mm] (new) at (10.4,0) {common slopes $t Z_j$\\scaled weights $B_j$};
 \draw[flowarrow] (old) -- node[above,font=\footnotesize] {average} (avg);
 \draw[flowarrow] (avg) -- node[above,font=\footnotesize] {dilate} (new);
@@ -2003,11 +2381,12 @@ shows where we need exact interpolation and where an estimate suffices.
 \draw[flowarrow] (new.south) -- ++(0,-.28) -| (high.north);
 \node[mute] at (5.36,-1.82) {layer means};
 \end{tikzpicture}
-\caption{From arbitrary capped products to feasible symmetric powers
-along a convergent subsequence of minimizers. The second arrow
-dilates the nodes and recomputes the weights by \eqref{eq:dilate}.
-The solid box shows exact agreement of layer means. Each change
-in the dashed box carries a factor of $t$. These changes cost
+\caption{From capped products to feasible symmetric powers along a
+convergent subsequence of minimizers. The middle box records separate
+averages of slopes over slots and moments within layers. At the
+dilated nodes, \eqref{eq:dilate} recomputes the weights to match the
+original layer means for $m\le n$ (solid). Changes in higher layers
+(dashed) carry a factor of $t$ and cost
 $O(t w^2)$ against a saving of $w^2$ in \eqref{eq:variance}.}
 \label{fig:repair}
 \end{figure}
@@ -2135,18 +2514,24 @@ Theorem~\ref{thm:alignment} yield these coordinates along the
 stated subsequence, with $\epsilon_m$ read off from any word of
 weight $m\le n$.
 
-To allow arbitrary node variations, in all interpolation, layer
-and constraint formulas replace $y$ by
-$y-k^{-1}(\sum_j y_j)\ind$, where $\ind$ is the all-ones vector.
-Add $M(\sum_j y_j)^2/k$ to $L$. Removing the mean preserves the
-constraints and strictly reduces the extended cost for $t\ne0$
-if the mean was nonzero. With $v=0$, \eqref{eq:moments} gives
-$H_{n+2}$ at $t=0$ as half the squared norm of the centered nodes.
-Since $\alpha_{n+1}=0$ and $\alpha_{n+2}=-1$, we have
+We want to differentiate in all $k$ node coordinates. Write
+$\bar y=k^{-1}\sum_j y_j$ and $\tilde y=y-\bar y\ind$, where $\ind$
+is the all-ones vector. Use $\tilde y$ in the interpolation, layer
+and constraint formulas and add $Mk\bar y^2$ to $L$. Projecting to
+$\tilde y$ now preserves every constraint and reduces the extended
+cost by $t^2Mk\bar y^2$.
+
+The coefficient of the penalty restores exactly the missing
+squared norm. At $t=0$, $v=0$, \eqref{eq:moments} gives
+$H_{n+2}=\tfrac12\norm{\tilde y}^2$. Since $\alpha_{n+1}=0$,
+$\alpha_{n+2}=-1$ and $D_j(\tilde y)=D_j(y)$, for arbitrary
+distinct nodes we get
 \[
- L(0,y,0)=M\sum_j y_j^2,\qquad
+ L(0,y,0)=M(\norm{\tilde y}^2+k\bar y^2)=M\norm y^2,\qquad
  g_j(0,y,0)=\tfrac12(1-D_j(y)^{-2}).
 \]
+Thus the quadratic estimate below applies also to variations
+with nonzero mean.
 
 \subsection{Which constraints determine the minimum?}
 
@@ -2247,9 +2632,13 @@ even for the relaxed problem.
 
 \subsection{Reflection and analyticity in the squared step}
 
-The branch is centered by strict comparison with its centered
-version. Each of the following changes, accompanied by $t\mapsto-t$,
-preserves the cost and the reduced equalities.
+For small $t\ne0$ the centered projection remains in the comparison
+neighborhood and satisfies the same reduced constraints. A nonzero
+mean would save $t^2Mk\bar y^2>0$ under projection, contradicting
+strict minimality. Hence the branch is centered. The following
+changes, each accompanied by $t\mapsto-t$, preserve the cost and
+the reduced equalities. The first fixes the nodes and the second
+fixes the low errors and the phase.
 \[
  \begin{aligned}
  (y,\epsilon,p)&\longmapsto
@@ -2309,6 +2698,11 @@ $c=1$ works for every nonzero amplitude. This proves
 Theorem~\ref{thm:branch}. \hfill$\square$
 
 \section{The orbit and uniqueness for a fixed tensor}\label{sec:orbit}
+
+We keep $2\le k<d$ and $c\ne0$. First we identify all
+decompositions attaining the minimum under the cap. Then we
+fix the resulting tensor and ask what happens if the bound on
+its representations is relaxed.
 
 \begin{theorem}[Orbit of the power sum]\label{thm:orbit}
 For all sufficiently large $A$, uniformly for $c\ne0$, the
@@ -2375,25 +2769,143 @@ common rotation $z/z_0$ and multiplication by $|c|$, by
 Theorem~\ref{thm:branch}. Both commute with every slot rotation,
 so the threshold works simultaneously for all $c\ne0$.
 
-\smallhead{Squaring the phases}
-Now $R_qY_{\rm ref}=R_{q'}Y_{\rm ref}$ precisely when
-$q_i^2=(q_i')^2$ for every $i$. In the formula for the factors
-these residual signs can be absorbed into $\varepsilon_{ij}$
-without changing their product over $i$. This proves uniqueness
-for a fixed tensor among the feasible decompositions.
-
-The last $d-1$ squared phases determine the first. Any choice
-lifts to $\mathcal T$ by taking square roots in the last slots
-and fixing the first rotation by the product equation.
-The resulting map from $\mathcal T$ onto $(S^1)^{d-1}$ is a
-continuous surjection from a compact space to a Hausdorff space,
-hence a quotient map. The orbit map therefore descends to a
-continuous bijection from this torus onto the set of minimizing
-tensors, a homeomorphism by compactness. Slot permutations
-permute the squared phases because the reference is symmetric.
-A symmetric tensor corresponds exactly to equal squares, whose
-common value is a $d$th root of unity. This gives $d$ points.
+The squared-phase argument of Section~\ref{sec:pairclass} now
+gives the torus and the $d$ symmetric points. If two rotations
+give the same tensor, they differ by signs of product one.
+These signs can be absorbed into the $\varepsilon_{ij}$ without
+changing their product over $i$. This proves uniqueness for a fixed
+tensor among the feasible decompositions.
 \end{proof}
+
+
+\begin{samepage}
+\begin{theorem}[Removing the bound on representations]\label{thm:identify}
+For all sufficiently large $A$, uniformly in $c\ne0$, fix any
+minimizing tensor $Y$. Consider its real $k$-term decompositions
+with unit factors, modulo permutations and compensated signs.
+\begin{enumerate}
+\item If $d\ge2k-1$, there is just one, with no bound imposed.
+\item If $d\le2k-2$, let $\Lambda>A|c|$. There is a family of pairwise
+inequivalent decompositions of $Y$ indexed by $|\tau|<\rho$
+for some $\rho>0$. All weights are nonzero and have magnitude
+less than $\Lambda$. At $\tau=0$ we have the feasible decomposition
+and the factors and weights are continuous there. For every
+$\tau\ne0$ in the interval some weight exceeds $A|c|$ in magnitude.
+\end{enumerate}
+\end{theorem}
+\end{samepage}
+
+We keep $Y$ fixed. The question of optimality at the larger bound $\Lambda$ is separate.
+
+\subsection{Matching the factor lines when there are enough slots}\label{ssec:unique-lines}
+
+Write $x_j=t y_j$ for the actual slopes in the proof of
+Theorem~\ref{thm:orbit}. They are distinct by
+Theorem~\ref{thm:branch}. The weights are nonzero by \eqref{eq:floor}. In every slot the factors lie on
+distinct lines, since the line of $P(x)$ determines $x$.
+We prove part~1 using just these properties.
+
+As in Section~\ref{sec:pairunique}, let $v_{ij}$ be the original
+factors and $v'_{ij}$ those of a competing decomposition. Assign
+each competing term $j$ its own slot $f(j)$. Test against a product
+with a perpendicular to $v'_{f(j),j}$ in each assigned slot. For
+a fixed original term $a$, use $k-1$ further slots to kill the
+other original terms, one per slot, by the same perpendicular
+test. This is possible since $d\ge2k-1$. In any remaining slots
+test along the factors of $a$.
+
+All competing terms vanish. The original term $a$ must vanish too,
+yet its pairing in each slot outside the image of $f$ is nonzero.
+Thus some $v'_{f(j),j}$ matches the line of $v_{f(j),a}$. Since
+each assigned factor can match at most one original label and
+all $k$ labels are covered, the matches form a permutation.
+
+To move the slot of $j$ from $i$ to $i'$, assign the other $k-1$
+competing terms distinct slots avoiding both. This is possible
+because $d-2\ge k-1$. The two permutations agree off $j$ and
+hence also at $j$. We obtain a single permutation matching all
+factor lines in every slot. Reorder and compensate signs. Isolating
+each original term with $k-1$ perpendiculars as above now recovers
+its coefficient. This proves part~1.
+
+\subsection{Moving the slopes while preserving the moments}\label{ssec:prony}
+
+For part~2, undo the fixed rotations $q_i z$. In term $j$ the $d$ unit
+factors together contribute a denominator $(1+x_j^2)^{d/2}$.
+Thus the entries are
+\[
+ m_\ell=\sum_j\beta_j x_j^\ell,\qquad 0\le\ell\le d,\qquad
+ \beta_j=\frac{r_j}{(1+x_j^2)^{d/2}}=A|c|b_j,
+\]
+where $\ell$ counts the occurrences of $e_1$. We move the slopes and
+weights while preserving every moment through degree $2k-2$,
+including any above degree $d$. We interpolate on the old and
+new lists together (Figure~\ref{fig:two-lists}).
+
+Recall $D_j(x)=\prod_{h\ne j}(x_j-x_h)$. For new slopes
+$\xi=(\xi_j)$ solve
+\begin{equation}\label{eq:node-map}
+ H_j(\xi)=\beta_j D_j(x)\prod_h(x_j-\xi_h)=\tau
+ \qquad (0\le j<k).
+\end{equation}
+At $\xi=x$ this polynomial map vanishes and its derivative is
+diagonal with entries $-\beta_j D_j(x)^2\ne0$. Local inversion
+gives real analytic slopes $\xi(\tau)$ near zero with $\xi(0)=x$.
+They remain distinct. For $\tau\ne0$ the two lists are disjoint
+by \eqref{eq:node-map}. Put
+\begin{equation}\label{eq:node-new}
+ \beta'_j=
+ \frac{\beta_j D_j(x)\prod_{h\ne j}(x_j-\xi_h)}
+ {D_j(\xi)\prod_{h\ne j}(\xi_j-x_h)} .
+\end{equation}
+The denominator tends to $D_j(x)^2$, so $\beta'_j$ is continuous
+at zero and equals $\beta_j$ there. Multiplying back the missing
+factor gives
+\[
+ \beta'_j D_j(\xi)\prod_h(\xi_j-x_h)=-\tau.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[chart]
+ \node[block,minimum width=59mm] (a) at (0,0)
+   {old slopes $x_j$\\[2pt]$\tau/D_{x_j}=\beta_j$};
+ \node[plate,minimum width=59mm] (b) at (7.45,0)
+   {new slopes $\xi_j$\\[2pt]$\tau/D_{\xi_j}=-\beta'_j$};
+ \node[minimum width=30mm] (t) at (3.725,-1.95)
+   {$\displaystyle\sum_j\beta_j x_j^\ell-\sum_j\beta'_j\xi_j^\ell=0$};
+ \draw[flowarrow] (a.south) -- ([xshift=6mm]t.north west);
+ \draw[flowarrow] (b.south) -- ([xshift=-6mm]t.north east);
+\end{tikzpicture}
+\caption{Two lists, one interpolation. For $\tau\ne0$ let $D_a$
+be the nodal derivative at $a$ on the combined list of $2k$ slopes.
+The arrows collect the two contributions to $\tau$ times the
+coefficient of degree $2k-1$ in the interpolant of $X^\ell$.
+For $0\le\ell\le2k-2$ this coefficient vanishes.}
+\label{fig:two-lists}
+\end{figure}
+
+Indeed, for $\tau\ne0$ the Lagrange basis polynomial at a node
+$a$ of the combined list has leading coefficient $1/D_a$,
+where $D_a$ is the product of its differences from all other
+nodes. Interpolate $X^\ell$ for $0\le\ell\le2k-2$. Reading
+the coefficient of $X^{2k-1}$ and multiplying by $\tau$ gives
+\[
+ 0=\sum_a\frac{\tau a^\ell}{D_a}
+   =\sum_j\beta_j x_j^\ell-\sum_j\beta'_j\xi_j^\ell .
+\]
+Since $d\le2k-2$, the new decomposition represents $Y$ after
+restoring the rotations. Its unit factors are $q_i zP(\xi_j)$
+and its weights are $\beta'_j(1+\xi_j^2)^{d/2}$. Both tend to
+their original values. Shrinking the interval keeps all weights
+nonzero with magnitude less than $\Lambda$.
+
+Any equivalence of two such decompositions would identify their
+slope lists up to permutation, by the factor lines in just one
+slot. The product in \eqref{eq:node-map} then gives the same
+$\tau$. Thus the decompositions are pairwise inequivalent.
+Theorem~\ref{thm:orbit} implies that only the central one obeys
+the original cap, proving part~2. \hfill$\square$
 
 \section{The fourth-order coefficient}\label{sec:quartic}
 
@@ -2503,8 +3015,9 @@ Since $DQ$ is linear, $DQ(x_*)=0$ and $\mu(t)\to\mu_*$, we get
  D_x\mathcal L_*(0,x_*)[u]=-DQ(D)[u].
 \]
 At zero step, with nodes fixed and $p=0$, $L=MV(1+\epsilon_n)$
-and each active $g_j=(1-(1+\epsilon_n)^2)/2$. Hence the error
-component of $D_x\mathcal L_*$ is $(MV+U)\,d\epsilon_n$.
+and each active $g_j=(1-(1+\epsilon_n)^2)/2$. Hence on variations
+$u=(0,\Delta\epsilon,0)$ we have
+$D_x\mathcal L_*(0,x_*)[u]=(MV+U)\Delta\epsilon_n$.
 Since the phase is identically zero on the branch,
 \[
  D_p=0,\qquad D_{\epsilon_n}=-\frac{MV+U}{2N},\qquad
@@ -2526,8 +3039,8 @@ is $MV$, and the next is
 $B_0+Uh+(d/2-1)S-Q(D)$, proving \eqref{eq:quartic}.
 Analyticity gives $F(s)=MV s+B s^2+s^3 R(s)$ with $R$ analytic
 near zero. Bounding $R$ there gives the uniform sixth-order estimate.
-Together with Theorems~\ref{thm:branch} and~\ref{thm:orbit}, this
-proves Theorem~\ref{thm:cap}.
+Together with Theorems~\ref{thm:branch}, \ref{thm:orbit}
+and~\ref{thm:identify}, this proves Theorem~\ref{thm:cap}.
 
 \begin{table}[htbp]
 \centering
@@ -2557,8 +3070,7 @@ is $2$. These give $V=3\sqrt2$ and $T_4=5$.
 Phan, Tichavsk\'y and Cichocki \cite[(3), (4) and (36)]{phan} study
 two problems with unit factors. One minimizes the sum of squared
 coefficients under an error bound. The other minimizes the error
-under a bound on that sum. Here each
-coefficient has its own cap. We now prescribe the allowed excess
+under a bound on that sum. Here we bound each coefficient separately. We now prescribe the allowed excess
 $\varepsilon$ in \eqref{eq:gap}, normalized by $|c|^2$.
 Section~\ref{sec:accuracy} used a tolerance on the full relative error.
 
@@ -2610,40 +3122,43 @@ $\sqrt2$ & $2$ & $2^{3/2}$ & $4$ & $32$ & $1\,024$\\
 \end{tabular*}
 \end{table}
 
-\clearpage
 \section*{Conclusion}
 
 For $c\ne0$ the binomial tail measures the error forced by the
 term count. In the nonattainment range $2\le k<d$, bounding the
-coefficients recovers a minimum. Once the bound is large enough,
-its minimizing tensors have the same torus description and the
-same number of symmetric points as the nearest tensors in the
-closure. The finite cap also selects a unique feasible decomposition
-of each minimizing tensor up to signs and permutation.
+coefficients recovers a minimum. For $k=2<d$ and $A>0$, one
+angle and a phase equation determine a symmetric representative
+of the orbit of minimizing decompositions. For $3\le k<d$ and
+all sufficiently large caps we again obtain one orbit. In both
+regimes the minimizing tensors form a torus with $d$ symmetric
+points, as in the closure.
 
-The two stages of the proof distinguish near-optimal sums from
-exact minima. In the limit, controlling the largest reciprocal
-nodal derivative determines the leading cost and the fractions
-of the cap used by near-optimal terms. At a finite bound,
-interpolation of layer means forces the slots to agree in suitable
-frames. The strict signs in the node certificates then determine
-which weights attain the cap exactly. The resulting analytic
-dependence on $A^{-2/(k-1)}$ gives a fourth-order correction of
-either sign. Our argument gives no classification at small positive
-caps or estimate of where the large-cap description begins.
+Each tensor on this orbit has a unique feasible $k$-term decomposition
+up to signs and order. For $d\ge2k-1$ this holds without the cap. For
+$d\le2k-2$ any relaxation allows an interval of inequivalent
+decompositions through the feasible one.
+
+For $A\le1$ all coefficients reach the cap. For $k\ge3$ two
+eventually fall short. The least absolute nodal derivative governs the
+leading cost and limiting weight fractions. At large caps,
+interpolating layer means forces alignment. The node certificates
+determine which coefficients saturate, and the analytic expansion
+gives a fourth-order correction of either sign. For $3\le k<d$
+we lack an effective threshold and leave open whether
+$G(A)=G^{\rm sym}(A)$ at every cap.
 
 \smallhead{Formalization and assistance}
 The distribution at
-\href{https://github.com/ixixi/flattening-border-rank/tree/v1.0.0}{%
-\texttt{ixixi/flattening-border-rank}, tag \texttt{v1.0.0}},
+\href{https://github.com/ixixi/flattening-border-rank/tree/v1.1.0}{%
+\texttt{ixixi/flattening-border-rank}, tag \texttt{v1.1.0}},
 contains this paper, the matching statement index
 \texttt{FORMALIZATION.md} and checks in \texttt{checks/Verify.lean}.
-The \href{https://github.com/ixixi/flattening-border-rank/tree/4bc465ca1108f8208f0ffa36f773b26e285945c8/FlatteningBorderRank}{%
-Lean source at commit \texttt{4bc465ca1108}} uses the coordinate
-definitions of \cite{sim}. The development covers the error and
-attainment formulas, nearest tensors, Bombieri distance, coefficient
-bounds, the extremal node problem and both node constructions,
-endpoint asymptotics, finite-cap minimizers, the analytic expansion
+The \href{https://github.com/ixixi/flattening-border-rank/tree/b6becf3f2607094210224f3ab2aa6750a66f77ae/FlatteningBorderRank}{%
+Lean source at commit \texttt{b6becf3f2607}} uses the coordinate
+definitions of \cite{sim}. The proofs cover error and attainment,
+nearest tensors, Bombieri distance, coefficient bounds, optimal
+nodes and endpoint asymptotics, finite-cap minimizers including
+all optimal pairs, uniqueness without a cap, the analytic expansion
 and the numerical tables.
 
 AI systems contributed to proofs, literature searches, formalization,
@@ -2652,7 +3167,10 @@ the independent formulation of the extremal problem. Four supplied
 AI-generated notes proposed the error and minimizers, the coefficient
 asymptotics with Chebyshev nodes, the Jacobi construction and endpoint
 asymptotic, and the finite-cap symmetry and fourth-order formula.
-The proofs here develop those proposals.
+The proofs here develop those proposals. A comment on small caps
+prompted Theorem~\ref{thm:small}. Reviews suggested using equality in
+the angle comparison to classify optimal pairs and testing
+uniqueness on both sides of $d=2k-1$ without the cap.
 
 \begingroup
 \small
@@ -2699,6 +3217,11 @@ J.~Draisma, G.~Ottaviani and A.~Tocino,
 \emph{Best rank-$k$ approximations for tensors: generalizing Eckart--Young}.
 \href{https://arxiv.org/abs/1711.06443v2}{arXiv:1711.06443v2} (2018).
 
+\bibitem{eu}
+H.~Eisenmann and A.~Uschmajew,
+\emph{Maximum relative distance between real rank-two and rank-one tensors}.
+\href{https://arxiv.org/abs/2111.12611v3}{arXiv:2111.12611v3} (2022).
+
 \bibitem{friedone}
 S.~Friedland, \emph{Best rank one approximation of real symmetric tensors can be chosen symmetric}.
 \href{https://arxiv.org/abs/1110.5689v3}{arXiv:1110.5689v3} (2012).
@@ -2708,6 +3231,11 @@ S.~Friedland and M.~Stawiska,
 \emph{Best approximation on semi-algebraic sets and $k$-border rank
 approximation of symmetric tensors}.
 \href{https://arxiv.org/abs/1311.1561v1}{arXiv:1311.1561v1} (2013).
+
+\bibitem{gsy}
+G.~Goldman, Y.~Salman and Y.~Yomdin,
+\emph{Geometry and singularities of Prony varieties}.
+\href{https://arxiv.org/abs/1806.02204v1}{arXiv:1806.02204v1} (2018).
 
 \bibitem{hack2}
 W.~Hackbusch,
@@ -2733,6 +3261,11 @@ K.~Kozhasov, B.~Mourrain and A.~Parusi\'nski,
 \bibitem{li}
 J.~Li, \emph{Rank additivity and Comon's conjecture for real Hankel tensors}.
 \href{https://arxiv.org/abs/2611.13823v1}{arXiv:2611.13823v1} (2026).
+
+\bibitem{lp}
+B.~Lovitz and F.~Petrov,
+\emph{A generalization of Kruskal's theorem on tensor decomposition}.
+\href{https://arxiv.org/abs/2103.15633v2}{arXiv:2103.15633v2} (2021).
 
 \bibitem{nie}
 Z.~Nie, \emph{Exact local restrictions and unbounded tensor rank}.
@@ -2780,6 +3313,10 @@ A.~R.~Pullagurla, \emph{Symmetric tensors of border rank at most the order plus 
 \bibitem{raff}
 C.~Raffalli, \emph{Distance to the discriminant}.
 \href{https://arxiv.org/abs/1404.7253v3}{arXiv:1404.7253v3} (2014).
+
+\bibitem{reznick}
+B.~Reznick, \emph{On the length of binary forms}.
+\href{https://arxiv.org/abs/1007.5485v1}{arXiv:1007.5485v1} (2010).
 
 \bibitem{rogers}
 K.~Rogers, \emph{Sharp van der Corput estimates and minimal divided differences}.
