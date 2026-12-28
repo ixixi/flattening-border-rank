@@ -90,7 +90,7 @@ A [construction](FlatteningBorderRank/Algebra/TripleWitness.lean) singles out on
 For positive caps with $A_d/d\to a>0$, the scaled difference $d(E_d^{\rm sym}-E_d)/(A_d^2\lvert c\rvert^2)$ has a positive limit exactly for $a<a_{\ast}$. For $a\ge a_{\ast}$ this limit is zero. The [critical ratio](FlatteningBorderRank/Algebra/TripleCritical.lean) satisfies the [certified bounds](FlatteningBorderRank/Algebra/TripleDecimal.lean)
 
 $$
-0.19805009405654215<a_{\ast}<0.19805009405654216.
+0.19805009405654215 < a_{\ast} < 0.19805009405654216.
 $$
 
 For every fixed $0<a<a_{\ast}$ and all sufficiently large $d$, the [strict gap and exclusion of symmetric outputs](FlatteningBorderRank/Algebra/TripleFrontier.lean) hold throughout $0<A\le ad$. Equality of the leading costs at larger ratios leaves the finite-order question open.
