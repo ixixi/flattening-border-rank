@@ -1,0 +1,16 @@
+/.lake
+/AGENTS.md
+/build/
+/scratch/
+/notes/
+/reviews/
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+__pycache__/
+.DS_Store

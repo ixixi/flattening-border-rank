@@ -1,0 +1,19 @@
+name = "flattening-border-rank"
+version = "0.1.0"
+defaultTargets = ["FlatteningBorderRank"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[require]]
+name = "simapprox"
+git = "https://github.com/ixixi/simultaneous-flattening-approximation.git"
+rev = "31eb58f63068f8aaebdedcdc314776710d4035bf"
+
+[[lean_lib]]
+name = "FlatteningBorderRank"

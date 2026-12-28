@@ -1,0 +1,1056 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{xcolor,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{gray}{0.08}
+\definecolor{mist}{gray}{0.89}
+\definecolor{faint}{gray}{0.97}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\tikzset{
+  chart/.style={font=\small,>=Stealth,line width=.55pt},
+  block/.style={draw=ink,fill=mist,minimum height=7.3mm,align=center,inner sep=3pt},
+  probe/.style={draw=black!75,dashed,fill=white,minimum height=7.3mm,align=center,inner sep=3pt},
+  plate/.style={draw=black!75,fill=faint,minimum height=7.3mm,align=center,inner sep=3pt},
+  flowarrow/.style={->,draw=ink,line width=.75pt},
+  mute/.style={font=\small\sffamily,text=black!85}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\br}{\underline{R}_{\CC}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\smallhead}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Real}{Re}
+\allowdisplaybreaks[1]
+\setlength\emergencystretch{1.5em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\newcommand{\PaperTitle}{Improved Tensor Rank and Border Rank Bounds from All Flattenings}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries\fontsize{18}{22}\selectfont
+  Improved Tensor Rank and Border Rank Bounds\\
+  from All Flattenings}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 28 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Suppose every flattening of a real or complex tensor of order $d$
+has rank at most $r\ge2$. He and Cala proved bounds on complex
+border rank independent of the order and local dimensions.
+We reduce the bound to
+$K(r)=r^{2r-3+\lfloor(r-1)/2\rfloor}\binom{2r-2}{r-1}$,
+complexifying real input first. Ordinary rank over the input
+field is at most $dK(r)$. For local dimensions at most two, both
+estimates hold with $2^{2r-3}\binom{2r-2}{r-1}\le16^{r-1}$
+in place of $K(r)$, without a symmetry assumption.
+A common minor gives a matrix product in which each site with
+noncommuting choices contributes two independent matrices.
+We count interpolation directions by joint generalized eigenspace
+dimension and treat each conjugate pair in a single interpolation.
+\end{abstract}
+
+\section{From cut ranks to product counts}\label{sec:intro}
+
+A term in a Schmidt decomposition separates two groups of particles.
+Within each group the particles may still be entangled. Suppose every
+bipartition admits a decomposition with at most $r$ terms. How many
+terms suffice if each term must separate \emph{all} the particles?
+
+Let $I=[d]$, $d\ge1$, and let $X$ be a tensor over $\FF=\RR$ or $\CC$
+with finite local dimensions $n_i$. Its entries $X(a)$ have
+$0\le a_i<n_i$. A zero dimension gives an empty array. For
+$S\subseteq I$, the flattening $X_{[S]}$ has rows indexed by $a_S$,
+columns by $a_{S^c}$ and entries $X(a)$. Its rank is the Schmidt
+rank across $S\mid S^c$. Include the two trivial cuts.
+
+The ordinary rank $R_{\FF}(X)$ is the least number of products
+$a\mapsto\prod_i v_i(a_i)$ over $\FF$ that sum to $X$, with the empty
+sum giving zero. Border rank $\underline R_{\FF}(X)\le k$ means
+membership in the closure of the set of tensors of rank at most $k$
+over the same field, using $\norm{X}_F^2=\sum_a|X(a)|^2$.
+Write $X_{\CC}$ for the complexification of real $X$ and take
+$X_{\CC}=X$ for complex $X$.
+
+For an integer $r\ge1$ define
+\[
+ b(r)=2(r-1)+\left\lfloor\frac{r-1}{2}\right\rfloor,\qquad
+ D(r)=\binom{2r-2}{r-1}.
+\]
+Set $K(1)=K_2(1)=1$ and, for $r\ge2$, put
+\begin{equation}\label{eq:constant}
+ K(r)=r^{b(r)-1}D(r),\qquad
+ K_2(r)=2^{2(r-1)-1}D(r).
+\end{equation}
+
+\begin{theorem}[All flattenings]\label{thm:main}
+If $\rank X_{[S]}\le r$ for every $S\subseteq I$, then
+\begin{equation}\label{eq:main}
+ \br(X_{\CC})\le K(r),\qquad R_{\FF}(X)\le d\,K(r).
+\end{equation}
+If all $n_i\le2$, both bounds hold with $K_2(r)$ in place of $K(r)$,
+where $K_2(r)\le\min\{K(r),16^{r-1}\}$.
+\end{theorem}
+
+Complexification matters even at $r=2$. For $d\ge2$ the real part of
+$(e_0+\ii e_1)^{\otimes d}$ has cut ranks at most two and both real ranks
+equal to $d$ \cite[Proposition~1.2]{nie}. Both complex ranks are two.
+See \cite[Theorem~1.1]{real} for these ranks and the error infimum
+at each real rank budget. The $W$ state requires $d$ products even
+over $\CC$ for an exact sum (Proposition~\ref{prop:W}).
+
+\subsection{Earlier bounds and the improvement}\label{sec:related}
+
+Grouping factors on each side of a cut shows that ordinary rank at most
+$k$ implies all cut ranks are at most $k$. These inequalities persist
+under limits since matrix rank constraints are closed.
+In the other direction, Florido-Llin\`as et al.\ \cite[Definition~1 and
+Sec.~IX]{mps} ask whether border rank can grow with the number of
+sites at fixed cut bound. For exact cut ranks over $\CC$,
+He \cite[Theorem~1]{he} gives the uniform bound $r^{2r^2+2r-1}$.
+For $d\ge2$ and positive local dimensions, Cala
+\cite[Theorem~1]{cala} gives the complex border bound
+$B(r)=r^{3(r-1)}r4^{r-1}$ and the complex ordinary bound
+$(d(r-1)+1)B(r)$.
+
+Since $D(r)\le4^{r-1}$, comparing the powers of $r$ gives
+\begin{equation}\label{eq:comparison}
+ r^{\,r+1-\lfloor(r-1)/2\rfloor} K(r)\le B(r)
+ \qquad(r\ge2).
+\end{equation}
+Table~\ref{tbl:constants} compares these formulas with the obstructions
+in Section~\ref{sec:lower}. The lower bounds concern the worst case
+over all formats.
+
+\begin{table}[!ht]
+\centering
+\caption{Bounds on complex border rank under a common cut bound $r$.
+Only the third row restricts local dimensions to at most two.
+The last row gives lower bounds on any universal estimate, witnessed
+by real $r\times r\times r$ tensors after complexification.}
+\label{tbl:constants}
+\smallskip
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Cut bound $r$ &2 &3&4&5\\
+\midrule
+Cala \cite[Theorem~1]{cala}, $B(r)$ &64 &34\,992&67\,108\,864&312\,500\,000\,000\\
+General upper bound $K(r)$ &4 &486&81\,920&136\,718\,750\\
+Binary upper bound $K_2(r)$ &4 &48&640&8\,960\\
+\midrule
+General lower bound &2 &5&7&10\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At $r=2$ the sharp complex border bound of two is known from
+Landsberg and Manivel \cite[Theorem~5.1]{lm}. See also Raicu
+\cite[Corollary~4.2]{raicu} on the ideal, Ballico and Bernardi
+\cite[Corollary~1]{bb} on ordinary ranks, and \cite[Theorem~1.3]{spectrum}
+on the rank spectrum over infinite fields with $n_i\ge2$.
+For symmetric qubit states, Marconi and Imai \cite[Result~3]{mi}
+identify the symmetric border rank with the Schmidt rank of
+an associated bipartite state.
+
+Nie \cite[Theorem~1.1]{nie} gives a two-sided comparison for nonzero
+tensors at bounded cut rank. The largest $m$ for which $W_m$ is
+an exact local restriction estimates complex rank within factors
+depending only on $r$. Real border rank has an analogous comparison
+with the real-part family above, and real rank uses the sum of the
+two lengths. For the real-part family one can allow a joint contraction
+on up to $r-1$ discarded sites. Thus linear growth in $d$ for
+ordinary rank over either field was already known.
+
+\subsection{The proof in outline}\label{sec:guide}
+
+He \cite[Secs.~1.1--1.2]{he}, Cala \cite[Sec.~2]{cala} and Nie
+\cite[Lemma~2.1]{nie} use the same invertible minor across different
+cuts to obtain a matrix product. The matrices at distinct sites
+commute. For the number of sites with internal noncommutation,
+the bound of He is $r^2-1$. Cala obtains $r-1$ via an alternating form.
+In Sections~\ref{sec:pivot} and~\ref{sec:matrix} we use one more cut
+to put the identity and all single-site choices in a space of dimension
+at most $r$. The identity and a noncommuting pair from each exceptional
+site are linearly independent. This leaves at most
+$\lfloor(r-1)/2\rfloor$ exceptional sites, and none in binary format.
+
+Cala already uses a degree cutoff of $s-1$ in each local factor
+of dimension $s$ of a cyclic quotient algebra. For a component with
+$M$ active sites, Nie \cite[Lemma~4.1]{nie} obtains ordinary bounds
+$D(r)(M+1)$ over $\CC$ and $D(r)((2r-1)M+1)$ over $\RR$ by
+interpolation. In Sections~\ref{sec:coeff} and~\ref{sec:count} we
+use at most $D(r)$ directions \emph{in total} across the joint
+generalized eigenspaces. Products on the commuting sites are shared
+across slices. Combining nonreal conjugate pairs keeps the cost of real
+interpolation within the same bound $dK(r)$.
+
+\section{Preserving a maximum cut rank by contraction}\label{sec:pivot}
+
+The proof of Theorem~\ref{thm:main} moves factors between the
+two sides of a cut. To illustrate why this matters, take two Bell
+pairs \cite[Sec.~1]{sim}. In four binary factors put $X(a)=\tfrac12$
+if $a_1=a_2$ and $a_3=a_4$, and zero otherwise. The three nontrivial
+prefix cuts have ranks $2,1,2$. The cut $\{1,3\}\mid\{2,4\}$ gives
+$\tfrac12 I_4$.
+
+\smallhead{Local supports}
+Let $q$ be the maximum flattening rank. Local linear maps multiply
+each flattening on the left and right, and send products to products.
+Hence they preserve upper bounds on cut ranks and ordinary rank,
+and by continuity also on border rank.
+
+Project each factor onto the column space of its singleton flattening.
+Each projection fixes $X$. Factoring the projections through their
+images compresses the local dimensions to at most $q$, with recovery
+by local maps. The maximum cut rank therefore stays $q$. For $q\le1$
+we have at most one product, since the compressed array is empty
+or has just one entry to place on a single factor. Assume henceforth
+$q\ge2$. We use the compressed array, still denoted by $X$, except
+that for $n_i\le2$ throughout we can use $X$ directly.
+
+A \emph{probe} $w_i$ is a linear functional on factor $i$. To
+contract on $B\subseteq I$, sum over $a_B$ with weight
+$\prod_{i\in B} w_i(a_i)$. In particular, $\delta_b$ selects the
+index $b$. The next lemma uses only a single cut.
+
+\begin{lemma}[A small pivot]\label{lem:pivot}
+Let $s\ge1$ be an integer. If a cut $S_0\mid S_0^c$ has rank at least $s$, there
+are sets $P\subseteq S_0$, $Q\subseteq S_0^c$ of at most $s-1$ factors each and probes $w$ on
+$G=I\setminus(P\cup Q)$ such that contraction on $G$ gives a matrix
+$T(w)$ across $P\mid Q$ with a nonsingular $s\times s$ minor.
+\end{lemma}
+
+We will use $s=q$. In Figure~\ref{fig:contraction}, follow $P$ and $Q$
+down to the rows and columns of the minor $C$. We will vary the probes
+on the dashed blocks in Section~\ref{sec:matrix}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[chart]
+  \node[mute] at (3.65,0.97) {row factors $S_0$};
+  \node[mute] at (8.05,0.97) {column factors $S_0^c$};
+  \node[block,minimum width=16mm] (p) at (2.6,.24) {$P$};
+  \node[probe,minimum width=20mm] (a) at (4.59,.24) {$S_0\setminus P$};
+  \node[probe,minimum width=20mm] (b) at (7.11,.24) {$S_0^c\setminus Q$};
+  \node[block,minimum width=16mm] (q) at (9.1,.24) {$Q$};
+  \draw[black!80,line width=.8pt] (5.85,.79)--(5.85,-.30);
+  \node[anchor=east,mute] at (1.55,.24) {start};
+  \node[anchor=west] at (10.18,.24) {$\rank X_{[S_0]}=q$};
+  \node[block,minimum width=16mm] (p2) at (2.6,-1.83) {$P$};
+  \node[block,minimum width=16mm] (q2) at (9.1,-1.83) {$Q$};
+  \draw[flowarrow] (p)--(p2);
+  \draw[flowarrow] (q)--(q2);
+  \draw[dashed] (a.south)--++(0,-.50) -| (b.south);
+  \node[fill=white,inner sep=1pt] at (5.85,-.62) {$G$};
+  \node[anchor=east,mute] at (1.55,-1.83) {pivot};
+  \node[anchor=west] at (10.18,-1.83) {$\det C\ne0$};
+  \node[plate,minimum width=35mm] (c) at (5.85,-1.83) {$C=T(w)_{u,v}$};
+  \draw[ink] (p2.east)--(c.west) (c.east)--(q2.west);
+  \draw[flowarrow] (5.85,-.84)--node[right=2pt]{contract with $w$}(c);
+  \node[below=1pt of p2] {$u_1,\ldots,u_q$};
+  \node[below=1pt of q2] {$v_1,\ldots,v_q$};
+\end{tikzpicture}
+\caption{Preserving a maximum rank $q\ge2$. The vertical bar separates
+the two sides of the original cut. The outer arrows retain the solid
+blocks. Contract the dashed blocks, then select rows $u$ and columns
+$v$ of the contracted matrix to obtain its invertible $q\times q$ minor $C$.}
+\label{fig:contraction}
+\end{figure}
+
+\begin{proof}
+We use the weighted contraction argument of \cite[Lemma~2.1]{sim},
+in the form of its proof in Lean. For other proofs of the contraction
+step see \cite[Lemma~1]{he} and \cite[Lemma~3]{cala}.
+For earlier contraction and reconstruction by minors
+see \cite[Lemma~4.4 and proof of Lemma~5.7]{dk}.
+
+Consider an $s$-dimensional space $W$ of arrays on one side of a cut.
+Give distinct integer weights $\omega(a)=\sum_i\omega_i(a_i)$ to the
+indices by mixed radix notation, with nonnegative coordinate weights.
+There are at least $s$ indices that occur as the least-weight nonzero
+entry of some member of $W$. Indeed, restriction to all such indices
+is injective on $W$. Select $s$ of these indices as a set $D_0$.
+For each $b\in D_0$ take a witness $Y_b\in W$ with $Y_b(b)=1$ and
+$Y_b(a)=0$ at smaller weights.
+
+We can distinguish the indices of $D_0$ using at most $s-1$ coordinates. Add the
+indices one by one. If a new index agrees on the coordinates chosen
+so far with an earlier index, that earlier index is unique. Add one
+coordinate separating the two.
+
+Let $B$ consist of the other coordinates on this side.
+On $B$ use the probes $w_i(c)=t^{\omega_i(c)}$. For $t\ne0$, form
+the matrix of the contracted $Y_b$ on the retained indices $a_{B^c}$,
+$a\in D_0$, taking complements within this side. Multiply each row by
+$t^{\sum_{i\notin B}\omega_i(a_i)}$ and each column by $t^{-\omega(b)}$.
+\par
+The scaled matrix has entries
+\[
+ \sum_{c:\ c_{B^c}=a_{B^c},\;Y_b(c)\ne0}
+        t^{\omega(c)-\omega(b)}Y_b(c).
+\]
+All exponents are nonnegative. An exponent zero requires $c=b$, so
+also $a=b$ by the distinguishing property. Thus the matrix extends to
+the identity at zero. For some nonzero $t$ its determinant is nonzero.
+The contracted vectors are independent and the contraction is injective
+on $W$.
+
+Start with a nonsingular minor of size $s$ across the given cut.
+Apply the construction to the span of its $s$ selected columns, taken
+in full. They stay independent, so we can select $s$ rows on the
+retained coordinates. Transpose and repeat with these rows on the
+other side. Transposing back gives the required minor.
+\end{proof}
+
+\section{Why a product of matrices appears}\label{sec:matrix}
+
+We fix the minor and vary the cut as in He \cite[Sec.~1.1, (4)]{he},
+Cala \cite[Sec.~2]{cala} and Nie \cite[Lemma~2.1]{nie}.
+For related arguments at cut rank two, in tensor-train ordering and
+for small errors, see \cite[Theorem~2.1 and Lemma~2.3]{spectrum},
+\cite[Lemmas~4.1 and 4.4]{tt} and \cite[Secs.~4--5]{sim}.
+
+Fix the data in Lemma~\ref{lem:pivot} with $s=q$. For probes $z$ on $G$, use
+subscripts to select rows and columns of the contracted matrix $T(z)$. With
+$u,v$ the lists for the pivot, write
+\[
+ C=T(w)_{u,v},\qquad F(z)=T(z)_{u,v}\,C^{-1},\qquad F(w)=I_q.
+\]
+
+\subsection{One pivot across many cuts}\label{sec:schur}
+
+Split $G=A\sqcup B$. For probes $z$ write $z^A$ for the family
+equal to $z$ on $A$ and to $w$ elsewhere in $G$, and define $z^B$
+similarly. We claim that for any row $p$ and column $c$,
+\begin{equation}\label{eq:pivot}
+  T(z)_{p,c}=T(z^A)_{p,v}\,C^{-1}\,T(z^B)_{u,c}.
+\end{equation}
+Indeed, on the cut $(P\cup A)\mid(Q\cup B)$ consider the matrix
+\begin{equation}\label{eq:block}
+ \begin{array}{c|cc}
+  &\multicolumn{2}{c}{\text{columns on }Q\cup B}\\
+  \text{rows on }P\cup A & (v,w_B)&(c,z_B)\\ \hline
+ (u,w_A)&C&T(z^B)_{u,c}\\
+ (p,z_A)&T(z^A)_{p,v}&T(z)_{p,c}
+ \end{array}
+\end{equation}
+where indices on $P,Q$ specify coordinate probes. The upper left
+block stays equal to $C$ for every split since it uses $w$ on all
+of $G$. Each entry is
+obtained by applying a row probe and a column probe to the flattening.
+The matrix is a left and right multiple of that flattening, so its
+rank is at most $q$. The block determinant formula now gives
+\[
+ 0=\det C\left(T(z)_{p,c}-T(z^A)_{p,v}\,C^{-1}\,T(z^B)_{u,c}\right).
+\]
+This proves \eqref{eq:pivot} since $\det C\ne0$.
+
+Taking the rows and columns of the pivot and multiplying on the right
+by $C^{-1}$ gives
+\begin{equation}\label{eq:split}
+ F(z)=F(z^A)F(z^B)=F(z^B)F(z^A).
+\end{equation}
+For the second equality apply the same argument with $A,B$ exchanged.
+For $i\in G$ let $M_{i,b}$ be $F$ with only $w_i$ replaced by
+$\delta_b$. Iterating \eqref{eq:split} gives
+\begin{equation}\label{eq:product}
+ F(\delta_{a_G})=\prod_{i\in G} M_{i,a_i},\qquad
+ M_{i,b}M_{j,c}=M_{j,c}M_{i,b}\quad(i\ne j).
+\end{equation}
+The commutation follows by changing just two probes and separating
+their factors in both orders. Empty products mean the identity.
+To recover an arbitrary entry, use \eqref{eq:pivot} with $A=G$
+to write $T(z)_{u,c}=F(z)T(w)_{u,c}$. Substituting this column in
+\eqref{eq:pivot} for $A=\varnothing$, and taking $z=\delta_{a_G}$, gives
+\begin{equation}\label{eq:readout}
+ X(a)=T(w)_{a_P,v}\,C^{-1}\, F(\delta_{a_G})\, T(w)_{u,a_Q}.
+\end{equation}
+
+\subsection{Removing the obstructions to commutation}\label{sec:commute}
+
+The commutation in \eqref{eq:product} concerns distinct factors.
+To count factors with noncommuting choices we use one more cut.
+Varying $z$ gives linear combinations of
+the columns of $X_{[P\cup Q]}$, reshaped as $T(z)$. Restricting to the
+pivot rows and columns and multiplying on the right by $C^{-1}$ are
+fixed linear operations. Consequently
+\begin{equation}\label{eq:span}
+ \dim\Span_{\FF}\{F(z):z\text{ a family of probes on }G\}\le q.
+\end{equation}
+In particular this space contains $I_q$ and all $M_{i,b}$.
+
+\begin{lemma}[Exceptional factors]\label{lem:exceptional}
+Let $E$ consist of the $i\in G$ for which two matrices $M_{i,b}$
+and $M_{i,c}$ fail to commute. Then $2|E|+1\le q$.
+\end{lemma}
+\begin{proof}
+For each $i\in E$ choose one such pair $A_i,B_i'$. Consider a relation
+\[
+ \gamma I_q+\sum_{i\in E}(\alpha_i A_i+\beta_i B_i')=0.
+\]
+Taking the commutator with $A_j$ leaves just
+$\beta_j[B_j',A_j]=0$ by \eqref{eq:product}. Hence $\beta_j=0$.
+Using $B_j'$ instead gives $\alpha_j=0$. This holds at every $j$,
+and then $\gamma=0$. The result follows from \eqref{eq:span}.
+\end{proof}
+
+\begin{lemma}[Binary factors]\label{lem:binary}
+If $i\in G$ and $n_i\le2$, then $i\notin E$.
+\end{lemma}
+\begin{proof}
+By linearity in one probe, $\sum_b w_i(b)M_{i,b}=F(w)=I_q$.
+If there are two choices, at least one coefficient is nonzero.
+Solve for its matrix as a linear combination of the identity and
+the other matrix. The two commute.
+\end{proof}
+
+We now regroup the sites according to their roles in \eqref{eq:readout}.
+Put $S=P\cup Q\cup E$, $L=G\setminus E$, $p=|S|$ and $m=|L|$.
+The pivot has at least two rows, so $P$ cannot be empty. Thus
+ $1\le p\le b(q)$ and $p+m=d$. In the binary case $E=\varnothing$
+and $p\le2(q-1)$. In Figure~\ref{fig:roles}, trace $E$ from $G$ to $S$. Its matrices will enter a linear functional.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[chart]
+  \node[block,minimum width=13mm] (p) at (1.2,0) {$P$};
+  \node[block,minimum width=13mm] (q) at (2.75,0) {$Q$};
+  \node[plate,minimum width=22mm] (e) at (4.75,0) {$E$};
+  \node[plate,minimum width=54mm] (l) at (9,0) {$L$};
+  \draw[black!75,dashed] (3.65,.48)--(3.65,.72)--(11.7,.72)--(11.7,.48);
+  \node[mute,fill=white] at (7.675,.72) {factors in $G$};
+  \draw[ink] (.55,-.48)--(.55,-.72)--(5.85,-.72)--(5.85,-.48);
+  \node[fill=white] at (3.2,-.72) {$S$};
+  \node[block,minimum width=53mm] (left) at (3.2,-1.99)
+    {$x=a_S$ selects $\ell_x$};
+  \node[plate,minimum width=54mm] (right) at (9,-1.99)
+    {$a_L$ selects $\prod_{i\in L} M_{i,a_i}$};
+  \draw[flowarrow] (3.2,-.99)--(left);
+  \draw[flowarrow] (l)--(right);
+  \node (x) at (6.1,-3.10)
+   {$X(a)=\ell_x\!\left(\prod_{i\in L}M_{i,a_i}\right)$};
+  \draw[flowarrow] (left.south)--++(0,-.74)--(x.west);
+  \draw[flowarrow] (right.south)--++(0,-.74)--(x.east);
+\end{tikzpicture}
+\caption{The two roles of the factors after Lemma~\ref{lem:exceptional}.
+The dashed bracket marks $G=E\cup L$. The solid bracket groups
+$E$ with $P,Q$ in $S$.
+The arrows show how an entry is evaluated. All matrix choices on $L$
+commute, including choices at the same factor.}
+\label{fig:roles}
+\end{figure}
+
+Absorb the matrices on $E$ into the outer factors of \eqref{eq:readout}.
+For fixed $x=a_S$ this defines a linear functional $\ell_x$ on
+$\Mat_q(\FF)$ by inserting the argument after the product on $E$.
+For each $i\in L$ let $c_{i,b,0}$ be the first diagonal entry of
+$M_{i,b}$. The span of the matrices $M_{i,b}-c_{i,b,0}I_q$ omits
+$I_q$, since every first diagonal entry in it is zero. By
+\eqref{eq:span} it has dimension at most $q-1$. All its elements
+commute by bilinearity. Choose a basis and pad the list with zeros
+to get $B_1,\ldots,B_{q-1}$. We obtain
+\begin{equation}\label{eq:representation}
+ \begin{aligned}
+ X(a)&=\ell_{a_S}\left(\prod_{i\in L} M_{i,a_i}\right),\\
+ M_{i,b}&=c_{i,b,0}I_q+\sum_{j=1}^{q-1}c_{i,b,j}B_j,\quad i\in L .
+ \end{aligned}
+\end{equation}
+All data in \eqref{eq:representation} are over the input field.
+The padding convention includes the case in which only the identity
+is needed.
+
+\section{The coefficients that determine the tensor}\label{sec:coeff}
+
+The product on $L$ may be long. We want scalar factors while retaining
+the contributions of nilpotent parts. We will split the commuting
+family into joint generalized eigenspaces over $\CC$.
+
+For coefficient matrices in read-once oblivious algebraic branching
+programs see \cite[Definition~2.5 and Theorem~2.6]{bt}. Ramya and
+Tengse \cite[Theorem~1.10 and Remark~1.14]{rt} simulate a given
+commutative program over $\CC$ by a diagonal one at cost linear
+in the number of variables for fixed width. For products in a
+commutative algebra see \cite[Lemma~10]{bms}.
+
+For the remaining construction we need only a presentation \eqref{eq:representation}
+with commuting generators, $q\ge2$, $n_i\le q$ and $1\le p\le b(q)$.
+We use a complex presentation for complex border rank. For real
+ordinary rank, extend the real matrices and functionals by complex
+linearity. Fix $x=a_S$ and write $X_x$ for the slice on $L$.
+Tensor products retain the original positions of the factors.
+
+\subsection{A local bound on the degree}\label{sec:spectral}
+
+Each $B_j$ preserves the generalized eigenspaces of the others.
+Refining the decomposition one matrix at a time gives a direct sum
+of nonzero joint generalized eigenspaces $W_h$, $h\in\mathcal H$.
+Write $\Pi_h$ for
+their projections, $s_h=\dim W_h$, and $\lambda_{hj}$ for the
+eigenvalue of $B_j$ on $W_h$. Then, writing $N_{hj}$ for the shifted operators,
+\[
+ \sum_h s_h=q,\qquad \sum_h\Pi_h=I_q,\qquad
+ N_{hj}=B_j-\lambda_{hj}I_q .
+\]
+For $\alpha\in\N^{q-1}$ put $N_h^\alpha=\prod_j N_{hj}^{\alpha_j}$
+and $|\alpha|=\sum_j\alpha_j$.
+
+\begin{lemma}[Mixed products]\label{lem:mixed}
+If $|\alpha|\ge s_h$, then $N_h^\alpha\Pi_h=0$.
+\end{lemma}
+\begin{proof}
+Start with $W_h$ and take successive images under the factors in
+$N_h^\alpha$. Commutativity keeps every image invariant under all
+$N_{hj}$. On a nonzero such image no $N_{hj}$ is injective, since
+each vector is killed by some power. Thus every step before zero
+strictly decreases dimension.
+\end{proof}
+
+Introduce $q-1$ variables $z=(z_1,\ldots,z_{q-1})$. With $e_{i,b}$
+the coordinate vectors, put
+\begin{equation}\label{eq:poly}
+ p_{i,h}(z)=\sum_b
+   \left(c_{i,b,0}+\sum_{j=1}^{q-1} c_{i,b,j}(\lambda_{hj}+z_j)\right)e_{i,b},
+ \qquad
+ P_h(z)=\bigotimes_{i\in L}p_{i,h}(z).
+\end{equation}
+At coordinate $b$, substituting $z_j=N_{hj}$ in $p_{i,h}$ recovers
+$M_{i,b}$. Thus each entry of $P_h$ gives the corresponding product
+in \eqref{eq:representation}. Multiply on the right by $\Pi_h$ and sum
+over $h$. Apply $\ell_x$ and Lemma~\ref{lem:mixed} to get, entrywise,
+\begin{equation}\label{eq:jets}
+ X_x=\sum_h\sum_{|\alpha|<s_h} w_{x,h,\alpha}[z^\alpha]P_h(z),
+ \qquad w_{x,h,\alpha}=\ell_x(N_h^\alpha\Pi_h).
+\end{equation}
+The cutoff applies to the coefficients we use, even when $P_h$
+has higher degree.
+
+\subsection{How many directions does one component need?}\label{sec:grid}
+
+For $1\le s\le q$ put $D_q(s)=\binom{q+s-2}{s-1}$ and $D_q(0)=0$.
+We use the evaluation argument of \cite[Lemma~4.1]{nie} with a
+separate cutoff for each component.
+
+\begin{lemma}[Evaluation on lines]\label{lem:grid}
+For $1\le s\le q$ there are real points $\xi_u\in\RR^{q-1}$ indexed by a set $U$ with
+$|U|\le D_q(s)$ and complex numbers $A_{\alpha u}$ such that for every
+$p\in\CC[z_1,\ldots,z_{q-1}]$ and every $|\alpha|<s$,
+\begin{align}
+ [z^\alpha]p
+   &=\sum_{u\in U} A_{\alpha u}[t^{|\alpha|}]p(t\xi_u),
+         \label{eq:lines}\\
+ [z^\alpha]p
+   &=\lim_{\substack{t\to0\\t\ne0}}
+     \sum_{u\in U} \frac{A_{\alpha u}}{t^{|\alpha|}}p(t\xi_u).
+         \label{eq:limit}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $|\beta|<s$, pad $\beta$ with one more coordinate
+$s-1-|\beta|$. This embeds the index set into the multisets of size
+$s-1$ on $q$ symbols, so it has at most $D_q(s)$ elements.
+The vectors $(\xi^\beta)_{|\beta|<s}$ for real $\xi$ span the
+complex coordinate space on this index set. Otherwise a nonzero
+polynomial would vanish on the full real grid, contrary to polynomial
+identity over an infinite subset of each coordinate field.
+Choose a basis from these vectors and express each coordinate vector
+in it. Thus
+\begin{equation}\label{eq:delta}
+ \sum_{u\in U} A_{\alpha u}\xi_u^\beta=\ind_{\alpha=\beta}
+ \qquad (|\alpha|,|\beta|<s).
+\end{equation}
+For $p=z^\beta$ with $|\beta|<s$, both formulas follow from
+\eqref{eq:delta}. For $|\beta|\ge s$ the coefficient in
+\eqref{eq:lines} is zero, and the sum in \eqref{eq:limit} has a
+factor $t^{|\beta|-|\alpha|}$ of positive degree. Linearity concludes
+the proof.
+\end{proof}
+
+Each increase of the cutoff at least doubles the count. For $1\le s<q$,
+\[
+ sD_q(s+1)=(q+s-1)D_q(s)\ge2sD_q(s).
+\]
+For positive $a,b$ with $a+b\le q$, $D_q(a+b)$ is thus at least
+twice the larger of $D_q(a),D_q(b)$. This gives superadditivity,
+including zero by convention. The total number of directions satisfies
+\begin{equation}\label{eq:budget}
+ \sum_{h\in\mathcal H}D_q(s_h)\le D_q(q)=D(q).
+\end{equation}
+
+\section{Counting products}\label{sec:count}
+
+Besides counting directions by \eqref{eq:budget}, we share products across
+slices. Take a bound $\ell$ on the local dimensions, $q$ in general or $2$ in binary format.
+
+If an array has
+slices $Y_x=\sum_\nu f_\nu(x)T_\nu$ with the same product tensors
+$T_\nu$ on $L$ for every $x$ on $S$, choose $i_0\in S$ and write
+$x=(y,b)$ with $b$ the index on $i_0$. Let $e_y$ be the product
+of coordinate vectors on $S\setminus\{i_0\}$. Then
+\begin{equation}\label{eq:bundle}
+ Y=\sum_{y,\nu}
+    \underbrace{\qquad e_y\qquad}_{y\text{ on }S\setminus\{i_0\}}
+    \otimes
+    \underbrace{\left(\sum_b f_\nu(y,b)e_{i_0,b}\right)}_{\text{one vector on }i_0}
+    \otimes\underbrace{\qquad T_\nu\qquad}_{\text{shared on }L}.
+\end{equation}
+There are at most $\ell^{p-1}$ choices of $y$. The entire dependence
+on $b$ fits into one vector. For $L=\varnothing$ the product on
+$L$ is the scalar $1$, and the same convention applies to any
+empty product of coordinate vectors.
+
+Figure~\ref{fig:paths} traces the two uses of a direction in
+Lemma~\ref{lem:grid}. For the limit, each direction supplies one
+product on $L$ shared across all slices. For an exact sum we
+interpolate, using higher degrees only for nonreal pairs over $\RR$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[chart]
+ \node[block,minimum width=101mm] (a) at (7,0)
+  {Component of dimension $s$\qquad at most $D_q(s)$ directions};
+ \node[plate,minimum width=65mm,minimum height=13mm] (b) at (3.5,-1.7)
+  {Evaluate $P_h(t\xi)$\\sum over directions and components};
+ \node[plate,minimum width=68mm,minimum height=13mm] (c) at (10.5,-1.7)
+  {Pair conjugates for real input\\interpolate on each line};
+ \draw[flowarrow] (5.2,-.38)--(b.north);
+ \draw[flowarrow] (8.8,-.38)--(c.north);
+ \node[block,minimum width=65mm] (d) at (3.5,-3.39)
+  {Complex border rank};
+ \node[block,minimum width=68mm] (e) at (10.5,-3.39)
+  {Ordinary rank over $\FF$};
+ \draw[flowarrow] (b)--node[right] {$t\to0$} (d);
+ \draw[flowarrow] (c)--node[right] {exact coefficients} (e);
+\end{tikzpicture}
+\caption{From the coefficients in \eqref{eq:jets} to rank bounds.
+Follow the left arrows for complex approximation, complexifying
+real inputs first. On the right, for real input,
+interpolate once per direction for each real component or conjugate
+pair. Both constructions use
+\eqref{eq:bundle} to restore the factors on $S$.}
+\label{fig:paths}
+\end{figure}
+
+\subsection{Complex border rank}\label{sec:border}
+
+Here we construct the presentation for $X_{\CC}$. The cut bound
+$r$ survives complexification since all minors of size $r+1$ still
+vanish. For each $h$ take directions $(\xi_{hu})_{u\in U_h}$ and
+weights $A_{h,\alpha u}$ from Lemma~\ref{lem:grid} with $s=s_h$.
+For one common $t\in\CC\setminus\{0\}$ set
+\begin{equation}\label{eq:approx}
+ Y_x(t)=
+ \sum_h\sum_{u\in U_h}\left(\sum_{|\alpha|<s_h}
+      w_{x,h,\alpha}\frac{A_{h,\alpha u}}{t^{|\alpha|}}\right)
+      P_h(t\xi_{hu}).
+\end{equation}
+The limit in \eqref{eq:limit} applies after summing over directions.
+Thus $Y_x(t)$ tends entrywise to $X_x$ and the total squared
+error tends to zero. Each $(h,u)$ uses a single product on $L$,
+so \eqref{eq:bundle} and \eqref{eq:budget} give
+\begin{equation}\label{eq:bordercount}
+ \br(X_{\CC})\le\ell^{p-1}\sum_h |U_h|
+       \le\ell^{p-1} D(q).
+\end{equation}
+
+\subsection{Exact sums over the original field}\label{sec:ordinary}
+
+Return to \eqref{eq:representation} over $\FF$. In the complex
+case each $P_h(t\xi)$ has degree at most $m=|L|$ in $t$.
+Recovering its coefficients by interpolation costs at most $m+1\le d$
+samples. See \cite[Theorem~8]{cjz} for interpolation in tensor
+degeneration. Over $\RR$ we need the samples themselves to be real
+products, even when the eigenvalues in \eqref{eq:poly} are nonreal.
+
+\smallhead{Combining conjugates}
+Consider real input. Complex conjugation sends each joint generalized
+eigenspace to that for the conjugate tuple, since the $B_j$ are real.
+These spaces have equal dimensions. If the tuple is real, then
+$P_h(t\xi)$ is real at real $t$ and we can again use $m+1$ samples,
+taking real parts of the scalar weights.
+
+For a pair of nonreal tuples with both eigenspaces of dimension
+$s$, the product polynomials are $P$ and $\overline P$ (coefficientwise).
+Write $w,v$ for the two slice functionals on scalar polynomials in
+\eqref{eq:jets}. Both use only degrees below $s$. Define $W(f)=w(f)+\overline{v(\overline f)}$.
+The two conjugations make the second term complex-linear.
+The outer conjugation preserves the real part, so
+\begin{equation}\label{eq:pair}
+ \Real W(P)=\Real\big(w(P)+v(\overline P)\big)
+\end{equation}
+entrywise. For the pair we can use a single set of directions and
+interpolate once per direction. No relation between $w$ and $v$
+is needed.
+
+\smallhead{Sampling a real curve}
+We give a recursive version of the matching step in
+\cite[Lemma~4.1]{nie}.
+
+\begin{lemma}[Matching at a nonreal point]\label{lem:lift}
+For $p\in\CC[t]$ and $s\ge1$ there exists $f\in\CC[Z]$ of degree at
+most $2s-1$, real-valued on the real axis, such that
+$f(\ii+t)\equiv p(t)\pmod{t^s}$.
+\end{lemma}
+\begin{proof}
+Start with $f_0=0$. If $f_j(\ii+t)-p(t)=t^j e(t)$, put
+\[
+ f_{j+1}(Z)=f_j(Z)+(a+bZ)(Z^2+1)^j,\qquad
+ a+\ii b=-e(0)/(2\ii)^j,\quad a,b\in\RR.
+\]
+Since $(\ii+t)^2+1=t(2\ii+t)$, the correction cancels the error
+in degree $j$ and leaves all lower degrees unchanged. It is real
+on the real axis and has degree at most $2j+1$. Take $f=f_s$.
+\end{proof}
+
+For a given direction $\xi$ let $P$ denote the product polynomial
+of a single component or the representative of a pair. Construct
+a product $Q(Z)$ on $L$ and an expansion point $\beta$ as follows.
+For complex input, or for a real tuple with real input, take
+$Q(Z)=P(Z\xi)$ and $\beta=0$. For a nonreal pair over real input,
+apply Lemma~\ref{lem:lift} to each coordinate of each factor of
+$P(t\xi)$, take the product of the resulting factors, and set
+$\beta=\ii$. Multiplication preserves the congruences, so in all cases
+\[
+ Q(\beta+t)\equiv P(t\xi)\pmod{t^s},\qquad
+ \deg Q\le M,\qquad
+ M=\begin{cases}
+     (2s-1)m & \text{for a nonreal pair over $\RR$},\\
+     m & \text{otherwise}.
+    \end{cases}
+\]
+At the integers $0,\ldots,M$ the samples are products over the input
+field. For their Lagrange polynomials $L_j$ and $a<s$ we obtain
+\begin{equation}\label{eq:ordinary}
+ [t^a]P(t\xi)=\sum_{j=0}^M
+       \bigl([t^a]L_j(\beta+t)\bigr)\,Q(j).
+\end{equation}
+Substitute into \eqref{eq:lines}, then apply the slice functional
+from \eqref{eq:jets} or \eqref{eq:pair}. For real input the real
+part acts only on the scalar multiplying each $Q(j)$. All samples
+are shared across slices. This includes $m=0$, when one sample
+per direction suffices.
+
+\smallhead{Total cost}
+One unpaired component costs at most $dD_q(s)$ samples. A pair costs at most
+\[
+ \big((2s-1)m+1\big)D_q(s)
+ \le d(2s-1)D_q(s)
+ \le d\,2^s D_q(s)\le dD_q(2s).
+\]
+Here $2s\le q$, so the last step uses $s$ doublings from
+Section~\ref{sec:grid}. The inequality $2s-1\le2^s$ follows by induction from $s=1,2$. The component sizes, with $2s$ for each pair, still
+sum to $q$. Superadditivity and \eqref{eq:bundle} give
+\begin{equation}\label{eq:ordinarycount}
+ R_{\FF}(X)\le d\,\ell^{p-1}D(q).
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+In \eqref{eq:bordercount} and \eqref{eq:ordinarycount} take
+$\ell=q$, $p\le b(q)$ in general and $\ell=2$, $p\le2(q-1)$ in the
+binary case. Restoring the original supports preserves the bounds.
+Both $K$ and $K_2$ are nondecreasing on positive integers, as is
+$D$ by increasing the upper index first and then maximizing at the
+middle. Thus $q\le r$ suffices. Section~\ref{sec:pivot} covered
+$q\le1$. Finally, $K_2(r)\le K(r)$ directly from the factors and
+$D(r)\le 2^{2(r-1)}$ gives $K_2(r)\le16^{r-1}$.
+\end{proof}
+
+\section{Limits of the general bounds}\label{sec:lower}
+
+We first fix the cut bound and let the order grow. We then fix the
+order at three and vary the cut bound.
+
+\subsection{The \texorpdfstring{$W$}{W} state}\label{sec:W}
+
+Let $e_0,e_1$ be the two coordinate vectors. Let $W_d$ be the sum
+of the $d$ products with one $e_1$ and all other factors $e_0$.
+For background see \cite[Sec.~VIII]{mps} and the proof of
+\cite[Proposition~13]{cjz}.
+
+\begin{proposition}\label{prop:W}
+For $d\ge2$ every flattening of $W_d$ has rank at most two, and
+$\br(W_d)=2$ while $R_{\CC}(W_d)=d$.
+\end{proposition}
+\begin{proof}
+For the border rank upper bound take the limit as $t\to0$ of
+\[
+ \frac{(e_0+t e_1)^{\otimes d}-e_0^{\otimes d}}{t}.
+\]
+At a multi-index with $j\ge1$ ones the entry is $t^{j-1}$. The
+all-zero entry is zero. This proves the border rank upper bound,
+and hence the cut bounds by Section~\ref{sec:related}.
+
+The following substitution argument for the lower bound works over any
+field. Compare \cite[Lemma~4.2]{spectrum}. Allow an additional term
+$c e_0^{\otimes d}$. We show by induction that the sum still requires
+at least $d$ products. For $d=1$ the $e_1$ coordinate is one. For
+$d\ge2$ some term in any decomposition has first factor
+$u_0e_0+u_1e_1$ with $u_1\ne0$, by the entry with only the first
+index one. Contract with $(1,-u_0/u_1)$. This kills that term and
+leaves $W_{d-1}+(c-u_0/u_1)e_0^{\otimes(d-1)}$. The induction
+hypothesis applies. Taking $c=0$ and using the defining sum proves
+the ordinary rank assertion. Finally, border rank at most one would
+force every flattening rank to be at most one, hence ordinary rank
+at most one by Section~\ref{sec:pivot}. This contradicts $d\ge2$.
+\end{proof}
+
+\subsection{A dimension count in three factors}
+
+For the classical dimension bound on generic rank see
+\cite[Corollary~3.7]{fried}. Here is the argument in a form
+that also gives real inputs for our complex border bound.
+
+\begin{proposition}\label{prop:dimension}
+For $r\ge1$ and $k(3r-2)<r^3$ there exists a real $r\times r\times r$
+tensor $X$ with all cut ranks at most $r$ and $\br(X_{\CC})>k$.
+\end{proposition}
+\begin{proof}
+Every cut has a side with at most one factor. To obtain a polynomial
+equation for sums of $k$ complex products, fix the leading coordinate
+in each of the first two factors of every term to be one. The $r^3$
+output coordinates are polynomials in $k(3r-2)$ parameters. Since
+the transcendence degree of the polynomial ring is the number of
+variables, there is a nonzero polynomial $f$ in the output coordinates
+vanishing on the image.
+
+Substitute unrestricted factors into $f$. When all coordinates of
+all factors are nonzero, the two leading entries can be scaled to
+one by absorbing their product into the third factor. Thus the
+substitution vanishes identically by the polynomial identity principle
+on the product of infinite sets $\CC\setminus\{0\}$. Padding with
+zero terms covers shorter sums. By continuity, $f$ also vanishes
+at complex border rank at most $k$. The same identity principle on
+the real grid gives a real input where $f$ is nonzero.
+\end{proof}
+
+Consequently any universal complex border bound must be at least
+$r^3/(3r-2)$. For $r\ge3$ one may take $k=r$ in the proposition.
+For $r=2,3,4,5$ the count gives lower bounds $2,4,7,10$, respectively.
+The following classical calculation improves the lower bound for $r=3$.
+\begin{proposition}\label{prop:koszul}
+The real alternating tensor $\epsilon$ on three coordinates with
+$\epsilon_{012}=1$ has all cut ranks at most three and
+$\br(\epsilon_{\CC})\ge5$.
+\end{proposition}
+\begin{proof}
+Use the Koszul flattening of the determinant tensor as in
+\cite[Lemmas~1.5 and 1.11]{dm}. For a complex $3\times3\times3$
+array $Y$ form the nine by nine matrix
+\[
+ L(Y)_{(i,a),(j,b)}=\sum_t \epsilon_{ijt}Y_{tab}.
+\]
+For $Y=x\otimes y\otimes z$ the blocks are
+$(\sum_t\epsilon_{ijt}x_t)yz^\mathsf T$. Thus $L(Y)$ factors through
+the three by three skew matrix with entries $\sum_t\epsilon_{ijt}x_t$,
+whose determinant vanishes. Each product contributes rank at most
+two, so $\det L(Y)=0$ at rank at most four and by continuity at
+border rank at most four. For $Y=\epsilon_{\CC}$, direct substitution
+gives $L(Y)F=(\operatorname{tr} F)I_3-F^\mathsf T$ on three by three
+matrices. If this vanishes, taking the trace gives
+$2\operatorname{tr}F=0$, hence $F=0$. Thus $L(Y)$ is invertible.
+The cut bound follows from the format.
+\end{proof}
+
+\section{When each cut admits an approximation}\label{sec:metric}
+
+A positive error allowance on each cut changes the question.
+For any strictly positive sequence of tolerances, He
+\cite[Theorem~2]{he} constructs unit qubit states with a rank-one
+approximation on every cut within tolerance and unbounded complex
+border rank as the order varies. For product counts at prescribed accuracy,
+Li \cite[Theorems~1.1--1.2 and p.~4]{li} gives estimates in terms
+of the mean cut entropy and the accuracy.
+
+For complex inputs of norm at most one, Cala \cite[Theorem~2]{cala}
+bounds the distance to the set satisfying all cut constraints by a
+function of the root mean square Schmidt tail over random cuts,
+assigning each site independently to either side with equal probability.
+This function tends to zero at zero uniformly in order and dimensions.
+Here we use the power estimate for the worst cut from \cite{sim}.
+It applies over both fields and depends on the order. We bound
+the ranks of the common approximant $Y$, which may differ from $X$.
+
+\begin{corollary}\label{cor:metric}
+For each integer $r\ge1$ there exist an integer $N\ge1$ and a constant
+$C>0$ such that the following holds over both fields. Let $X$ have $d\ge2$ factors of
+positive dimension and $\norm{X}_F^2=1$. Let $\eta\ge0$. If every
+cut $S$ admits $Z_S$ over $\FF$ with
+\[
+ \rank (Z_S)_{[S]}\le r,\qquad \norm{X-Z_S}_F^2\le\eta ,
+\]
+then there is a single tensor $Y$ over $\FF$ with
+\[
+ \rank Y_{[S]}\le r \quad(S\subseteq I),\qquad
+ \bigl(\norm{X-Y}_F^2\bigr)^N\le C d^N\eta .
+\]
+This $Y$ satisfies the bounds of Theorem~\ref{thm:main}.
+\end{corollary}
+\begin{proof}
+Take $N,C,Y$ from \cite[Theorem~1.1, equation~(2)]{sim}.
+Apply Theorem~\ref{thm:main} to this $Y$.
+\end{proof}
+
+
+\section*{Conclusion}
+
+The dimension count in \eqref{eq:budget} controls how many
+directions are needed, and \eqref{eq:bundle} avoids repeating a product
+for every slice. The examples in Section~\ref{sec:lower} show that
+the factor $d$ in the ordinary bound has the right growth for fixed
+$r\ge2$. For complex border rank the gap between $r^3/(3r-2)$ and
+$K(r)$ leaves the optimal dependence on $r$ undetermined by these arguments.
+
+\smallhead{Formalization}
+The accompanying Lean~4 development proves Theorem~\ref{thm:main}
+in \texttt{Main.lean} and \texttt{Binary.lean}, independently of the
+earlier upper bounds. In \texttt{Comparison.lean}, the theorem
+\texttt{K\_comparison} proves \eqref{eq:comparison} for Cala's
+numerical formula. The same file verifies Table~\ref{tbl:constants}.
+The formalization includes the lower bounds in Section~\ref{sec:lower}
+and the application of the simultaneous approximation theorem
+from \cite{sim} in Corollary~\ref{cor:metric}.
+
+The sources in \texttt{FlatteningBorderRank/} accompany this preprint
+and its companion \cite{real}. Their shared guide
+\texttt{FORMALIZATION.md} links statements, proof steps and
+diagrams to Lean declarations. The file \texttt{checks/Verify.lean}
+prints types, formatted proof terms and axiom dependencies.
+The intended repository is
+\url{https://github.com/ixixi/flattening-border-rank}.
+
+\smallhead{AI assistance}
+AI systems contributed to the proofs, literature searches,
+formalization, writing, diagrams and typesetting. AI-generated
+comments proposed refinements of the product counts used here.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{bb}
+E.~Ballico and A.~Bernardi,
+\emph{Tensor ranks on tangent developable of Segre varieties}.
+\href{https://arxiv.org/abs/1210.7976v2}{arXiv:1210.7976v2} (2012).
+
+\bibitem{bt}
+V.~Bhargava and A.~Tengse,
+\emph{Explicit commutative ROABPs from partial derivatives}.
+\href{https://arxiv.org/abs/2407.10143v1}{arXiv:2407.10143v1} (2024).
+
+\bibitem{bms}
+M.~Bl\"aser, H.~Mayer and D.~Shringi,
+\emph{On the multilinear complexity of associative algebras}.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2023.12}{STACS 2023,
+LIPIcs \textbf{254}, 12:1--12:18}.
+
+\bibitem{cala}
+E.~Cala, \emph{All-cut Schmidt-rank stability and bounded product decompositions}.
+\href{https://github.com/information-composition/research/releases/tag/release-008}{Release 008},
+\href{https://doi.org/10.5281/zenodo.24980107}{Zenodo 10.5281/zenodo.24980107} (2026).
+
+\bibitem{cjz}
+M.~Christandl, A.~K.~Jensen and J.~Zuiddam,
+\emph{Tensor rank is not multiplicative under the tensor product}.
+Linear Algebra Appl. \textbf{543} (2018), 125--139.
+\href{https://arxiv.org/abs/1705.09379v4}{arXiv:1705.09379v4}.
+
+\bibitem{dm}
+H.~Derksen and V.~Makam, \emph{Explicit tensors of border rank at least
+$2d-2$ in $K^d\otimes K^d\otimes K^d$ in arbitrary characteristic}.
+\href{https://arxiv.org/abs/1709.06131v1}{arXiv:1709.06131v1} (2017).
+
+\bibitem{dk}
+J.~Draisma and J.~Kuttler,
+\emph{Bounded-rank tensors are defined in bounded degree}.
+Duke Math. J. \textbf{163} (2014), 35--63.
+\href{https://arxiv.org/abs/1103.5336v2}{arXiv:1103.5336v2}.
+
+\bibitem{mps}
+M.~Florido-Llin\`as, \'A.~M.~Alhambra, R.~Trivedi, N.~Schuch,
+D.~P\'erez-Garc\'ia and J.~I.~Cirac,
+\emph{The product structure of matrix product states under permutations}.
+\href{https://doi.org/10.1103/8sbs-t24w}{PRX Quantum \textbf{6}, 040338 (2025)}.
+Numbering from \href{https://arxiv.org/abs/2410.19541v2}{arXiv:2410.19541v2}.
+
+\bibitem{fried}
+S.~Friedland, \emph{On the generic and typical ranks of 3-tensors}.
+\href{https://arxiv.org/abs/0805.3777v5}{arXiv:0805.3777v5} (2011).
+
+\bibitem{he}
+Z.~He, \emph{Uniform multipartite border rank from ranks across every
+bipartition}. \href{https://github.com/eli3360593302-hue/published-preprints/blob/359c06abbe005552450f5cf09167c0127f8e481e/papers/n03-22850/v1.0/Uniform%20multipartite%20border%20rank%20from%20ranks%20across%20every%20bipartition.pdf}{Preprint, v1.0, 1 December 2026}.
+
+\bibitem{lm}
+J.~M.~Landsberg and L.~Manivel,
+\emph{On the ideals of secant varieties of Segre varieties}.
+Found. Comput. Math. \textbf{4} (2004), 397--422.
+\href{https://arxiv.org/abs/math/0311388v1}{arXiv:math/0311388v1}.
+
+\bibitem{li}
+Y.~Li, \emph{Mean cut entropy, approximate tensor rank, and the cost of
+product-unitary decompositions}.
+\href{https://hexagonmath.org/abs/2612.09520v1}{Hexagon 2612.09520v1} (2026).
+
+\bibitem{mi}
+C.~Marconi and S.~Imai,
+\emph{Entanglement in the symmetric subspace: mapping multipartite to bipartite states}.
+\href{https://arxiv.org/abs/2504.01578v4}{arXiv:2504.01578v4} (2026).
+
+\bibitem{nie}
+Z.~Nie, \emph{Exact local restrictions and unbounded tensor rank}.
+\href{https://github.com/GhoulRabbit/exact-restrictions-tensor-rank/tree/v1.0}{Preprint, v1.0} (2026).
+
+\bibitem{tt}
+Y.~Odagiri,
+\emph{A complexity dichotomy for tensor-train axis ordering at fixed width}.
+\href{https://doi.org/10.5281/zenodo.25687212}{Zenodo 10.5281/zenodo.25687212} (2026).
+
+\bibitem{spectrum}
+Y.~Odagiri,
+\emph{Rank gaps for tensors over finite fields with all flattening ranks
+at most two}.
+\href{https://hexagonmath.org/abs/2612.08196v2}{Hexagon 2612.08196v2} (2026).
+
+\bibitem{real}
+Y.~Odagiri, \emph{Real approximation of a complex rank-two tensor family under rank
+and coefficient constraints}. Companion preprint (2026).
+
+\bibitem{sim}
+Y.~Odagiri,
+\emph{Simultaneous approximation by tensors of bounded flattening rank}.
+\href{https://github.com/ixixi/simultaneous-flattening-approximation/tree/v1.1.0}{Preprint and Lean development, v1.1.0} (2026).
+
+\bibitem{raicu}
+C.~Raicu,
+\emph{Secant varieties of Segre--Veronese varieties}.
+Algebra Number Theory \textbf{6} (2012), 1817--1868.
+\href{https://arxiv.org/abs/1011.5867v2}{arXiv:1011.5867v2}.
+
+\bibitem{rt}
+C.~Ramya and A.~Tengse,
+\emph{On finer separations between subclasses of read-once oblivious ABPs}.
+\href{https://arxiv.org/abs/2201.06432v1}{arXiv:2201.06432v1} (2022).
+
+\end{thebibliography}
+\endgroup
+\end{document}
