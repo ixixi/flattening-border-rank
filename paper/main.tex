@@ -46,11 +46,11 @@
 \setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
 \setlength{\intextsep}{14pt plus 2pt minus 2pt}
 \newcommand{\rbr}{\underline{R}_{\RR}}
-\newcommand{\PaperTitle}{Real Approximation of a Complex Rank-Two Tensor Family under Rank and Coefficient Constraints}
+\newcommand{\PaperTitle}{Sharp Real Approximation of a Complex Rank-Two Tensor Family via Chebyshev and Jacobi Nodes}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries\fontsize{16}{20}\selectfont
-  Real Approximation of a Complex Rank-Two\\
-  Tensor Family under Rank and Coefficient Constraints}
+  Sharp Real Approximation of a Complex Rank-Two\\
+  Tensor Family via Chebyshev and Jacobi Nodes}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Preprint \enspace$\cdot$\enspace 28 December 2026}
 
@@ -59,38 +59,43 @@
 \vspace{-1em}
 \begin{abstract}
 We approximate $T_d(c)=\Real(c(e_0+\ii e_1)^{\otimes d})$, $c\ne0$, $d\ge2$,
-by sums of $k$ real products with factors chosen separately in each slot.
+by sums of $k$ real products with independent factors in each slot.
 The infimum of the squared relative Frobenius error is
-$\Pr\{\mathrm{Bin}(d-1,1/2)\ge k\}$. For $1\le k<d$ the nearest
-tensors in the closure form a $(d-1)$-torus with exactly $d$ symmetric
-members. These members also solve a Bombieri distance problem for
-binary forms with a multiple real root.
+$\Pr\{\mathrm{Bin}(d-1,1/2)\ge k\}$. For $1\le k<d$ the nearest tensors
+in the closure form a $(d-1)$-torus. Its $d$ symmetric members solve
+a Bombieri distance problem for binary forms with a multiple real root.
 
-For $2\le k<d$ the infimum is unattained. With unit factors, every
-coefficient diverges in magnitude along any minimizing sequence.
-Under the cap $|\lambda_j|\le A|c|$ on each coefficient, the minimum
-\emph{unnormalized} squared Frobenius error exceeds its uncapped infimum by
-$|c|^2\binom d{k+1}V_k A^{-2/(k-1)}(1+o(1))$ as $A\to\infty$.
-Signed symmetric powers give the same leading constant.
-We determine $V_k$ by a convex optimization over interpolation nodes.
-For odd $k$ the optimal nodes are scaled Chebyshev extrema.
-In this case, if a sequence obeys the cap and its excess divided by
-the minimum excess tends to one, the absolute coefficients divided
-by the cap converge after relabeling to $1/2$ for two terms and
-to $1$ for the other $k-2$ terms.
+For $2\le k<d$ the infimum is unattained. With unit factors every
+coefficient diverges in magnitude along any minimizing sequence. Capping each coefficient at
+$A|c|$ in absolute value raises the infimum of the \emph{unnormalized}
+squared error by
+$|c|^2\binom d{k+1}V_k t^2+O(t^4)$ for $t=A^{-1/(k-1)}$ as
+$A\to\infty$ with $d,k,c$ fixed. The same estimate holds for
+signed symmetric powers.
+
+Interpolation determines $V_k$. For capped sums whose excess is
+asymptotic to the minimum, it gives the limiting fraction of the cap
+used by each term after relabeling. For $k\ge3$ this fraction is one
+at every interior node.
+For odd $k$ the nodes are scaled Chebyshev extrema and the fraction
+at each endpoint is one half. For even $k\ge4$ a reflected pair of Jacobi
+polynomials gives the interior nodes before scaling. The limiting
+fraction at each endpoint is then
+$a_{k-1}<1/2$, with $1/2-a_{k-1}\sim 8/(\pi^2(k-1)^3)$ as even $k$ grows.
 \end{abstract}
 
-\section{Two constraints on real approximation}\label{sec:intro}
+\section{How many terms and how large a coefficient?}\label{sec:intro}
 
-Two complex products represent the tensor
+Two complex products represent
 \[
  T_d(c)=\Real(c\,v^{\otimes d}),\qquad v=e_0+\ii e_1,\quad c\in\CC.
 \]
-How many real products give a good approximation? At order $100$
-with $c\ne0$, a relative Frobenius error of at most $10\%$ requires
-exactly $62$ real products. Even with the number of terms fixed,
-a second question remains. How large must their coefficients be
-to get close to the best possible error?
+For $d=100$ and $c\ne0$ the minimum number of real products
+giving relative Frobenius error at most $10\%$ is $62$.
+Even with a fixed number of terms the question of size remains.
+To approach the best possible error one may have to let
+\emph{every} coefficient grow without bound. We ask how fast they
+must grow and in what proportions.
 
 Use the coordinate basis $e_0,e_1$ of $\RR^2$ and let $d\ge1$.
 For an array $X$ over $\FF=\RR$ or
@@ -151,27 +156,56 @@ These are real nodes. Their inverse products $1/D_j$ are the leading
 coefficients of the Lagrange basis polynomials.
 
 \begin{theorem}[Coefficient constraints]\label{thm:coefficients}
-For fixed $c\ne0$ and $2\le k<d$,
+Fix $c\ne0$ and $2\le k<d$. Problem~\eqref{eq:nodes} has a unique
+minimizer $y^*$ and $V_k>0$. Put $C=\binom d{k+1}V_k$ and
+$t=A^{-1/(k-1)}$. For some $D_0>0$ and all sufficiently large $A$,
 \[
- \lim_{A\to\infty}A^{2/(k-1)}G(A)
- =\lim_{A\to\infty}A^{2/(k-1)}G^{\rm sym}(A)
- =\binom d{k+1}V_k .
+ Ct^2-D_0 t^4\le G(A)\le G^{\rm sym}(A)\le Ct^2+D_0 t^4 .
 \]
-Problem~\eqref{eq:nodes} has a unique minimizer $y^*$ and $V_k>0$.
-If $k=n+1$ with $n\ge2$ even, then
+Thus for $F=G$ or $G^{\rm sym}$,
 \[
- y^*_j=\left(\frac{2^{n-1}}n\right)^{1/n}\cos(j\pi/n),\qquad
- V_{n+1}=\frac{n+2}{2}\left(\frac{2^{n-1}}n\right)^{2/n}.
+ \left|A^{2/(k-1)}F(A)-C\right|\le D_0 A^{-2/(k-1)},\qquad
+ \lim_{A\to\infty}A^{2/(k-1)}F(A)=C .
 \]
 \end{theorem}
 
-The nodes govern even the individual weights. In sums obeying the cap
-with $\delta(Y)/G(A)\to1$, after relabeling, the ratios
-$|\lambda_j|/(A|c|)$ tend to $1/|D_j(y^*)|$
-(Theorem~\ref{thm:ratios}). For odd $k$, just two of these limits
-are $1/2$ and the rest are $1$. Halving a small allowed excess
-multiplies the least necessary cap by a factor tending to $2^{(k-1)/2}$
-(Corollary~\ref{cor:budget}). All these limits keep $d,k,c$ fixed.
+The estimate gives no numerical starting cap or uniformity as
+$d$ or $k$ varies. Halving a small allowed excess multiplies the
+least necessary cap by a factor tending to $2^{(k-1)/2}$
+(Corollary~\ref{cor:budget}).
+
+\smallhead{The fraction of the cap used by each term}
+Call a sequence of sums~\eqref{eq:gap} asymptotically optimal if
+$A\to\infty$, $|\lambda_j|\le A|c|$ for all $j$ and
+$\delta(Y)/G(A)\to1$. Index the coefficients by the nodes of
+\eqref{eq:nodes}, from largest node to smallest. The endpoint
+indices are $0$ and $n=k-1$.
+
+\begin{theorem}[Limiting fractions of the cap]\label{thm:profile}
+Fix $c\ne0$ and $2\le k<d$. For every asymptotically optimal sequence
+one can relabel the terms at each step so that
+\[
+ \lim_{A\to\infty}\frac{|\lambda_j|}{A|c|}
+ =\frac1{|D_j(y^*)|}
+ =\begin{cases}
+ 1 & 0<j<n\ \text{or}\ k=2,\\
+ 1/2 & j=0,n\ \text{and}\ k\ \text{odd},\\
+ a_n & j=0,n\ \text{and}\ k\ge4\ \text{even}.
+ \end{cases}
+\]
+For odd $n\ge3$, $a_n$ is the unique solution in $(0,1/2)$ of the
+integral equation in Theorem~\ref{thm:even}. As $n$ tends to infinity
+through odd integers, $n^3(1/2-a_n)\to8/\pi^2$.
+\end{theorem}
+
+For odd $k$ the optimal nodes are scaled Chebyshev extrema.
+For even $k\ge4$ we move the interior nodes to the roots of two
+reflected Jacobi polynomials before scaling. The condition determining
+their parameter $a_n$ makes the integral of the nodal polynomial
+between the endpoints vanish. This single equation also gives a way
+to compute the leading constant without finding the nodes
+(Section~\ref{sec:values}). The large-$n$ statement concerns the
+resulting fractions, separately from the fixed-$k$ limit in $A$.
 
 \subsection{Relation to earlier results}\label{sec:related}
 
@@ -198,7 +232,6 @@ For $d=3$, nonattainment at $k=2$ for $c\ne0$ follows already from the
 theorem of de Silva and Lim on real $2\times2\times2$ tensors of rank
 three \cite[Theorem~8.1]{dsl}.
 
-\newpage
 \smallhead{Distance and critical points}
 Ottaviani and Tocino \cite[Theorem~1.1]{ot} relate critical rank-$k$
 tensors of complex binary forms to the span of critical rank-one
@@ -212,8 +245,11 @@ has complex rank two but lies outside this real closure.
 
 Raffalli \cite[Fact~8.1]{raff} computes the Bombieri distance of
 $\Real((x+\ii y)^d)$ to the real discriminant. Kozhasov, Mourrain
-and Parusi\'nski \cite[Propositions~3.2--3.3]{kmp} give general
-projection formulas for higher discriminants and osculating varieties.
+and Parusi\'nski \cite[Propositions~3.2--3.3]{kmp} give projection
+formulas for higher discriminants and osculating varieties.
+Their Theorem~5.3 proves extremality of the Chebyshev form for
+distance to the ordinary real discriminant among real-rooted binary
+forms of the same Bombieri--Weyl norm.
 Corollary~\ref{cor:bombieri} evaluates the distance for this family
 and identifies all the closest forms with the symmetric members
 of our full nearest set.
@@ -227,30 +263,34 @@ For three-way tensors, Stegeman and De Lathauwer
 coefficients diverge and the limit has higher rank. Their result
 covers two terms and, for almost all such limits, three terms.
 
-In \cite[Theorem~4.1]{hack2} and \cite[Theorem~1.2]{hack3},
-Hackbusch considers sums of two or three products converging to a
-fixed tensor of higher rank. If $\eta$ is the norm distance to the
-limit, the largest term norm cannot be $o(\eta^{-1/2})$ or
-$o(\eta^{-1/3})$, respectively. Here the target lies at positive
+Hackbusch studies approximation of a fixed higher-rank limit by
+two or three products. For norm error $\eta\to0$, see
+\cite[Theorem~4.1 and (4.1)]{hack2} and
+\cite[Theorem~1.2]{hack3} for the obstructions to a largest term
+norm of $o(\eta^{-1/2})$ and $o(\eta^{-1/3})$, respectively.
+For divergence exponents of complex matrix pencils see also
+\cite[abstract]{torregrosa}. Here the target lies at positive
 distance from the rank constraint. Our bounds on every coefficient
 use the excess $\delta$ in squared error and allow the nearest
 tensor to vary.
 
 \subsection{Proof strategy}\label{sec:guide}
 
-An orthogonal split removes one term in one branch.
-Keeping the error in both branches gives Pascal's recurrence
-(Section~\ref{sec:real}). Equality fixes one line per slot
-(Section~\ref{sec:nearest}). Section~\ref{sec:accuracy} translates
-the error into a term count.
+Splitting off one term by contraction gives Pascal's recurrence
+for the error. Equality fixes one line per slot
+(Sections~\ref{sec:real}--\ref{sec:nearest}).
+Section~\ref{sec:accuracy} converts the error to a term count.
 
-Small excess forces all factors in each slot close to one line
-(Section~\ref{sec:weights}). Sections~\ref{sec:nodes} and~\ref{sec:upper}
-use interpolation nodes to construct a symmetric sum. For the reverse
-inequality, we rescale coordinates in each slot. Their limits must agree
-across slots, yielding a feasible tuple (Section~\ref{sec:profile}).
-Sections~\ref{sec:odd} and~\ref{sec:budget} evaluate the constant for
-odd $k$ and invert the error law.
+For small excess the factors in each slot cluster near a line
+(Section~\ref{sec:weights}). Interpolation gives a symmetric upper
+bound (Sections~\ref{sec:nodes}--\ref{sec:upper}). For the lower
+bound we recover a single tuple of nodes from all slots and control
+the discrepancies before taking limits (Section~\ref{sec:profile}).
+A polynomial certificate proves optimality for odd $k$
+(Section~\ref{sec:odd}). A comparison with Chebyshev extrema
+gives a certificate for even $k\ge4$ (Sections~\ref{sec:even}--\ref{sec:balance}).
+Sections~\ref{sec:values}--\ref{sec:budget} evaluate the endpoint
+fractions and invert the error law.
 
 \section{The error at every real rank}\label{sec:real}
 
@@ -609,8 +649,10 @@ For $d\ge3$ this projection is the binary case of
 \cite[Proposition~3.2]{kmp}, with discriminant order $d-k$ in the
 notation of that paper. Its osculating description
 \cite[Proposition~3.3]{kmp} uses order $k-1$ about the line $[u]$.
-At $c=1$ and $k=d-1$ the value is Raffalli's distance of one
-\cite[Fact~8.1]{raff}.
+At $k=d-1$ we have $r=2$. The distance to the ordinary real
+discriminant is then $|c|$. For $c=1$ this recovers Raffalli's value of one
+\cite[Fact~8.1]{raff} for the extremal form of \cite[Theorem~5.3]{kmp}
+in the range $d\ge3$.
 
 \section{The number of terms at fixed accuracy}\label{sec:accuracy}
 
@@ -685,7 +727,8 @@ at $61$ and $62$. The complex rank of the same target is two.
 
 \section{How fast must each coefficient grow?}\label{sec:weights}
 
-For the rest of the paper fix $c\ne0$ and $2\le k<d$.
+Throughout Sections~\ref{sec:weights}--\ref{sec:profile}
+fix $c\ne0$ and $2\le k<d$.
 Use the normalization in \eqref{eq:gap}. Write $\delta=\delta(Y)$
 and $\Gamma=\binom{d-2}{k-1}\ge1$.
 
@@ -869,17 +912,15 @@ This gives the stated lower bounds and uniqueness finishes the proof.
 
 \section{Symmetric powers attain the leading constant}\label{sec:upper}
 
-For $A>0$ let
-\[
- t=A^{-1/(k-1)},\qquad h=t(1+t).
-\]
-The extra factor $1+t$ will allow us to normalize all the factors
-without violating the cap. Choose a common direction $u$ with
-$\alpha_k=0$, possible by \eqref{eq:phase}. Then
-$\alpha_{k-1}=\sigma\in\{1,-1\}$, $\alpha_{k-2}=0$ and
-$\alpha_{k+1}=-\sigma$.
+Write $t=A^{-1/(k-1)}$ for $A>0$. To leave room for normalizing
+the factors we interpolate at a scale $h$ slightly above $t$.
+We will quantify the effect of this change on the excess.
 
-For distinct centered nodes $y$, take the interpolation sum
+Choose a common direction $u$ with $\alpha_k=0$ by \eqref{eq:phase}.
+Then $\alpha_{k-1}=\sigma\in\{1,-1\}$, $\alpha_{k+1}=-\sigma$
+and $\alpha_{k-2}=\alpha_{k+2}=0$.
+
+For $h>0$ and distinct centered nodes $y$, take the interpolation sum
 \begin{equation}\label{eq:sample}
  \begin{aligned}
  \beta_j(h)&=\sum_{r=0}^{k-1}\alpha_r h^{k-1-r}[X^r]L_j(X),\\
@@ -897,9 +938,15 @@ coefficient $\lambda_j$ satisfies
  =\beta_j(h)^2(1+h^2 y_j^2)^d
  =D_j^{-2}+h^2 Q_j(h)
 \]
-for a continuous function $Q_j$. Since $t(1+t)^2Q_j(h)\to0$, the right side
-is at most $1+t\le(1+t)^{2(k-1)}$ for all sufficiently small $t>0$,
-simultaneously for every $j$. Hence $|\lambda_j|\le |c|t^{1-k}=A|c|$.
+for a continuous function $Q_j$. For the leading term alone,
+$h=t(1+t)$ suffices since $t(1+t)^2Q_j(h)\to0$. For the sharper
+upper bound take
+\[
+ B=1+\sum_j|Q_j(0)|,\qquad h=t(1+B t^2).
+\]
+For small $t>0$ we have $(1+B t^2)^2Q_j(h)\le B$ for all $j$ by
+continuity. Thus the squared expression above is at most
+$1+B t^2\le(1+B t^2)^{2(k-1)}$, giving $|\lambda_j|\le A|c|$.
 
 \smallhead{Computing the excess}
 For $m=|S|$, the normalized coordinate is
@@ -908,24 +955,29 @@ $Y_S=\alpha_m$ for $m<k$. For $m\ge k$ it gives
 \[
  Y_S=h^{m-k+1}\left(\sigma p_m(y)+h^2\sum_j R_j(h)y_j^m\right).
 \]
-At $m=k$ the moment vanishes by \eqref{eq:moments}, and for
-$m>k$ the prefactor contains at least two powers of $h$. Thus
-$Y_S=h^2 q_m(h)$ with $q_m$ continuous and
+By \eqref{eq:moments} the moment at $m=k$ vanishes. Thus $Y_S^2$
+is a continuous multiple of $h^4$ for all $m\ge k$. In the cross term
+$-2\alpha_mY_S$ of \eqref{eq:expansion}, the phase vanishes at
+$m=k,k+2$, while $m\ge k+3$ already supplies at least four powers of
+$h$. At $m=k+1$ the leading contribution is
+$2h^2p_{k+1}(y)=h^2\sum_j y_j^2$. Summing over words gives
+\begin{equation}\label{eq:fourth}
+ \delta(Y)=C_y h^2+h^4 r(h),\qquad
+ C_y=\binom d{k+1}\sum_j y_j^2 ,
+\end{equation}
+with $r$ continuous at zero. Fix any distinct centered nodes and take
+any path with $t\to0$ and $h/t\to1$. Then $h\to0$ and
+$\delta(Y)/t^2=(h/t)^2(C_y+h^2r(h))\to C_y$.
+The coefficient cap requires a separate check.
+
+To meet the cap, take $y=y^*$ and $h=t(1+B t^2)$ as above. Then
 \[
- q_m(0)=\begin{cases}
- \tfrac12\sigma \sum_j y_j^2 &m=k+1,\\
- 0 &m=k\ \text{or}\ m\ge k+2.
- \end{cases}
+ \frac{\delta(Y)-C_y t^2}{t^4}
+ =(2B+B^2t^2)C_y+(1+B t^2)^4 r(h)
 \]
-In \eqref{eq:expansion} only the cross
-terms at weight $k+1$ contribute at order $h^2$. Each has
-$-2\alpha_{k+1}Y_S/h^2\to\sum_j y_j^2$. Since $h/t\to1$, this proves
-\[
- \frac{\delta(Y)}{t^2}\longrightarrow\binom d{k+1}\sum_j y_j^2 .
-\]
-This limit holds for any distinct centered nodes. With the feasible
-optimizer $y^*$ it gives
-$\limsup_{A\to\infty}G^{\rm sym}(A)/t^2\le\binom d{k+1}V_k$.
+is bounded above near zero, proving the upper estimate in
+Theorem~\ref{thm:coefficients}. A matching leading term for arbitrary
+products requires a separate lower bound.
 
 \section{Why independent factors give the same constant}\label{sec:profile}
 
@@ -1069,8 +1121,7 @@ By \eqref{eq:estimate}, $H(0,u,b,x)\le B$. Thus for any
 $0\le B<\binom d{k+1}V_k$ there cannot be a sequence of minimizers with
 $A\to\infty$ and $G(A)/t^2\le B$. Together with $G\le G^{\rm sym}$
 and Section~\ref{sec:upper}, this proves both limits in
-Theorem~\ref{thm:coefficients}. We evaluate $V_k$ for odd $k$ in
-Section~\ref{sec:odd}.
+Theorem~\ref{thm:coefficients}.
 
 \begin{theorem}[Limiting coefficients]\label{thm:ratios}
 We have $G^{\rm sym}(A)/G(A)\to1$. For any sequence of sums
@@ -1096,7 +1147,82 @@ convergent $u,b,x$. The limiting nodes give a fixed permutation
 along this subsequence with discrepancy tending to zero, a contradiction.
 \end{proof}
 
-\section{Chebyshev extrema for an odd number of terms}\label{sec:odd}
+\subsection{A fourth-order lower bound}\label{sec:rate}
+
+To match the remainder in \eqref{eq:fourth}, keep the squares on
+the left of \eqref{eq:estimate}. They control the error made by
+replacing the current coordinates with feasible nodes.
+Put $C=\binom d{k+1}V_k$. If the lower estimate in
+Theorem~\ref{thm:coefficients} failed, we could choose $A_N\ge N$
+for $N=1,2,\ldots$ with
+\[
+ G(A_N)<Ct_N^2-Nt_N^4,\qquad t_N=A_N^{-1/(k-1)}.
+\]
+Take minimizers and pass to a subsequence with convergent $u,b,x$
+as above, using $B=C$. Drop the subscript $N$ and use the current
+values of these variables. Define
+\[
+ e^2=\sum_{|S|<k}(Y_S-\alpha_{|S|})^2+\tfrac12\alpha_k^2,\qquad
+ e\ge0,\qquad s=e+t^2 .
+\]
+By \eqref{eq:estimate}, $s\to0$. Completing the square in $e$ will
+turn an $O(s)$ error in $H$ into an $O(t^4)$ loss in the lower bound.
+For convergent quantities write $f\equiv g$ if $f-g=O(s)$.
+Finite sums and products preserve this relation by boundedness.
+Factors with nonzero limit cancel.
+
+\smallhead{Perturbing the moment equations}
+We have $\alpha_k\equiv0$. Also $\alpha_{k-1}\equiv\sigma$ follows from
+$(\alpha_{k-1}-\sigma)(\alpha_{k-1}+\sigma)=-\alpha_k^2$
+and $\alpha_{k-1}+\sigma\to2\sigma$. For $|S|<k$ we have
+$Y_S\equiv\alpha_{|S|}$. Hence \eqref{eq:match} holds with
+$\equiv$ replacing equality. Indeed, at weight $k-2$ the factor
+$t$ in $M_S=tY_S$ multiplies a quantity congruent to
+$\alpha_{k-2}=-\alpha_k\equiv0$. Lower weights have at least
+two factors of $t$. Also \eqref{eq:chart} gives
+$\sum_j x_{ij}=\sum_j t^2x_{ij}^3/(1+t^2x_{ij}^2)\equiv0$.
+
+The shift isolating term $j$ adds only bounded multiples of
+moments on proper subsets. Thus for any injection $f$,
+\begin{equation}\label{eq:almostnodes}
+ b_j\prod_{\ell\ne j}
+    (x_{f(\ell),j}-x_{f(\ell),\ell})\equiv\sigma .
+\end{equation}
+For the two assignments of Figure~\ref{fig:swap}, write this as
+$P\Delta_i\equiv\sigma$ and $P\Delta_r\equiv\sigma$, with
+$\Delta_i=x_{ij}-x_{i\ell}$. Multiply by $\Delta_r$ and
+$\Delta_i$, respectively. The left sides agree, so
+$\sigma\Delta_r\equiv\sigma\Delta_i$. Since $\sigma=\pm1$,
+$\Delta_i\equiv\Delta_r$. Summing over $\ell$ and using the row sums
+shows $x_{ij}\equiv y_j$ for $y_j=x_{1j}-k^{-1}\sum_\ell x_{1\ell}$.
+
+\smallhead{Restoring feasibility}
+We have $\sum_j y_j=0$ and $b_jD_j(y)\equiv\sigma$.
+Since $|b_j|\le1$, there is a common $K\ge0$ with
+$|D_j(y)|\ge1-Ks$ eventually. Set $z=(1+2Ks)y$. Once $Ks\le1/2$,
+\[
+ |D_j(z)|\ge(1+2Ks)^{k-1}(1-Ks)\ge(1+2Ks)(1-Ks)\ge1.
+\]
+Thus $x_{ij}\equiv z_j$ and \eqref{eq:almostnodes} gives
+$b_jD_j(z)\equiv\sigma$, so $b_j\equiv\sigma/D_j(z)$.
+
+In $H$ we can now replace $M_S$ by $\sigma p_{|S|}(z)$ modulo
+$O(s)$. By \eqref{eq:moments} the weight-$k$ contribution vanishes
+to this accuracy. Weight $k+1$ uses $\alpha_{k+1}\equiv-\sigma$,
+weight $k+2$ uses $\alpha_{k+2}\equiv0$ and higher weights carry
+at least $t^2$. Thus $H\equiv\binom d{k+1}\sum_j z_j^2$.
+The latter quantity is at least $C$ by Lemma~\ref{lem:nodes}.
+For some $L\ge0$ we therefore obtain from \eqref{eq:estimate}
+\begin{equation}\label{eq:fourthlower}
+ \delta\ge e^2+t^2\big(C-L(e+t^2)\big)
+ \ge Ct^2-(L+L^2/4)t^4 ,
+\end{equation}
+by completing the square in $e$. Along this subsequence $L$ is fixed
+and $N$ eventually exceeds $L+L^2/4$, contradicting the choice of
+$A_N$. Together with Section~\ref{sec:upper} this
+proves Theorem~\ref{thm:coefficients}.
+
+\section{The Chebyshev bound and its equality cases}\label{sec:odd}
 
 On $[-1,1]$, Rogers \cite[Theorem~3]{rogers} shows that the
 Chebyshev extrema uniquely minimize the operator norm
@@ -1104,7 +1230,8 @@ $\sum_j |D_j|^{-1}$ of the divided difference. Their endpoint
 weights have half the magnitude of
 the interior weights \cite[(5.4)]{bary}. In \eqref{eq:nodes} we bound
 each $|D_j|^{-1}$ separately and minimize the sum of squares of the
-nodes. We solve this problem for odd $k$.
+nodes. For $k\ge3$ the same grid after scaling gives an upper
+bound. Its optimality depends on parity.
 
 \subsection{Certifying a minimum}
 
@@ -1180,7 +1307,7 @@ and at the endpoints $x_i U(x_i)=nT(x_i)$. Since
 $T(x_i)=(-1)^i$, the equality $D_i(a x)=a^n H'(x_i)/2^{n-1}$
 gives the stated products and hence feasibility.
 
-Take $n$ even. The case $n=2$ follows from the squared sum
+Take $n$ even. The case $n=2$ follows from the sum of squares
 $2=V_3$ in Proposition~\ref{prop:small}. For $n>2$ set
 \[
  \mu_i=1-x_i^2-\frac{2}{n^2}\big(1-(-1)^i\big).
@@ -1207,39 +1334,457 @@ and $H'=nT+XU$. Evaluating at $x_i$ removes the term $nH$ and gives
 \]
 Thus $s_i(x,\mu)=(n-2)x_i$ and
 $s_i(a x,\mu)=(n-2)(a x_i)/a^2$. Lemma~\ref{lem:slope}
-applies with $\rho=(n-2)/a^2>0$. The squared sum gives $V_{n+1}$
+applies with $\rho=(n-2)/a^2>0$. The sum of squares gives $V_{n+1}$
 and the products give the coefficient ratios.
 \end{proof}
 
-This completes Theorem~\ref{thm:coefficients}. Figure~\ref{fig:nodes}
-shows how the extrema determine both the node positions and the
-limiting coefficient sizes. The ratios also apply when each slot has its own factors.
+What if $n\ge3$ is odd? The factor $1-(-1)^i$ now survives at the
+left endpoint $i=n$, so the proposed multiplier fails to vanish there.
+In fact the grid loses optimality.
+
+\begin{corollary}\label{cor:cheb}
+For every $n=k-1\ge1$,
+\[
+ V_{n+1}\le\frac{n+2}{2}\left(\frac{2^{n-1}}n\right)^{2/n},
+\]
+with equality exactly for odd $k$.
+\end{corollary}
+\begin{proof}
+For $n=1$, compare $V_2=1/2$ with $3/2$. For $n\ge2$ the right
+side is the sum of squares of the feasible Chebyshev grid of
+Theorem~\ref{thm:odd}, optimal for even $n$. For odd $n\ge3$ the
+Jacobi construction below gives an optimizer with reciprocal endpoint
+products strictly less than $1/2$. The grid has endpoint values
+$1/2$, so uniqueness implies strict inequality. We prove
+Theorem~\ref{thm:even} independently of this comparison.
+\end{proof}
+
+Figure~\ref{fig:nodes} compares the limiting coefficients for two
+successive term counts. The four-node example in
+Proposition~\ref{prop:small} already displays the change at the
+endpoints. At $k=2$ both $|D_j(y^*)|$ are one.
 
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[chart]
- \draw[black!60] (-5.7,0)--(5.7,0);
- \draw[black!60,dashed] (-5.7,1)--(5.7,1);
- \draw[black!60,dotted] (-5.7,2)--(5.7,2);
- \foreach \y/\lab in {1/{1/2},2/1}
-     \node[anchor=east] at (-5.8,\y) {$\lab$};
- \node[mute] at (0,2.75) {limiting ratio $|\lambda_j|/(A|c|)$};
- \foreach \j in {0,1,...,6}{
-    \pgfmathsetmacro{\x}{5.3*cos(30*\j)}
-    \pgfmathsetmacro{\heightj}{(\j==0 || \j==6) ? 1 : 2}
-    \draw[line width=1pt] (\x,0)--(\x,\heightj);
-    \fill (\x,\heightj) circle[radius=2.6pt];
-    \draw (\x,0)--(\x,-.09) node[below] {$y^*_{\j}$};
+ \foreach \u/\title in {0/{odd $k=5$},7.35/{even $k=4$}}{
+  \begin{scope}[xshift=\u cm]
+   \draw[black!70] (-2.95,0)--(2.95,0);
+   \draw[dashed] (-2.95,1.22)--(2.95,1.22);
+   \draw[dotted] (-2.95,2.44)--(2.95,2.44);
+   \node[mute] at (0,3.02) {\title};
+  \end{scope}
  }
- \node[mute] at (0,-.96) {position $a\cos(j\pi/6)$};
+ \node at (3.675,1.22) {$1/2$};
+ \node at (3.675,2.44) {$1$};
+ \foreach \j in {0,...,4}{
+    \pgfmathsetmacro{\x}{2.65*cos(45*\j)}
+    \pgfmathsetmacro{\h}{(\j==0 || \j==4) ? 1.22 : 2.44}
+    \draw[line width=1pt] (\x,0)--(\x,\h);
+    \fill (\x,\h) circle[radius=2.5pt];
+    \draw (\x,0)--(\x,-.07) node[below] {$y^*_{\j}$};
+ }
+ \foreach \j/\w in {0/1,1/{1/sqrt(5)},2/{-1/sqrt(5)},3/-1}{
+    \pgfmathsetmacro{\x}{7.35+2.65*(\w)}
+    \pgfmathsetmacro{\h}{(\j==0 || \j==3) ? 2.44/sqrt(5) : 2.44}
+    \draw[line width=1pt] (\x,0)--(\x,\h);
+    \fill (\x,\h) circle[radius=2.5pt];
+    \draw (\x,0)--(\x,-.07) node[below] {$y^*_{\j}$};
+ }
+ \node at (0,-.96) {endpoint fraction $1/2$};
+ \node at (7.35,-.96) {endpoint fraction $1/\sqrt5$};
 \end{tikzpicture}
-\caption{Illustration for $k=7$ and $d>7$. The centers of the bars
-are the optimal nodes, indexed from right to left. For sums obeying
-the cap with $\delta(Y)/G(A)\to1$ as $A\to\infty$, the heights give
-the limits after relabeling. The two horizontal guides distinguish
-the half cap from the full cap.}
+\caption{Limits of $|\lambda_j|/(A|c|)$ for asymptotically optimal
+sums with fixed $d>k$ and $c\ne0$, after relabeling. Both panels
+use the same vertical scale, with guides at half and full cap.
+The optimal nodes run from right to left in increasing index order.
+Each panel scales the horizontal axis by its own outermost node.}
 \label{fig:nodes}
 \end{figure}
+
+\section{An even number of nodes}\label{sec:even}
+
+Put $k=2m+2$, $m\ge1$, so $n=k-1=2m+1$. We pair a Jacobi polynomial
+with its reflection. Once we establish simplicity of the roots,
+\eqref{eq:wronskian} will show that the derivative of the nodal
+polynomial has the same magnitude at every interior root. An integral
+condition will select the parameter that makes both endpoint
+multipliers vanish.
+
+Write $p=X^2-1$ and $L=m(m+1)$. For $0\le a\le1/2$ let $f_a$ be
+the monic Jacobi polynomial of degree $m$ with parameters $(-a,a)$.
+In the convention of \cite[Table~18.8.1, row~1]{dlmf}, this means
+the monic solution of
+\begin{equation}\label{eq:jacobi}
+ (p f_a')'=2a f_a'+L f_a .
+\end{equation}
+Define
+\[
+ g_a(X)=(-1)^m f_a(-X),\qquad F_a=f_a g_a,\qquad
+ H_a=pF_a,\qquad I_a(x)=\int_x^1 H_a(t)\,dt .
+\]
+Thus $H_a$ is even and monic of degree $n+1$.
+
+\begin{theorem}[Jacobi nodes]\label{thm:even}
+There is a unique $a=a_n\in(0,1/2)$ satisfying
+\[
+ I_a(-1)=\int_{-1}^{1}H_a(t)\,dt=0.
+\]
+For this $a$, $H_a$ has $n+1$ distinct roots
+$1=x_0>x_1>\cdots>x_n=-1$. With $b=(2aF_a(1))^{-1/n}>0$,
+\[
+ y_i^*=b x_i,\qquad
+ V_{n+1}=b^2\left(\frac{n+2}{2}-\frac{1-4a^2}{2(n-2)}\right),
+ \qquad
+ \frac{1}{|D_i(y^*)|}=
+ \begin{cases}
+ a & i=0,n,\\
+ 1 & 0<i<n .
+ \end{cases}
+\]
+\end{theorem}
+
+For comparison, Wang, Huybrechs and Vandewalle
+\cite[Corollary~3.8]{whv} give barycentric weights for
+Gauss--Jacobi--Lobatto grids, whose interior nodes come from a
+single Jacobi polynomial. Here the interior polynomial is a product.
+The proof of Theorem~\ref{thm:even} occupies this section and Section~\ref{sec:balance}.
+
+\subsection{Two identities for the product}
+
+If $f_a=\sum_{j=0}^m h_jX^j$, equating coefficients in
+\eqref{eq:jacobi} with $h_m=1$, $h_{m+1}=0$ gives
+\[
+ (L-j(j+1))h_j=-(j+1)\big((j+2)h_{j+2}+2a h_{j+1}\big),
+ \qquad 0\le j<m.
+\]
+This determines $f_a$ uniquely and its coefficients are polynomial
+in $a$. Reflection gives the equation for $g_a$ with $a$ replaced
+by $-a$. Suppress subscripts and put $W=f'g-fg'$. Subtraction
+gives $(pW)'=2aF'$, so evaluation at $1$ yields
+\begin{equation}\label{eq:wronskian}
+ pW=2a(F-F(1)).
+\end{equation}
+At any interior root of $H$ the right side is $-2aF(1)$,
+independent of the root. We return to this identity once we know
+that the roots exist.
+
+For $R=(pf')(pg')$ the same equations give
+\[
+ R'=LpF',\qquad p(pF')'=2apW+2LpF+2R.
+\]
+Differentiating the second identity yields
+$[p(pF')']'=4a^2F'+4L(XF+pF')$.
+Thus if $u=1-4a^2$, the polynomial $F$ satisfies $\mathcal L F=0$ for
+\[
+ \mathcal L P=(n^2-1)(XP+pP')+(1-u)P'-[p(pP')']'.
+\]
+A nonzero polynomial of degree $q<2m$ cannot solve this equation.
+In $\mathcal L P$ its leading coefficient is multiplied by
+$(q+1)(2m-q)(2m+q+2)$ at $X^{q+1}$.
+
+\subsection{A triangular expansion}
+
+The operator $\mathcal L$ allows us to compare $F_a$ pointwise
+for different $a$. Sums over frequencies $j,\ell$ use only
+$1,3,\ldots,n$. Starting with $c_n=1$, compute in
+descending order
+\begin{equation}\label{eq:jacrec}
+ j c_j(u)=u\sum_{\ell>j}
+       \frac{\ell^2-j^2}{n^2-j^2}\,c_\ell(u),\qquad j<n .
+\end{equation}
+In particular $c_{n-2}=u/(n-2)$. We claim
+\begin{equation}\label{eq:chebexp}
+ 2^{n-1} F_a=\sum_j c_j(u) U_{j-1},\qquad
+ 2^{n-1} F_a(1)=\sum_j j c_j(u).
+\end{equation}
+
+Indeed, for $U=U_{j-1}$ we have $XU+pU'=jT_j$ and $T_j'=jU$,
+so $(pU')'=(j^2-1)U-XU'$. Multiplying by $p$, differentiating
+and substituting for $(pU')'$ gives
+\[
+ \mathcal L U_{j-1}=(n^2-j^2)jT_j-uU'_{j-1}.
+\]
+The last term uses only lower frequencies, since
+\[
+ U'_{\ell-1}=\sum_{j<\ell}(\ell^2-j^2)T_j .
+\]
+To verify this, start at $\ell=1$ and differentiate
+$U_{\ell+1}-U_{\ell-1}=2T_{\ell+1}$. The derivative of the right
+side is $2(\ell+1)U_\ell=4(\ell+1)\sum_{j\le\ell}T_j$, by
+telescoping the same Chebyshev recurrence. This gives the induction
+step since $(\ell+2)^2-\ell^2=4(\ell+1)$.
+
+In $\mathcal L(\sum_j c_j U_{j-1})$ each $T_j$ term now cancels
+by \eqref{eq:jacrec}. The leading term of the sum is
+$2^{n-1}X^{n-1}$, so its difference from $2^{n-1}F_a$ solves
+the equation in degree below $2m$ and vanishes. Evaluation at
+$1$ proves the second equality in \eqref{eq:chebexp}.
+The recurrence gives polynomials $c_j$ in $u$ with nonnegative
+coefficients, strictly positive in value for $u>0$.
+Thus $F_a(1)>0$ throughout and $2^{n-1}F_{1/2}=U_{n-1}$.
+
+\subsection{Pointwise comparison}
+
+For $0\le u_1<u_2\le1$ put $d_j=c_j(u_2)-c_j(u_1)$. In the
+difference of the recurrences each
+$u_2c_\ell(u_2)-u_1c_\ell(u_1)$ is nonnegative, strictly so at
+$\ell=n$. Hence $d_j>0$ for $j<n$. For fixed $\ell$ the multiplier
+$(\ell^2-j^2)/(n^2-j^2)$ is nonincreasing as $j$ increases to
+$\ell$, with terms omitted once $j\ge\ell$. Thus $j d_j$ is
+nonincreasing for $j<n$, so the $d_j$ decrease strictly to $d_n=0$.
+
+Individual $U_{j-1}$ can change sign. Their partial sums
+$S_r=\sum_{i=0}^{r-1}U_{2i}$ are nonnegative on $(-1,1)$.
+Indeed $2(1-X^2)S_r=1-T_{2r}$ by telescoping the Chebyshev
+identities. Hence
+\[
+ \sum_j d_j U_{j-1}(x)
+ =\sum_{r=1}^{m}(d_{2r-1}-d_{2r+1})S_r(x)>0\qquad(-1<x<1),
+\]
+since $S_1=1$. Increasing $a$ decreases $u$, and $p(x)<0$
+in the interior. We conclude that for $0\le a<a'\le1/2$,
+\begin{equation}\label{eq:jacorder}
+ F_a(x)>F_{a'}(x),\qquad H_a(x)<H_{a'}(x)
+ \qquad(-1<x<1).
+\end{equation}
+
+\section{From a zero integral to optimal nodes}\label{sec:balance}
+
+The total integral $I_a(-1)$ is continuous in $a$ and strictly
+increasing by \eqref{eq:jacorder}. At $a=0$ the two Jacobi factors
+coincide by uniqueness, so $H_0=p f_0^2$ has negative integral.
+To find the sign at $a=1/2$ we compute the entire primitive.
+Its values at the Chebyshev extrema will also locate the roots
+for the parameter at which the integral vanishes.
+
+\subsection{Testing at Chebyshev extrema}
+
+For each odd frequency $j$ put
+\begin{equation}\label{eq:primitive}
+ P_j=\frac{j}{j^2-4}
+ \left[(1-X^2)T_j+\frac{2}{j^2}(1-T_j)
+       +\frac2j Xp U_{j-1}\right].
+\end{equation}
+Differentiating with $T_j'=jU_{j-1}$ and
+$XU_{j-1}+pU'_{j-1}=jT_j$ gives $P_j'=-pU_{j-1}$.
+Also $P_j(1)=0$ and $P_j(-1)=4/[j(j^2-4)]$.
+Thus $I_a=2^{1-n}\sum_j c_j(u)P_j$ by \eqref{eq:chebexp}.
+
+At $a=1/2$ only the term $2^{1-n}P_n$ remains. Put $z_i=\cos(i\pi/n)$
+and $C_n=2^{1-n}n/(n^2-4)>0$. Since $pU_{n-1}$ vanishes at $z_i$,
+\[
+ I_{1/2}(z_i)=C_n\left((1-z_i^2)(-1)^i+
+                      \frac2{n^2}(1-(-1)^i)\right).
+\]
+In particular $I_{1/2}(-1)=4C_n/n^2>0$. This proves existence
+and uniqueness of $a_n$. For the rest of this section use
+$a=a_n$ and drop the subscript on $I,H,F$.
+
+The difference $H_{1/2}-H$ is nonnegative, with integral
+$4C_n/n^2$. Hence
+\[
+ I_{1/2}(x)-4C_n/n^2\le I(x)\le I_{1/2}(x)\qquad(-1\le x\le1).
+\]
+For $0<i<n$, reflection and the strict chord inequality on
+$[0,\pi/2]$ give
+$\sin(i\pi/n)\ge\sin(\pi/n)>2/n$.
+Thus $1-z_i^2>4/n^2$. Using the lower bound for even $i$
+and the upper bound for odd $i$ yields
+\begin{equation}\label{eq:jacsign}
+ (-1)^i I(z_i)>0\qquad(0<i<n).
+\end{equation}
+
+\subsection{Transferring signs to the roots}
+
+Set $r_0=1$, $r_{n-1}=-1$. Choose one zero
+$r_i\in(z_{i+1},z_i)$ of $I$ for each $1\le i<n-1$
+by \eqref{eq:jacsign}. On $[r_i,r_{i-1}]$, $1\le i<n$,
+maximize $(-1)^i I$. Its value at $z_i$ is positive and both
+endpoint values are zero. A maximizer $x_i$ lies in the interior,
+so $H(x_i)=-I'(x_i)=0$ and $(-1)^i I(x_i)>0$.
+Figure~\ref{fig:alternation} tracks each sign through this step.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[chart]
+ \foreach \x/\lab in {0/{r_0=1},2.6/{r_1},5.2/{r_2},7.8/{r_3},10.4/{r_4=-1}}{
+    \node at (\x,1.2) {$\lab$};
+    \draw[dashed,black!65] (\x,.92)--(\x,-2.45);
+ }
+ \node[mute,anchor=east] at (-.85,1.2) {zeros of $I$};
+ \node[mute,anchor=east] at (-.3,.43) {test};
+ \node[mute,anchor=east] at (-.3,-.83) {extremum};
+ \node[mute,anchor=east] at (-.3,-1.78) {derivative};
+ \foreach \x/\i/\sg in {1.3/1/<,3.9/2/>,6.5/3/<,9.1/4/>}{
+   \node[plate,minimum width=22mm] (a\i) at (\x,.43) {$I(z_{\i})\sg 0$};
+   \node[block,minimum width=22mm] (b\i) at (\x,-.83) {$I(x_{\i})\sg 0$};
+   \node at (\x,-1.78) {$H'(x_{\i})\sg 0$};
+   \draw[flowarrow] (a\i)--(b\i);
+   \draw[black!60] (\x-1,-2.23)--(\x+1,-2.23);
+   \node at (\x,-2.64) {$\mu_{\i}>0$};
+ }
+\end{tikzpicture}
+\caption{Sign transfer for $k=6$. From left to right the zeros
+run from $1$ to $-1$. Dashed lines separate the intervals of maximization.
+An arrow transfers the sign from the test value to an extremum in
+the same interval. Each column groups points by interval.
+Matching signs of $I$ and $H'$ make the interior
+multipliers in \eqref{eq:jacmu} positive.}
+\label{fig:alternation}
+\end{figure}
+
+Adjoin $x_0=1$ and $x_n=-1$. The $n+1$ roots are strictly
+decreasing and exhaust the degree of $H$. Thus
+$H=\prod_i(X-x_i)$. Evenness gives $\sum_i x_i=0$ by comparing
+the coefficient of $X^n$.
+
+\subsection{A certificate from the primitive}
+
+At either endpoint $|H'|=2F(1)$. At an interior root exactly one
+of $f,g$ vanishes by simplicity. The product rule gives $H'=pW$
+if $f$ vanishes and $H'=-pW$ if $g$ vanishes. By
+\eqref{eq:wronskian}, $|H'|=2aF(1)$ at every interior root.
+Scaling by $b$ as in Theorem~\ref{thm:even} gives
+$D_i(bx)=b^nH'(x_i)$. Hence $bx$ is feasible, with the claimed
+reciprocal products.
+
+The integral condition now serves a second purpose. Set
+\begin{equation}\label{eq:jacmu}
+ B=XH+(n+2)I,\qquad
+ \mu_i=\frac{B(x_i)}{H'(x_i)}
+      =\frac{(n+2)I(x_i)}{H'(x_i)} .
+\end{equation}
+Both endpoint multipliers vanish. Every interior one is positive
+because exactly $i$ factors of $H'(x_i)$ are negative.
+Also $B'=XH'-(n+1)H$, so the leading terms cancel in $B'$
+and the coefficient of $X^n$ vanishes by centering. Thus
+$\deg B\le n$. The interpolation identity in Section~\ref{sec:odd}
+gives $s_i(x,\mu)=B'(x_i)/H'(x_i)=x_i$. Consequently
+$s_i(bx,\mu)=b^{-2}(bx_i)$, and Lemma~\ref{lem:slope} proves
+optimality.
+
+\smallhead{Reading the value from the differential equation}
+Write $M=2m=n-1$ and $q=[X^{M-2}]F$. To find $q$, compare
+$X^{M-1}$ in $[p(pF')']'=4a^2F'+M(M+2)(XF+pF')$.
+Using $[X^{j+1}](pP')=j[X^j]P-(j+2)[X^{j+2}]P$ and dividing
+by $M$ gives
+\[
+ (M-1)((M-2)q-M)-M(M+1)
+ =4a^2+(M+2)((M-1)q-M).
+\]
+Thus $4q=(1-4a^2)/(M-1)-(M-1)$. Since the roots sum to zero,
+expanding the product for $H$ gives
+\begin{equation}\label{eq:jacvalue}
+ \sum_i x_i^2=-2[X^{n-1}]H=2-2q
+ =\frac{n+2}{2}-\frac{1-4a^2}{2(n-2)} .
+\end{equation}
+Multiplication by $b^2$ completes Theorem~\ref{thm:even}.
+Together with Theorems~\ref{thm:ratios} and~\ref{thm:odd}
+and the two-node case, this proves the coefficient limits in
+Theorem~\ref{thm:profile}.
+
+\section{Computing the endpoint fractions}\label{sec:values}
+
+We continue with odd $n=2m+1\ge3$. Only the value $V_{n+1}$ and
+the endpoint fraction $a_n$ are needed for the error and coefficient
+limits. They can be found without computing any of the interior roots.
+
+\subsection{One equation in one parameter}
+
+By \eqref{eq:primitive} and \eqref{eq:chebexp}, the balance and
+scale equations at $a=a_n$, $u=1-4a^2$, are
+\begin{equation}\label{eq:scalar}
+ \sum_j\frac{c_j(u)}{j(j^2-4)}=0,\qquad
+ b^n=\frac{2^{n-1}}{2a\sum_j j c_j(u)} .
+\end{equation}
+The first sum is $2^{n-1}I_a(-1)/4$, strictly increasing in $a$
+on $[0,1/2]$. Thus one can bracket its root by signs alone,
+computing the coefficients with \eqref{eq:jacrec}.
+At $k=4$ the integral is $4(5a^2-1)/15$, giving
+$a_3=1/\sqrt5$ and $b=\sqrt5/2$.
+At $k=6$ it is $-4(35a^4-91a^2+20)/945$, giving
+$a_5^2=(91-3\sqrt{609})/70$.
+
+\begin{table}[!ht]
+\centering
+\caption{Even term counts $k=n+1$. The three decimal columns
+are rounded to the places shown. The last column specifies a
+rational lower endpoint $l$ with $l<a_n<l+10^{-13}$.}
+\label{tbl:even}
+\smallskip
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$k$ & $a_n$ & $V_k$ & $n^3(1/2-a_n)$ & $10^{13}l$\\
+\midrule
+4  & 0.4472135955 &  3.00000000 & 1.425233 & 4472135954999\\
+6  & 0.4923155771 &  5.57284767 & 0.960553 & 4923155771378\\
+8  & 0.4974309195 &  8.46843784 & 0.881195 & 4974309194940\\
+10 & 0.4988312258 & 11.57370968 & 0.852036 & 4988312258053\\
+20 & 0.4998805093 & 28.63889631 & 0.819587 & 4998805092921\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For each row of Table~\ref{tbl:even} the first sum in
+\eqref{eq:scalar} has opposite signs at $l$ and $r=l+10^{-13}$.
+To check the rounding of $V_k$, set
+\[
+ S(t)=\sum_j j c_j(1-4t^2),\qquad
+ Q(t)=\frac{n+2}{2}-\frac{1-4t^2}{2(n-2)} .
+\]
+On $[l,r]$ both are positive, $S$ is nonincreasing by
+\eqref{eq:jacrec} and $Q$ is nondecreasing. Hence
+\[
+ \left(\frac{2^{n-1}}{2r S(l)}\right)^2 Q(l)^n
+ \le V_k^n\le
+ \left(\frac{2^{n-1}}{2l S(r)}\right)^2 Q(r)^n .
+\]
+Comparing these bounds with the $n$th powers of the rounding
+endpoints uses only rational arithmetic. For $k=4$ one may use
+$V_4=3$ directly.
+
+\subsection{Approach to one half}
+
+\begin{theorem}\label{thm:endpoint}
+As $n\to\infty$ through odd integers,
+\[
+ n^3(1-4a_n^2)\longrightarrow\frac{32}{\pi^2},
+ \qquad n^3(1/2-a_n)\longrightarrow\frac8{\pi^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $u=1-4a_n^2$, $A_j=j c_j(u)$,
+$w_j=1/[j^2(j^2-4)]$, $W=\sum_{j<n}w_j$ and $q=1/[n(n^2-4)]$.
+Here and below indices are positive odd integers. Since
+$4w_j=1/(j^2-4)-1/j^2$, telescoping gives
+\[
+ 4W=-\frac14\left(\frac1{n-2}+\frac1n\right)
+        -\sum_{j<n}\frac1{j^2}.
+\]
+Thus $W\le-1/4$ and $W\to-\pi^2/32$ by removing the even terms
+from $\sum_{r\ge1}1/r^2=\pi^2/6$, where $r$ runs over all integers
+starting at one.
+
+For $j<n$, the term $\ell=n$ in \eqref{eq:jacrec} and
+the comparison with $u_1=0$, $u_2=u$ in Section~\ref{sec:even}
+give $u\le A_j\le A_1$. Isolating $j=n$ in \eqref{eq:scalar}
+gives $\sum_{j<n}A_jw_j=-q$. Only $w_1=-1/3$ is negative, so
+\[
+ uW-\frac{A_1-u}{3}\le -q\le A_1 W\le uW .
+\]
+In particular $A_1\le4q$. On the other hand, in the recurrence
+for $A_1$ the multipliers are at most one and $c_\ell\le A_1$
+for $\ell<n$, so $A_1\le u(1+mA_1)$. Combining the bounds gives
+\begin{equation}\label{eq:jacbound}
+ -W\le\frac{q}{u}\le -W+\frac{4m q}{3}.
+\end{equation}
+Now $n^3q\to1$ and $m q\to0$, so $q/u\to\pi^2/32$ and
+$n^3u\to32/\pi^2$. Hence $a_n\to1/2$. The identity
+$1/2-a_n=u/[2(1+2a_n)]$ proves the second limit and completes
+Theorem~\ref{thm:profile}.
+\end{proof}
 
 \section{The least coefficient cap for a given accuracy}\label{sec:budget}
 
@@ -1252,7 +1797,7 @@ $\varepsilon$ in \eqref{eq:gap}, normalized by $|c|^2$.
 Section~\ref{sec:accuracy} used a tolerance on the full relative error.
 
 \begin{corollary}\label{cor:budget}
-Take $F=G$ or $F=G^{\rm sym}$, $C=\binom d{k+1}V_k$ and $p=(k-1)/2$.
+Fix $c\ne0$ and $2\le k<d$. Take $F=G$ or $F=G^{\rm sym}$, $C=\binom d{k+1}V_k$ and $p=(k-1)/2$.
 For every $\varepsilon>0$ the least feasible cap
 $A_\varepsilon=\min\{A\ge0:F(A)\le\varepsilon\}$ exists.
 For $\varepsilon\le F(0)$ we have $F(A_\varepsilon)=\varepsilon$.
@@ -1299,44 +1844,53 @@ $\sqrt2$ & $2$ & $2^{3/2}$ & $4$ & $32$ & $1\,024$\\
 \end{tabular*}
 \end{table}
 
+\clearpage
 \section*{Conclusion}
 
-For $T_d(c)$ with $c\ne0$, the binomial tail gives the infimum of
-the squared relative error. For $1\le k<d$ a phase equation describes
-all nearest tensors in the closure. For $2\le k<d$, meeting the
-exact error threshold for $k$ products requires $k+1$ real products.
-Along any minimizing sequence of $k$ products with unit factors,
-every coefficient diverges in magnitude.
+For $T_d(c)$ with $c\ne0$, a binomial tail gives the infimum of
+the squared relative error. A phase equation describes the nearest
+tensors in the closure for $1\le k<d$. In the range $2\le k<d$,
+meeting that error threshold requires one extra real product.
+Keeping just $k$ products and approaching the threshold forces every
+coefficient to diverge in magnitude when the factors have unit norm.
 
-For the same range $2\le k<d$, the optimal nodes in
-\eqref{eq:nodes} determine the leading cost of a coefficient cap.
-If $|\lambda_j|\le A|c|$ for all $j$ and $\delta(Y)/G(A)\to1$ as
-$A\to\infty$, these nodes also determine the limits of
-$|\lambda_j|/(A|c|)$ after relabeling. This holds with independent
-factors in each slot. For odd $k$ the optimal nodes are scaled
-Chebyshev extrema.
+The factors may vary independently across slots, yet the rescaled
+coordinates in a limiting configuration share a single set of
+interpolation nodes. Controlling the deviation from a feasible
+tuple gives both minima the same leading term with a
+remainder of $O(A^{-4/(k-1)})$. For $k\ge3$ the interior terms
+of an asymptotically optimal sequence approach the full cap in
+relative size after relabeling. At the endpoints the limiting fraction
+is one half for the Chebyshev nodes and strictly smaller for the
+Jacobi nodes. As the even term count grows, the shortfall from
+one half is asymptotic to $8/(\pi^2(k-1)^3)$. This comparison of
+limiting fractions is separate from the error law and the cost
+of halving the excess, both of which hold with $d,k,c$ fixed.
 
 \smallhead{Formalization and assistance}
-The accompanying Lean development uses the coordinate definitions
-of \cite{sim}. It covers both main theorems, the homeomorphism
-with the torus, the Bombieri distance, the fixed-accuracy bound,
-the coefficient ratios and the least-cap limits.
-The repository identifier is
+The Lean development is available at
+\begin{center}
 \url{https://github.com/ixixi/flattening-border-rank}.
-In the accompanying source package, \texttt{FORMALIZATION.md}
-links statements, proofs, tables and figures to declarations, and
-\texttt{checks/Verify.lean} lists the checks. AI systems contributed
-to proofs, literature searches, formalization, writing, diagrams and
-typesetting. AI-generated comments and two supplied AI-generated
-notes proposed the error formula, the description of minimizers
-and the coefficient asymptotics, including the Chebyshev nodes.
-The proofs here incorporate and develop those proposals.
+\end{center}
+Use the source revision containing this paper for the matching
+statement index \texttt{FORMALIZATION.md} and checks in
+\texttt{checks/Verify.lean}. The development uses the coordinate definitions of
+\cite{sim} and covers the error, nearest tensors, Bombieri distance,
+coefficient bounds and limits, both node constructions, endpoint
+asymptotics and the numerical tables.
+
+AI systems contributed to proofs, literature searches, formalization,
+writing, diagrams and typesetting. AI-generated comments and three
+supplied AI-generated notes proposed the error and minimizers,
+the coefficient asymptotics with Chebyshev nodes, and the Jacobi
+construction with its endpoint asymptotic. The proofs here develop
+these proposals.
 
 \clearpage
 \begingroup
 \small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}\raggedright
+\setlength{\itemsep}{1.2pt}\setlength{\parsep}{0pt}\raggedright
 \bibitem{aku}
 A.~Agrachev, K.~Kozhasov and A.~Uschmajew,
 \emph{Chebyshev polynomials and best rank-one approximation ratio}.
@@ -1368,6 +1922,10 @@ LIPIcs \textbf{254}, 12:1--12:18}.
 V.~de Silva and L.-H.~Lim,
 \emph{Tensor rank and the ill-posedness of the best low-rank approximation problem}.
 \href{https://arxiv.org/abs/math/0607647v2}{arXiv:math/0607647v2} (2008).
+
+\bibitem{dlmf}
+\emph{NIST Digital Library of Mathematical Functions}.
+\href{https://dlmf.nist.gov/18.8#T1}{Table 18.8.1, Classical orthogonal polynomials, differential equations}.
 
 \bibitem{dot}
 J.~Draisma, G.~Ottaviani and A.~Tocino,
@@ -1416,7 +1974,9 @@ finite fields}.
 \bibitem{sim}
 Y.~Odagiri,
 \emph{Simultaneous approximation by tensors of bounded flattening rank}.
-\href{https://github.com/ixixi/simultaneous-flattening-approximation/tree/v1.1.0}{Preprint v1.1 and Lean development, tag v1.1.0} (2026).
+\href{https://github.com/ixixi/simultaneous-flattening-approximation/tree/v1.1.1}{Preprint v1.1.1} (2026).
+Lean dependency pinned to
+\href{https://github.com/ixixi/simultaneous-flattening-approximation/tree/v1.1.0}{tag v1.1.0}.
 
 \bibitem{ot}
 G.~Ottaviani and A.~Tocino,
@@ -1455,6 +2015,16 @@ A.~Seigal and B.~Sturmfels, \emph{Real rank two geometry}.
 A.~Stegeman and L.~De Lathauwer,
 \emph{Are diverging CP components always nearly proportional?}
 \href{https://arxiv.org/abs/1110.1988v1}{arXiv:1110.1988v1} (2011).
+
+\bibitem{torregrosa}
+J.~Torregrosa Jim\'enez, \emph{Optimal divergence in tensor approximation:
+a complete classification for matrix pencils}.
+\href{https://doi.org/10.5281/zenodo.24682377}{Zenodo 10.5281/zenodo.24682377} (2026).
+
+\bibitem{whv}
+H.~Wang, D.~Huybrechs and S.~Vandewalle,
+\emph{Explicit barycentric weights for polynomial interpolation in the roots or extrema of classical orthogonal polynomials}.
+\href{https://arxiv.org/abs/1202.0154v3}{arXiv:1202.0154v3} (2012).
 
 \bibitem{zhou}
 Y.~Zhou, R.~K.~W.~Wong and K.~He, \emph{CP degeneracy in tensor regression}.

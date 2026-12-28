@@ -87,13 +87,14 @@ theorem values_span (r s : ℕ) :
   rw [ha,zero_mul]
 
 /-- A common grid and one row of inverse evaluation for each low monomial. -/
-structure Grid (r s : ℕ) where
+structure Grid (r s : ℕ) (homogeneous : Bool := false) where
   U : Type
   [points : Fintype U]
-  card : Fintype.card U ≤ count r s
+  card : Fintype.card U ≤ count (if homogeneous then r - 1 else r) s
   ξ : U → Fin (r - 1) → ℝ
   A : Low r s → U → ℂ
-  exact_low : ∀ α β : Low r s, ∑ u, A α u * values (ξ u) β = if β = α then 1 else 0
+  exact_low : ∀ α β : Low r s, (homogeneous = true → α.val.degree = β.val.degree) →
+    ∑ u, A α u * values (ξ u) β = if β = α then 1 else 0
 
 attribute [instance] Grid.points
 
@@ -111,7 +112,7 @@ theorem grid_exists (r s : ℕ) : Nonempty (Grid r s) := by
     rw [hspan]
     exact Submodule.mem_top
   choose A hA using fun α => (Submodule.mem_span_range_iff_exists_fun ℂ).mp (he α)
-  refine ⟨⟨U, hcard, ξ, A, fun α β => ?_⟩⟩
+  refine ⟨⟨U, hcard, ξ, A, fun α β _ => ?_⟩⟩
   simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Function.comp_apply, Pi.single_apply]
     using congrFun (hA α) β
 

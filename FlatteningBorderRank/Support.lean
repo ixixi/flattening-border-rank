@@ -77,11 +77,14 @@ theorem factor_matrix [Field 𝕂] {I J : Type} [Fintype I] (A : Matrix I J 𝕂
   simpa only [Matrix.mul_apply, Matrix.of_apply, Submodule.coe_sum, Submodule.coe_smul_of_tower,
     Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm, col, Matrix.col_apply] using he
 
-theorem compress [RCLike 𝕂] {X : Arr 𝕂 m} (h : AllCuts r X) :
+/-- The local cap can be prescribed independently of the all-cut cap.
+Only the singleton flattenings need satisfy it. -/
+theorem compress_supports [RCLike 𝕂] {X : Arr 𝕂 m} (h : AllCuts r X)
+    (hs : ∀ i, (flat {i} X).rank ≤ s) :
     ∃ (n : Fin d → ℕ) (Y : Arr 𝕂 n) (A : (i : Fin d) → Matrix (Fin (m i)) (Fin (n i)) 𝕂),
-      (∀ i, n i ≤ r) ∧ AllCuts r Y ∧ mapAxes A Y = X := by
-  obtain ⟨L, hL, he⟩ := project_axes (X := X) (n := r) (fun _ => 0)
-    (fun i => ⟨X, h {i}, by simp [sqF]⟩) Finset.univ
+      (∀ i, n i ≤ s) ∧ AllCuts r Y ∧ mapAxes A Y = X := by
+  obtain ⟨L, hL, he⟩ := project_axes (X := X) (n := s) (fun _ => 0)
+    (fun i => ⟨X, hs i, by simp [sqF]⟩) Finset.univ
   have hfix : mapAxes L X = X := by
     rw [Finset.sum_const_zero, sqF] at he
     funext a
@@ -98,6 +101,11 @@ theorem compress [RCLike 𝕂] {X : Arr 𝕂 m} (h : AllCuts r X) :
     simp only [Finset.prod_mul_distrib, mul_assoc]
   rw [← hcomp, funext hUV]
   exact hfix
+
+theorem compress [RCLike 𝕂] {X : Arr 𝕂 m} (h : AllCuts r X) :
+    ∃ (n : Fin d → ℕ) (Y : Arr 𝕂 n) (A : (i : Fin d) → Matrix (Fin (m i)) (Fin (n i)) 𝕂),
+      (∀ i, n i ≤ r) ∧ AllCuts r Y ∧ mapAxes A Y = X :=
+  compress_supports h (fun i => h {i})
 
 theorem rank_one_of_allCuts [RCLike 𝕂] {X : Arr 𝕂 m} (hd : 0 < d)
     (h : AllCuts 1 X) : RankLE 1 X := by

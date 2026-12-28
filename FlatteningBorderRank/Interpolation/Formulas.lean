@@ -10,11 +10,11 @@ noncomputable section
 namespace FlatteningBorderRank
 open Filter Topology SimApprox Module
 
-variable {d r : ℕ} {m : Fin d → ℕ} {𝕂 : Type} [Field 𝕂]
+variable {d k r : ℕ} {m : Fin d → ℕ} {𝕂 : Type} [Field 𝕂]
 
 namespace SpectralData
 
-variable {B : Fin (r-1) → Ops r} (D : SpectralData B)
+variable {B : Fin (k-1) → Ops r} (D : SpectralData B)
 
 theorem total_eq : ∑ h, D.s h = r := by simpa using D.total
 
@@ -30,18 +30,18 @@ end SpectralData
 
 namespace Presentation
 
-variable (φ : 𝕂 →+* ℂ) {X : Arr 𝕂 m} (p : Presentation r X)
-  {s : ℕ} (g : Grid r s)
+variable (φ : 𝕂 →+* ℂ) {X : Arr 𝕂 m} (p : Presentation r X k)
+  {s : ℕ} (g : Grid k s true)
 
-def constantTerm (lam : Fin (r - 1) → ℂ) (i : Fin d) (b : Fin (m i)) :=
+def constantTerm (lam : Fin (k - 1) → ℂ) (i : Fin d) (b : Fin (m i)) :=
   φ (p.c0 i b) + ∑ j, φ (p.c i b j) * lam j
 
-def linearTerm (x : Fin (r - 1) → ℝ) (i : Fin d) (b : Fin (m i)) :=
+def linearTerm (x : Fin (k - 1) → ℝ) (i : Fin d) (b : Fin (m i)) :=
   ∑ j, φ (p.c i b j) * x j
 
 open Polynomial in
-theorem line_product (a : FullIdx m) (lam : Fin (r - 1) → ℂ) (u : g.U) :
-    line (r := r) (g.ξ u) (p.product φ lam a) =
+theorem line_product (a : FullIdx m) (lam : Fin (k - 1) → ℂ) (u : g.U) :
+    line (r := k) (g.ξ u) (p.product φ lam a) =
     ∏ i ∈ p.Kᶜ, (C (p.constantTerm φ lam i (a i)) +
       C (p.linearTerm φ (g.ξ u) i (a i)) * Polynomial.X) := by
   rw [product, map_prod]
@@ -50,8 +50,8 @@ theorem line_product (a : FullIdx m) (lam : Fin (r - 1) → ℂ) (u : g.U) :
     map_sum, MvPolynomial.aeval_X, smul_eq_C_mul, mul_one, map_mul, mul_add, mul_assoc,
     Finset.sum_add_distrib, Finset.sum_mul, add_assoc]
 
-variable {Y : Arr ℂ m} (q : Presentation r Y)
-  (E : SpectralData (q.generators (RingHom.id ℂ))) (gr : ∀ i, Grid r (E.s i))
+variable {Y : Arr ℂ m} (q : Presentation r Y k)
+  (E : SpectralData (q.generators (RingHom.id ℂ))) (gr : ∀ i, Grid k (E.s i))
 
 def approx (t : ℂ) (a : FullIdx m) : ℂ :=
   ∑ j : Σ i, (gr i).U, (q.jet (RingHom.id ℂ) E (fun i => a i.val) j.1).weight (gr j.1) t j.2 *

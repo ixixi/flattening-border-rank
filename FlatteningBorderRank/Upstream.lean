@@ -144,7 +144,7 @@ theorem presentation (hX : AllCuts r X) (hr : 2 ≤ r) (hm : ∀ i, m i ≤ r) :
     unfold K
     omega
   obtain ⟨ℓ, hℓ⟩ := p.separate_readout hX hr' he K rfl
-  refine ⟨⟨hr, K, hK, hk, hm, B, hB, c0, c, ℓ, fun a => ?_⟩⟩
+  refine ⟨⟨hr, hr, K, hK, hk, hm, B, hB, c0, c, ℓ, fun a => ?_⟩⟩
   rw [hℓ a]
   apply congrArg (ℓ _)
   have hsub : Kᶜ ⊆ p.G \ E := by

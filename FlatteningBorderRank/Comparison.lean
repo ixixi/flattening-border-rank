@@ -1,7 +1,7 @@
 module
 
 public import FlatteningBorderRank.Alternating
-public import FlatteningBorderRank.Binary
+public import FlatteningBorderRank.Refinement
 
 /-! # Comparison with earlier bounds and the three-factor obstructions -/
 
@@ -30,6 +30,35 @@ theorem comparison_values :
     (K 2, K 3, K 4, K 5) = (4, 486, 81920, 136718750) ∧
     (binaryK 2, binaryK 3, binaryK 4, binaryK 5) = (4, 48, 640, 8960) :=
   ⟨by decide, bound_values.1, bound_values.2.1⟩
+
+/-- The precise improvement over the earlier general bound. -/
+theorem sharpK_improvement (r : ℕ) : r ^ ((r-1)/2) * sharpK r = K r := by
+  unfold sharpK localK K
+  rw [← Nat.mul_assoc, ← pow_add,
+    show (r-1)/2 + (2 * (r-1) - 1) = 2 * (r-1) + (r-1)/2 - 1 by omega]
+
+theorem sharpK_comparison {r : ℕ} (hr : 2 ≤ r) :
+    r ^ (r+1) * sharpK r ≤ calaBound r := by
+  have h := K_comparison hr
+  rw [← sharpK_improvement, ← Nat.mul_assoc, ← pow_add,
+    Nat.sub_add_cancel (by omega)] at h
+  exact h
+
+/-- For r ≥ 3 the remaining general bound already dominates r^r. -/
+theorem sharpK_growth {r : ℕ} (hr : 3 ≤ r) : r ^ r ≤ sharpK r := by
+  unfold sharpK localK
+  exact (Nat.pow_le_pow_right (by omega : 0 < r)
+    (by omega : r ≤ 2 * (r-1) - 1)).trans (Nat.le_mul_of_pos_right _ (Nat.choose_pos (by omega)))
+
+theorem sharpK_values :
+    (sharpK 2, sharpK 3, sharpK 4, sharpK 5) = (4, 162, 20480, 5468750) ∧
+    (localK 2 2, localK 2 3, localK 2 4, localK 2 5) = (4, 48, 640, 8960) ∧
+    (K 2, K 3, K 4, K 5) = (4, 486, 81920, 136718750) :=
+  ⟨by decide, bound_values.2.1, bound_values.1⟩
+
+theorem improvement_values :
+    K 2 = 1 * sharpK 2 ∧ K 3 = 3 * sharpK 3 ∧ K 4 = 4 * sharpK 4 ∧
+    K 5 = 25 * sharpK 5 ∧ K 10 = 10000 * sharpK 10 := by decide
 
 namespace Cube
 

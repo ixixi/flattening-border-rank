@@ -1,6 +1,6 @@
 module
 
-public import FlatteningBorderRank.Interpolation.Count
+public import FlatteningBorderRank.Interpolation.Directions
 
 /-! # Combining real or complex components at the total budget -/
 
@@ -23,15 +23,15 @@ theorem RankLE.add {X Y : Arr 𝕂 m} (h : RankLE r X) (h' : RankLE s Y) : RankL
 
 /-- Sum over an involution, charging either one fixed point or one entire pair.
 Taking the identity involution gives the complex case. -/
-theorem rank_orbits {ι : Type} [Fintype ι] (s : ι → ℕ) (total : ∑ i, s i = r)
+theorem rank_orbits {k : ℕ} (hk : 2 ≤ k) {ι : Type} [Fintype ι] (s : ι → ℕ) (total : ∑ i, s i = r)
     (Y : ι → Arr 𝕂 m) (τ : ι → ι) (ht : Function.Involutive τ) (c : ℕ)
-    (fixed : ∀ i, τ i = i → RankLE (c * budget r (s i)) (Y i))
+    (fixed : ∀ i, τ i = i → RankLE (c * budget k (s i)) (Y i))
     (paired : ∀ i, τ i ≠ i → s i + s (τ i) ≤ r →
-      RankLE (c * budget r (s i + s (τ i))) (Y i + Y (τ i))) :
-    RankLE (c * budget r r) (∑ i, Y i) := by
+      RankLE (c * budget k (s i + s (τ i))) (Y i + Y (τ i))) :
+    RankLE (c * budget k r) (∑ i, Y i) := by
   classical
   have aux (S : Finset ι) (hs : ∀ i ∈ S, τ i ∈ S) :
-      RankLE (c * budget r (∑ i ∈ S, s i)) (∑ i ∈ S, Y i) := by
+      RankLE (c * budget k (∑ i ∈ S, s i)) (∑ i ∈ S, Y i) := by
     induction S using Finset.strongInductionOn with
     | _ S ih =>
       rcases S.eq_empty_or_nonempty with rfl | ⟨i, hi⟩
@@ -47,7 +47,7 @@ theorem rank_orbits {ι : Type} [Fintype ι] (s : ι → ℕ) (total : ∑ i, s 
         rw [← Finset.sum_erase_add _ _ hi, ← Finset.sum_erase_add _ Y hi]
         refine (hrest.add (fixed i h)).mono ?_
         rw [← Nat.mul_add]
-        exact Nat.mul_le_mul_left _ (budget_add hle)
+        exact Nat.mul_le_mul_left _ (budget_superadd hk _ _)
       · have ht' := Finset.mem_erase.mpr ⟨h, hs _ hi⟩
         have hrest := ih ((S.erase i).erase (τ i))
           ((Finset.erase_ssubset ht').trans (Finset.erase_ssubset hi)) (by
@@ -64,7 +64,7 @@ theorem rank_orbits {ι : Type} [Fintype ι] (s : ι → ℕ) (total : ∑ i, s 
         rw [part s, part Y]
         refine (hrest.add (paired i h (by omega))).mono ?_
         rw [← Nat.mul_add]
-        exact Nat.mul_le_mul_left _ (budget_add hle)
+        exact Nat.mul_le_mul_left _ (budget_superadd hk _ _)
   simpa only [total] using aux Finset.univ (fun _ _ => Finset.mem_univ _)
 
 end FlatteningBorderRank

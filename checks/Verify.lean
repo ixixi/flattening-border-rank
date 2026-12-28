@@ -65,6 +65,35 @@ import all FlatteningBorderRank.Algebra.GapLimit
 import all FlatteningBorderRank.Algebra.GapBudget
 import all FlatteningBorderRank.Algebra.GapRatios
 import all FlatteningBorderRank.Algebra.GapValues
+import all FlatteningBorderRank.Interpolation.Directions
+import all FlatteningBorderRank.SiteSplit
+import all FlatteningBorderRank.Refinement
+import all FlatteningBorderRank.Algebra.JacobiBasic
+import all FlatteningBorderRank.Algebra.GapExtrema
+import all FlatteningBorderRank.Algebra.JacobiDefs
+import all FlatteningBorderRank.Algebra.GapBalance
+import all FlatteningBorderRank.Algebra.JacobiCoefficients
+import all FlatteningBorderRank.Algebra.JacobiOperator
+import all FlatteningBorderRank.Algebra.GapJacobi
+import all FlatteningBorderRank.Algebra.JacobiExpansion
+import all FlatteningBorderRank.Algebra.JacobiPrimitive
+import all FlatteningBorderRank.Algebra.JacobiOrder
+import all FlatteningBorderRank.Algebra.JacobiStructure
+import all FlatteningBorderRank.Algebra.GapEvenExamples
+import all FlatteningBorderRank.Algebra.JacobiIntegral
+import all FlatteningBorderRank.Algebra.JacobiBalance
+import all FlatteningBorderRank.Algebra.JacobiEstimate
+import all FlatteningBorderRank.Algebra.JacobiLimit
+import all FlatteningBorderRank.Algebra.GapEven
+import all FlatteningBorderRank.Algebra.GapEvenTable
+import all FlatteningBorderRank.Algebra.GapEvenValues
+import all FlatteningBorderRank.Algebra.GapRate
+import all FlatteningBorderRank.Algebra.GapCongruence
+import all FlatteningBorderRank.Algebra.GapStability
+import all FlatteningBorderRank.Algebra.GapFeasible
+import all FlatteningBorderRank.Algebra.GapResidual
+import all FlatteningBorderRank.Algebra.GapEstimateRate
+import all FlatteningBorderRank.Algebra.GapTwoSided
 import all SimApprox.Basic
 import all SimApprox.Hilbert
 import all SimApprox.Obstruction
@@ -117,6 +146,10 @@ audit SimApprox.rankSet_closed
 audit SimApprox.jointError_attained
 audit SimApprox.jointError_sq_le
 audit SimApprox.mapAxes
+audit SimApprox.blockMap
+audit SimApprox.mapAxes_one
+audit SimApprox.mapAxes_mul
+audit SimApprox.rank_singleton_blockMap
 audit SimApprox.flat_mapAxes
 audit SimApprox.rank_flat_mapAxes
 audit SimApprox.AllCuts.mapAxes
@@ -997,6 +1030,387 @@ audit RealExample.gap_weight_ratios_odd
 
 -- FlatteningBorderRank.Algebra.GapValues
 audit RealExample.gap_halving_values
+
+-- FlatteningBorderRank.Support
+audit compress_supports
+
+-- FlatteningBorderRank.Interpolation.Ordinary
+audit Presentation.ordinaryComplexAt
+audit Presentation.ordinaryRealAt
+
+-- FlatteningBorderRank.Approximation
+audit SharpApproximationClaim
+audit sharp_simultaneous_product_bounds
+audit support_projection
+audit project_approximant
+audit SupportedApproximationClaim
+audit supported_simultaneous_product_bounds
+
+-- FlatteningBorderRank.Comparison
+audit sharpK_improvement
+audit sharpK_comparison
+audit sharpK_growth
+audit sharpK_values
+audit improvement_values
+
+-- FlatteningBorderRank.Interpolation.Directions
+audit directions_exist_normalized
+audit directions_exist
+audit count_symm
+audit count_variable_double
+audit count_mono_right
+audit budget_succ
+audit direction_le_count
+audit budget_superadd
+audit budget_sum_le
+audit count_convex
+audit count_opposite
+audit direction_pair_cost
+
+-- FlatteningBorderRank.SiteSplit
+audit BorderRankLE.add
+audit SiteSystem
+audit SiteSystem.value
+audit SiteSystem.separating_form
+audit SiteSystem.changeSite
+audit SiteSystem.change_value
+audit SiteSystem.split
+audit SiteSystem.scalar_rank
+audit SiteSystem.commuting
+audit SiteSystem.eliminate
+audit SiteSystem.ordinaryAt
+audit SiteSystem.ordinaryRealAt
+audit SiteSystem.ordinaryComplexAt
+audit SiteSystem.borderAt
+audit SiteSystem.ordinary
+audit SiteSystem.border
+audit Pivot.siteSystem
+
+-- FlatteningBorderRank.Refinement
+audit localK
+audit sharpK
+audit localK_one
+audit sharpK_one
+audit localK_mono
+audit localK_mono_left
+audit localK_pos
+audit localK_exponential
+audit localK_binary
+audit localK_le_sharpK
+audit binaryK_le_sharpK
+audit singleton_le_dim
+audit singleton_complexify
+audit sharp_reduction
+audit localK_cost
+audit local_ordinary_bound
+audit local_ordinary
+audit local_complex
+audit local_real
+audit sharp_complex
+audit sharp_real
+audit orderK
+audit orderK_mono_sites
+audit orderK_cost
+audit orderK_pos
+audit orderK_le
+audit orderK_lt
+audit orderK_large
+audit order_complex
+audit order_real
+audit support_rank
+
+-- FlatteningBorderRank.Algebra.JacobiBasic
+audit RealExample.jacCoeff
+audit RealExample.jacP
+audit RealExample.jacF
+audit RealExample.jacH
+audit RealExample.jacP_coeff
+audit RealExample.jacP_natDegree
+audit RealExample.jacP_monic
+audit RealExample.jacF_natDegree
+audit RealExample.jacF_monic
+audit RealExample.jacH_monic
+audit RealExample.jacH_natDegree
+audit RealExample.jacD_coeff
+audit RealExample.jacP_deriv
+audit RealExample.jacW
+audit RealExample.jacF_deriv
+
+-- FlatteningBorderRank.Algebra.GapExtrema
+audit RealExample.primitive_extremum
+audit RealExample.primitive_separator
+audit RealExample.primitive_alternation
+audit RealExample.monic_eq_nodal
+audit RealExample.nodeDen_sign
+
+-- FlatteningBorderRank.Algebra.JacobiDefs
+audit RealExample.jacFreq
+audit RealExample.jacRatio
+audit RealExample.jacC
+audit RealExample.jacFreq_pos
+audit RealExample.jacFreq_strict
+audit RealExample.jacC_top
+audit RealExample.jacParam
+audit RealExample.jacU
+audit RealExample.jacT
+audit RealExample.jacPrimitive
+audit RealExample.jacI
+audit RealExample.jacA
+
+-- FlatteningBorderRank.Algebra.GapBalance
+audit RealExample.nodal_coeff_pair
+audit RealExample.nodal_coeff_first
+audit RealExample.nodal_coeff_second
+audit RealExample.nodal_center_of_even
+audit RealExample.balanceB
+audit RealExample.balanceB_degree
+audit RealExample.balanceB_deriv
+audit RealExample.balanceMu
+audit RealExample.balanceMu_pos
+audit RealExample.balanceMu_slope
+audit RealExample.balance_optimal
+
+-- FlatteningBorderRank.Algebra.JacobiCoefficients
+audit RealExample.jacFreq_sq_strict
+audit RealExample.jacRatio_pos
+audit RealExample.jacRatio_top
+audit RealExample.jacRatio_le_one
+audit RealExample.jacRatio_anti
+audit RealExample.jacC_rec
+audit RealExample.jacC_zero
+audit RealExample.jacC_nonneg
+audit RealExample.jacC_continuous
+audit RealExample.jacC_diff_rec
+audit RealExample.jacC_mul_mono
+audit RealExample.jacC_lt
+audit RealExample.jacC_diff_anti
+audit RealExample.jacC_diff_strict
+audit RealExample.jacC_anti
+
+-- FlatteningBorderRank.Algebra.JacobiOperator
+audit RealExample.jacOp
+audit RealExample.jacOp_F
+audit RealExample.jacOp_sub
+audit RealExample.jacOp_C_mul
+audit RealExample.jacOp_sum
+audit RealExample.jacPD_coeff
+audit RealExample.jacOp_unique
+audit RealExample.jacU_deriv
+audit RealExample.jacT_deriv
+audit RealExample.jacU_eqn
+audit RealExample.jacOp_U
+audit RealExample.jacT_partial
+audit RealExample.jacU_deriv_sum
+
+-- FlatteningBorderRank.Algebra.GapJacobi
+audit RealExample.jacF_subcoeff
+audit RealExample.jacH_moment
+audit RealExample.jacH_inner
+audit RealExample.jacH_endpoint
+audit RealExample.jacScale
+audit RealExample.jacScale_pos
+audit RealExample.jacScale_pow
+audit RealExample.jacNodes_abs_den
+
+-- FlatteningBorderRank.Algebra.JacobiExpansion
+audit RealExample.jacC_residual
+audit RealExample.jacTriangle_sum
+audit RealExample.jacOp_expansion
+audit RealExample.jacU_natDegree
+audit RealExample.jacU_leadingCoeff
+audit RealExample.jacF_expand
+audit RealExample.jacF_eval
+audit RealExample.jacF_even
+audit RealExample.jacF_one
+
+-- FlatteningBorderRank.Algebra.JacobiPrimitive
+audit RealExample.jacFreq_sq_gt
+audit RealExample.jacFreq_sq_ne
+audit RealExample.jacPrimitive_deriv
+audit RealExample.jacPrimitive_one
+audit RealExample.jacPrimitive_neg_one
+audit RealExample.jacI_one
+audit RealExample.jacI_scalar
+audit RealExample.jacI_half_poly
+audit RealExample.jacIntegralScale
+audit RealExample.jacIntegralScale_pos
+audit RealExample.jacI_half_neg_one
+audit RealExample.jacI_half_neg_one_pos
+audit RealExample.jacI_half
+audit RealExample.chebX_inner_strict
+audit RealExample.jacI_half_sign
+
+-- FlatteningBorderRank.Algebra.JacobiOrder
+audit RealExample.jacParam_nonneg
+audit RealExample.jacParam_strict
+audit RealExample.jacF_one_pos
+audit RealExample.jacU_partial
+audit RealExample.jacU_partial_nonneg
+audit RealExample.jacU_weighted_pos
+audit RealExample.jacF_antitone
+audit RealExample.jacH_strict
+audit RealExample.jacH_mono
+
+-- FlatteningBorderRank.Algebra.JacobiStructure
+audit RealExample.jacP_unique
+audit RealExample.jacP_reflect
+audit RealExample.jacCoeff_poly
+audit RealExample.jacC_poly
+audit RealExample.jacF_half
+audit RealExample.jacC_pos
+audit RealExample.jacC_next
+
+-- FlatteningBorderRank.Algebra.GapEvenExamples
+audit RealExample.V_le_cheb
+audit RealExample.optNodes_weight_two
+audit RealExample.jacI_four
+audit RealExample.jacI_six
+audit RealExample.jacI_four_zero
+audit RealExample.jacI_six_zero
+
+-- FlatteningBorderRank.Algebra.JacobiIntegral
+audit RealExample.jacI_deriv
+audit RealExample.jacI_interval
+audit RealExample.jacI_integral
+audit RealExample.jacI_continuous
+audit RealExample.jacI_zero_neg
+audit RealExample.jacI_strict
+audit RealExample.jacI_bounds
+
+-- FlatteningBorderRank.Algebra.JacobiBalance
+audit RealExample.jacA_spec
+audit RealExample.jacA_mem
+audit RealExample.jacI_neg_one
+audit RealExample.jacA_param_pos
+audit RealExample.jacF_pos
+audit RealExample.jacA_unique
+audit RealExample.jacA_balance
+audit RealExample.jacA_scalar
+audit RealExample.jacScalar_strict
+audit RealExample.jacI_sign
+
+-- FlatteningBorderRank.Algebra.JacobiEstimate
+audit RealExample.jacWeight
+audit RealExample.jacWeightSum
+audit RealExample.jacTail
+audit RealExample.jacTerm
+audit RealExample.jacWeight_zero
+audit RealExample.jacWeight_pos
+audit RealExample.jacTail_pos
+audit RealExample.jacWeight_partial
+audit RealExample.jacWeight_telescoping
+audit RealExample.jacWeightSum_eq
+audit RealExample.jacWeightSum_le
+audit RealExample.jacTerm_sum
+audit RealExample.jacTerm_lower
+audit RealExample.jacTerm_upper
+audit RealExample.jacTerm_weighted_upper
+audit RealExample.jacTerm_bound
+audit RealExample.jacTerm_first
+audit RealExample.jacTail_squeeze
+
+-- FlatteningBorderRank.Algebra.JacobiLimit
+audit RealExample.jacFreq_tendsto
+audit RealExample.jacOdd_sum
+audit RealExample.jacOdd_limit
+audit RealExample.jacWeightSum_limit
+audit RealExample.jacTail_limit
+audit RealExample.jacTail_error_limit
+audit RealExample.jacTail_ratio_limit
+audit RealExample.jacParam_asymptotic
+audit RealExample.jacParam_limit
+audit RealExample.jacA_limit
+audit RealExample.jacA_asymptotic
+
+-- FlatteningBorderRank.Algebra.GapEven
+audit RealExample.jacH_alternation
+audit RealExample.optNodes_even
+audit RealExample.V_even
+audit RealExample.jacScale_pow_scalar
+audit RealExample.optNodes_weight_even
+audit RealExample.V_eq_cheb_iff
+audit RealExample.V_lt_cheb
+audit RealExample.jacA_four
+audit RealExample.jacScale_four
+audit RealExample.jacA_six
+audit RealExample.gap_weight_ratios_even
+
+-- FlatteningBorderRank.Algebra.GapEvenTable
+audit RealExample.jacA_bracket
+audit RealExample.jacA_bracket_four
+audit RealExample.jacA_bracket_six
+audit RealExample.jacA_bracket_eight
+audit RealExample.jacA_bracket_ten
+audit RealExample.jacA_bracket_twenty
+audit RealExample.jacRounded
+audit RealExample.jacA_values
+
+-- FlatteningBorderRank.Algebra.GapEvenValues
+audit RealExample.jacMass
+audit RealExample.jacMass_pos
+audit RealExample.jacMass_anti
+audit RealExample.jacMoment
+audit RealExample.jacMoment_mono
+audit RealExample.jacValueTest
+audit RealExample.jacValueTest_mono
+audit RealExample.jacV_round
+audit RealExample.V_four_rounded
+audit RealExample.V_six_rounded
+audit RealExample.V_eight_rounded
+audit RealExample.V_ten_rounded
+audit RealExample.V_twenty_rounded
+
+-- FlatteningBorderRank.Algebra.GapRate
+audit RealExample.sampleValue_fourth
+audit RealExample.samplePower_fourth
+audit RealExample.samplePower_limit_of_ratio
+audit RealExample.samplePower_limit_path
+audit RealExample.scaledWeight_cap_quadratic
+audit RealExample.gap_upper_rate
+
+-- FlatteningBorderRank.Algebra.GapCongruence
+audit RealExample.GapCongr
+audit RealExample.GapCongr.refl
+audit RealExample.GapCongr.const
+audit RealExample.GapCongr.small
+audit RealExample.GapCongr.bound
+audit RealExample.GapCongr.congr
+audit RealExample.GapCongr.symm
+audit RealExample.GapCongr.trans
+audit RealExample.GapCongr.add
+audit RealExample.GapCongr.sub
+audit RealExample.GapCongr.mul
+audit RealExample.GapCongr.cancel
+audit RealExample.GapCongr.sum
+audit RealExample.GapCongr.prod
+
+-- FlatteningBorderRank.Algebra.GapStability
+audit RealExample.MomentCongr
+audit RealExample.MomentCongr.shift
+audit RealExample.MomentCongr.isolate
+audit RealExample.MomentCongr.difference
+audit RealExample.MomentCongr.centered
+
+-- FlatteningBorderRank.Algebra.GapFeasible
+audit RealExample.MomentCongr.denominator
+audit RealExample.MomentCongr.feasible
+
+-- FlatteningBorderRank.Algebra.GapResidual
+audit RealExample.gapResidual
+audit RealExample.gapResidual_sq
+audit RealExample.GapConvergence.weight_bound
+audit RealExample.GapConvergence.row_sum
+audit RealExample.GapConvergence.low_layers
+
+-- FlatteningBorderRank.Algebra.GapEstimateRate
+audit RealExample.GapConvergence.higher_phase
+audit RealExample.GapConvergence.compare_estimate
+audit RealExample.GapConvergence.fourth_order
+
+-- FlatteningBorderRank.Algebra.GapTwoSided
+audit RealExample.gap_lower_rate
+audit RealExample.gap_two_sided_rate
+audit RealExample.gap_scaled_rate
 
 -- Output for comparing the audit list with the compiled source declarations.
 -- Recover source locations from the elaborated modules. Structure

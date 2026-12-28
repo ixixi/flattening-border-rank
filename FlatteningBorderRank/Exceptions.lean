@@ -113,13 +113,13 @@ private theorem commute_span {S : Set Mat} (hc : ∀ x ∈ S, ∀ y ∈ S, Commu
 
 /-- Remove one scalar direction, then choose a basis of the residual span.
 Zero padding allows the same number of generators in every format. -/
-theorem affine_generators (hr : 0 < r) (L : Finset (Fin d))
+theorem affine_generators {t : ℕ} (hr : 0 < r) (L : Finset (Fin d))
     (M : (i : Fin d) → Fin (m i) → Mat)
     (hc : ∀ i ∈ L, ∀ j ∈ L, ∀ a b, Commute (M i a) (M j b))
-    (W : Submodule 𝕂 Mat) (hw : Module.finrank 𝕂 W ≤ r) (h1 : (1 : Mat) ∈ W)
+    (W : Submodule 𝕂 Mat) (hw : Module.finrank 𝕂 W ≤ t) (h1 : (1 : Mat) ∈ W)
     (hm : ∀ i ∈ L, ∀ a, M i a ∈ W) :
-    ∃ (B : Fin (r - 1) → Mat) (c0 : ∀ i, Fin (m i) → 𝕂)
-      (c : ∀ i, Fin (m i) → Fin (r - 1) → 𝕂), (∀ i j, Commute (B i) (B j)) ∧
+    ∃ (B : Fin (t - 1) → Mat) (c0 : ∀ i, Fin (m i) → 𝕂)
+      (c : ∀ i, Fin (m i) → Fin (t - 1) → 𝕂), (∀ i j, Commute (B i) (B j)) ∧
       ∀ i ∈ L, ∀ a, M i a = c0 i a • (1 : Mat) + ∑ j, c i a j • B j := by
   classical
   let k : Fin r := ⟨0, hr⟩
@@ -139,7 +139,7 @@ theorem affine_generators (hr : 0 < r) (L : Finset (Fin d))
     | zero => rfl
     | add _ _ _ _ hu hv => simp [hu, hv]
     | smul _ _ _ hu => simp [hu]
-  have hsmall : Module.finrank 𝕂 V ≤ r - 1 := by
+  have hsmall : Module.finrank 𝕂 V ≤ t - 1 := by
     have hlt : V < W := lt_of_le_of_ne hsub (fun e => by
       have hz := hdiag 1 (e.symm ▸ h1)
       simp at hz)
@@ -150,7 +150,7 @@ theorem affine_generators (hr : 0 < r) (L : Finset (Fin d))
     exact ((hc i hi j hj a b).sub_left ((Commute.one_left _).smul_left _)).sub_right
       ((Commute.one_right _).smul_right _)
   let b := Module.finBasis 𝕂 V
-  let B := fun j : Fin (r - 1) =>
+  let B := fun j : Fin (t - 1) =>
     if h : j.val < Module.finrank 𝕂 V then (b ⟨j.val, h⟩).val else (0 : Mat)
   have hb (j) : B j ∈ V := by
     unfold B
@@ -170,7 +170,7 @@ theorem affine_generators (hr : 0 < r) (L : Finset (Fin d))
     apply Submodule.subset_span
     exact ⟨i.castLE hsmall, by simp [B]⟩
   have hrepr (i) (a : Fin (m i)) :
-      ∃ c : Fin (r - 1) → 𝕂, i ∈ L → M i a = c0 i a • (1 : Mat) + ∑ j, c j • B j := by
+      ∃ c : Fin (t - 1) → 𝕂, i ∈ L → M i a = c0 i a • (1 : Mat) + ∑ j, c j • B j := by
     by_cases hi : i ∈ L
     · have hz : N i a ∈ V := Submodule.subset_span (show N i a ∈ S from ⟨i, hi, a, rfl⟩)
       obtain ⟨c, he⟩ := (Submodule.mem_span_range_iff_exists_fun 𝕂).mp (hgen hz)

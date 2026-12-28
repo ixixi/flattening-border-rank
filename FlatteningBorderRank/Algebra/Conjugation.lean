@@ -9,15 +9,15 @@ noncomputable section
 namespace FlatteningBorderRank
 open ComplexConjugate Module SimApprox
 
-variable {d r s : ℕ} {m : Fin d → ℕ}
+variable {d k r s : ℕ} {m : Fin d → ℕ}
 
-private theorem conj_smul_poly (z : ℂ) (p : Multi r) :
+private theorem conj_smul_poly (z : ℂ) (p : Multi k) :
     MvPolynomial.map (starRingEnd ℂ) (z • p) = conj z • MvPolynomial.map (starRingEnd ℂ) p := by
   simp only [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C]
 
 /-- Combining one jet with the conjugate of another preserves its cutoff.
 This does not require any chosen projections to respect conjugation. -/
-def Jet.pair (w v : Jet r s) : Jet r s where
+def Jet.pair (w v : Jet k s) : Jet k s where
   L := {
     toFun := fun p => w.L p + conj (v.L (MvPolynomial.map (starRingEnd ℂ) p))
     map_add' := by intros; simp [add_add_add_comm]
@@ -32,10 +32,10 @@ def Jet.pair (w v : Jet r s) : Jet r s where
     simp
 
 namespace Presentation
-variable {X : Arr ℝ m} (p : Presentation r X)
+variable {X : Arr ℝ m} (p : Presentation r X k)
 local notation "ρ" => Complex.ofRealHom
 
-theorem conj_product (lam : Fin (r-1) → ℂ) (a : FullIdx m) :
+theorem conj_product (lam : Fin (k-1) → ℂ) (a : FullIdx m) :
     MvPolynomial.map (starRingEnd ℂ) (p.product ρ lam a) =
       p.product ρ (fun i => conj (lam i)) a := by
   simp only [product, affine, map_prod, map_add, map_sum, conj_smul_poly, map_one, MvPolynomial.map_X]
@@ -67,10 +67,10 @@ private theorem conj_eigenspace (B : Square r ℝ) (μ : ℂ) (v : Fin r → ℂ
   funext i
   simp
 
-def joint (lam : Fin (r-1) → ℂ) : Submodule ℂ (Fin r → ℂ) :=
+def joint (lam : Fin (k-1) → ℂ) : Submodule ℂ (Fin r → ℂ) :=
   ⨅ i, (p.generators ρ i).maxGenEigenspace (lam i)
 
-private theorem conj_dimension_le (lam : Fin (r-1) → ℂ) :
+private theorem conj_dimension_le (lam : Fin (k-1) → ℂ) :
     finrank ℂ (p.joint lam) ≤ finrank ℂ (p.joint (fun i => conj (lam i))) := by
   let A := p.joint lam
   let B := p.joint (fun i => conj (lam i))
@@ -87,7 +87,7 @@ private theorem conj_dimension_le (lam : Fin (r-1) → ℂ) :
     (starRingEnd ℂ) f (starRingEnd ℂ).injective hf (by intro z v; ext; simp [f])
   simpa using hi.fintype_card_le_finrank
 
-theorem conj_dimension (lam : Fin (r-1) → ℂ) :
+theorem conj_dimension (lam : Fin (k-1) → ℂ) :
     finrank ℂ (p.joint lam) = finrank ℂ (p.joint (fun i => conj (lam i))) := by
   have h := p.conj_dimension_le (fun i => conj (lam i))
   rw [show (fun i => conj (conj (lam i))) = lam from funext fun i => starRingEnd_self_apply (lam i)] at h

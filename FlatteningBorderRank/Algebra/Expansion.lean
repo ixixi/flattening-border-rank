@@ -9,7 +9,7 @@ noncomputable section
 namespace FlatteningBorderRank
 open SimApprox Module
 
-variable {r d : ℕ} {m : Fin d → ℕ} {𝕂 : Type} [Field 𝕂]
+variable {r d k : ℕ} {m : Fin d → ℕ} {𝕂 : Type} [Field 𝕂]
 
 abbrev Square (r : ℕ) (𝕂 : Type) := Matrix (Fin r) (Fin r) 𝕂
 abbrev Ops (r : ℕ) := End ℂ (Fin r → ℂ)
@@ -43,17 +43,17 @@ theorem action_smul (a : 𝕂) (A : Square r 𝕂) :
   rw [h, map_smul]
 
 namespace Presentation
-variable {X : Arr 𝕂 m} (p : Presentation r X)
+variable {X : Arr 𝕂 m} (p : Presentation r X k)
 
-def generators (j : Fin (r - 1)) := action φ (p.B j)
+def generators (j : Fin (k - 1)) := action φ (p.B j)
 
 theorem spectral : Nonempty (SpectralData (p.generators φ)) :=
   spectralData _ (fun i j => (p.hB i j).map (action φ))
 
-def affine (lam : Fin (r - 1) → ℂ) (i : Fin d) (b : Fin (m i)) : Multi r :=
+def affine (lam : Fin (k - 1) → ℂ) (i : Fin d) (b : Fin (m i)) : Multi k :=
   φ (p.c0 i b) • 1 + ∑ j, φ (p.c i b j) • (lam j • 1 + MvPolynomial.X j)
 
-def product (lam : Fin (r - 1) → ℂ) (a : FullIdx m) : Multi r :=
+def product (lam : Fin (k - 1) → ℂ) (a : FullIdx m) : Multi k :=
   ∏ i ∈ p.Kᶜ, p.affine φ lam i (a i)
 
 variable (D : SpectralData (p.generators φ))
@@ -84,7 +84,7 @@ theorem functional_action (x : Coord m p.K) (A : Square r 𝕂) :
     (Matrix.toLinAlgEquiv'.symm (Matrix.toLinAlgEquiv' (φ.mapMatrix A))) = _
   rw [AlgEquiv.symm_apply_apply, extendFunctional_apply]
 
-def jet (x : Coord m p.K) (h : D.I) : Jet r (D.s h) where
+def jet (x : Coord m p.K) (h : D.I) : Jet k (D.s h) where
   L := p.functional φ x ∘ₗ LinearMap.mulRight ℂ (D.P h) ∘ₗ (D.F h).toLinearMap
   vanish α hα := by
     change p.functional φ x (D.F h (MvPolynomial.monomial α 1) * D.P h) = _

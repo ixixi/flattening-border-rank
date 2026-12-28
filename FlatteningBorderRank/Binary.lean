@@ -93,7 +93,7 @@ theorem binary_presentation (hX : AllCuts r X) (hr : 2 ≤ r) (hm : ∀ i, m i �
     unfold S
     omega
   obtain ⟨ℓ, hℓ⟩ := p.separate_readout hX hr' (Finset.empty_subset _) S (by simp [S])
-  refine ⟨⟨hr, S, hS, by omega, fun i => (hm i).trans hr, B, hB, c0, c, ℓ, fun a => ?_⟩, hs⟩
+  refine ⟨⟨hr, hr, S, hS, by omega, fun i => (hm i).trans hr, B, hB, c0, c, ℓ, fun a => ?_⟩, hs⟩
   rw [hℓ a]
   apply congrArg (ℓ _)
   exact p.F_product hX a (show Sᶜ ⊆ p.G from le_rfl) _ (fun i hi => hM i hi (a i)) _

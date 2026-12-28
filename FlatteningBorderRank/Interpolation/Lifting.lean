@@ -129,13 +129,13 @@ theorem LiftRule.extract (R : LiftRule φ s n) (L : Finset ι) (a b : ι → ℂ
 
 variable {r : ℕ}
 
-def Jet.factor (w : Jet r s) (g : Grid r s) (u : g.U) {M : ℕ}
+def Jet.factor (w : Jet r s) (g : Grid r s true) (u : g.U) {M : ℕ}
     (z : ℂ) (j : Fin (M+1)) : ℂ :=
   ∑ α : Low r s, w.L (MvPolynomial.monomial α.val 1) * g.A α u *
     (shiftedBasis z j).coeff α.val.degree
 
 /-- A single collection of sample points serves all functionals of this order. -/
-theorem Jet.ordinary (w : Jet r s) (g : Grid r s) (R : LiftRule φ s n)
+theorem Jet.ordinary (w : Jet r s) (g : Grid r s true) (R : LiftRule φ s n)
     (p : Multi r) (L : Finset ι) (a b : g.U → ι → ℂ)
     (hp : ∀ u, line (r := r) (g.ξ u) p = ∏ i ∈ L, (C (a u i) + C (b u i) * X)) :
     w.L p = ∑ u, ∑ j : Fin (L.card * n + 1), w.factor g u R.node j *

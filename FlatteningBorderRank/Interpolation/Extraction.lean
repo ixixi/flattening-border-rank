@@ -55,7 +55,7 @@ private theorem line_monomial (x : Fin (r - 1) → ℝ) (β : Fin (r - 1) →₀
     Finset.prod_pow_eq_pow_sum, Finsupp.degree_apply, map_mul, map_prod, map_pow, mul_assoc]
   rfl
 
-variable (g : Grid r s)
+variable (g : Grid r s true)
 
 /-- One inverse-evaluation row recovers a multivariate coefficient from
 the corresponding coefficients of the restrictions to the lines. -/
@@ -74,10 +74,12 @@ theorem Grid.extract (α : Low r s) (p : Multi r) :
           have e : c = α ↔ α.val = β := ⟨fun h => congrArg Subtype.val h.symm, fun h => Subtype.ext h.symm⟩
           simp [e, mul_ite]
         _ = _ := by
-          rw [← g.exact_low, Finset.mul_sum]
+          rw [← g.exact_low α c (fun _ => hd), Finset.mul_sum]
           exact Finset.sum_congr rfl fun u _ => mul_left_comm _ _ _
     · have he : α.val ≠ β := fun h => hd (congrArg Finsupp.degree h)
       simp [he, hd]
+
+variable (g : Grid r s)
 
 private theorem scaled_monomial (x : Fin (r - 1) → ℝ) (β : Fin (r - 1) →₀ ℕ) (b t : ℂ) :
     eval (fun i => t * x i) (monomial β b) =
@@ -108,7 +110,7 @@ theorem Grid.coefficient_limit (α : Low r s) (p : Multi r) :
     simp_rw [he]
     by_cases hβ : β.degree < s
     · let c : Low r s := ⟨β,hβ⟩
-      have hz : z = if c = α then 1 else 0 := g.exact_low α c
+      have hz : z = if c = α then 1 else 0 := g.exact_low α c (by simp)
       rw [hz]
       by_cases heq : α.val = β
       · have hec : c = α := Subtype.ext heq.symm

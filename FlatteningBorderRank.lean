@@ -12,3 +12,11 @@ public import FlatteningBorderRank.Comparison
 public import FlatteningBorderRank.Algebra.GapRatios
 public import FlatteningBorderRank.Algebra.GapValues
 public import FlatteningBorderRank.Algebra.Bombieri
+public import FlatteningBorderRank.Interpolation.Directions
+public import FlatteningBorderRank.SiteSplit
+public import FlatteningBorderRank.Refinement
+public import FlatteningBorderRank.Algebra.GapEvenValues
+public import FlatteningBorderRank.Algebra.JacobiLimit
+public import FlatteningBorderRank.Algebra.JacobiStructure
+public import FlatteningBorderRank.Algebra.GapRate
+public import FlatteningBorderRank.Algebra.GapTwoSided
