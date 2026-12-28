@@ -62,18 +62,19 @@ $T_d(c)=\Real(c(e_0+\ii e_1)^{\otimes d})$ by three real products
 with unit factors and coefficients bounded by $A|c|$ in magnitude.
 For $d\ge18$ and $0<A\le13/10$, restricting the terms to symmetric
 powers increases the minimum squared Frobenius error by more than
-$A^2|c|^2/100$. Moreover, no optimal tensor is symmetric, even
-when its three products can be arbitrary.
+$A^2|c|^2/100$. Under the same coefficient bound, no optimal
+sum is invariant under all permutations of the slots.
 
 Our construction singles out one slot. Conversely, suppose that
 after dividing all coefficients by $A|c|$ the weighted products
 nearly cancel and the sum of the absolute weights exceeds two
 by a fixed margin. Deleting one slot then makes the remaining
-unit products nearly parallel up to sign. This reduces the leading
-cost for $A/d\to a>0$ to a planar
-triangle problem. The leading costs differ precisely below
-a critical ratio $a_*$ determined by a one-variable maximum,
-with $0.19805009405654215<a_*<0.19805009405654216$.
+unit products nearly parallel up to sign. This leads to a planar
+triangle problem. When $A_d/d\to a>0$, the normalized costs for
+general products and for powers, multiplied by $d$, have different
+limits exactly for $0<a<a_*\approx0.19805$. Whether the first
+cap admitting an optimal sum of powers, divided by $d$, tends
+to $a_*$ remains open.
 For each $0<a<a_*$ and all sufficiently large $d$, no optimal
 tensor is symmetric anywhere in $0<A\le ad$.
 \end{abstract}
@@ -91,15 +92,16 @@ Consider
 where $e_0,e_1$ are the coordinate vectors of $\RR^2$.
 These are all nonzero real symmetric trace-free tensors on
 the plane \cite[Lemma~1.1]{approximation}. With two terms the
-answer is positive at every cap for $d\ge3$
+answer is positive at every coefficient bound for $d\ge3$
 \cite[Theorem~1.1]{symmetry}. With three terms we exhibit a
-range of caps where powers incur a strict loss and no optimal
+range of bounds where powers incur a strict loss and no optimal
 \emph{sum} is symmetric.
 
 \subsection{What fails at a finite cap}
 
-Let $A>0$. For $j=0,1,2$ take real unit vectors $v_{ji}$ in the
+Fix a cap parameter $A>0$. Take real unit vectors $v_{ji}$ in the
 plane and real coefficients $\lambda_j$ with $|\lambda_j|\le A|c|$.
+The first index $j$ labels the product and the second $i$ the slot.
 Put
 \[
  P_j=\bigotimes_{i=1}^d v_{ji},\qquad Y=\sum_{j=0}^2\lambda_jP_j .
@@ -109,6 +111,10 @@ the Frobenius norm is the Euclidean norm of the entries. For
 $E_d^{\rm sym}(A,c)$ require each $P_j$ to be a power $v_j^{\otimes d}$.
 The coefficients remain signed, also when $d$ is even. Both minima
 exist by compactness.
+
+The restriction in $E_d^{\rm sym}$ applies to each term separately.
+Nonsymmetric products could in principle sum to a symmetric tensor.
+The second assertion below rules this out at an optimum.
 
 \begin{theorem}[Symmetry breaking]\label{thm:breaking}
 For $d\ge18$, $0<A\le13/10$ and $c\ne0$,
@@ -148,21 +154,33 @@ and $e_d^{\rm sym}(A)$ respectively. Then
  =|c|^2 A^2\big(e_d^{\rm sym}(A)-e_d(A)\big).
 \end{equation}
 
+For $d>3$ this normalization relates to the excess in
+\cite[(1)]{symmetry} at $k=3$ by
+\[
+ \frac{E_d(A,c)}{|c|^2}=B_{d,3}+G(A)
+ =2^{d-1}-6A+A^2 e_d(A),\qquad B_{d,3}=\sum_{j=3}^{d-1}\binom{d-1}j .
+\]
+The same identity holds with $E_d,G,e_d$ replaced by their
+counterparts for powers.
+
 \subsection{The cost as the order grows}
 
-At bounded caps, the contrast can be large on the scale of
-\eqref{eq:cost}. The unrestricted minimum tends to zero, while
-the minimum over powers stays away from zero in the following range.
+For bounded positive caps $e_d(A_d)\to0$ by Theorem~\ref{thm:critical}.
+For powers the following sufficient condition gives a positive limit.
+We do not claim it is necessary.
 
 \begin{theorem}[Bounded caps]\label{thm:bounded}
-For every sequence with $0<A_d\le5/4$,
+Set $m_\infty=3-3\cdot2^{-1/3}$. Suppose $A_d>0$ eventually. Then
 \[
- e_d^{\rm sym}(A_d)\longrightarrow 3-3\cdot2^{-1/3}.
+ \limsup_{d\to\infty} A_d\sqrt{m_\infty}\le1
+ \quad\Longrightarrow\quad e_d^{\rm sym}(A_d)\longrightarrow m_\infty.
 \]
+In particular, $A_d\le1/\sqrt{m_\infty}$ eventually suffices, where
+$5/4<1/\sqrt{m_\infty}<13/10$.
 \end{theorem}
 
-A different scale appears as $d$ grows. The unrestricted problem then
-has a description by a single triangle in the complex plane. Take
+For caps proportional to $d$, a triangle in the complex plane
+describes the leading cost for general products. Take
 $x,y\in\mathbb C$ and $u,v\in\mathbb R$ with
 $|x|,|y|,|x+y|\le1$. The three vectors are $x,y,-x-y$ and the three
 angles are $u,v,0$. Define
@@ -204,7 +222,9 @@ minimizer. To discuss exact equality define, for $d\ge18$,
  A_{\rm first}(d)=\inf\{A>0:e_d(A)=e_d^{\rm sym}(A)\}.
 \end{equation}
 The two minima coincide for all sufficiently large caps at each
-fixed order $d>3$ by \cite[Theorem~1.2]{symmetry}.
+fixed order $d>3$ by \cite[Theorem~1.2]{symmetry}. That result
+fixes $d$ and lets $A$ grow. Here we also let $d$ grow and ask
+how the answer depends on $A/d$.
 
 \begin{corollary}[First return of a power minimizer]\label{cor:return}
 For $d\ge18$ the infimum in \eqref{eq:first} is attained and
@@ -235,18 +255,16 @@ For these targets, removing the cap when $d>3$ gives an unattained
 infimum with three products \cite[Theorem~1.2]{approximation}.
 Symmetric nearest tensors do exist in the real border rank
 closure \cite[Theorem~3.1]{approximation}. The constrained
-problem has an optimum at each cap. Proving the absence of
-symmetric optima requires two distinct arguments. First we
-separate powers from general products in
-Sections~\ref{sec:witness} and~\ref{sec:obstruction}.
-Then Section~\ref{sec:output} shows that a symmetric output with
-a different representation cannot close the gap. The same lower
-bound for powers gives Theorem~\ref{thm:bounded} in
+problem has an optimum at each cap.
+Sections~\ref{sec:witness} and~\ref{sec:obstruction} separate powers
+from general products. Section~\ref{sec:output} rules out symmetric
+optimal tensors. The lower bound for powers also gives
+Theorem~\ref{thm:bounded} in
 Section~\ref{sec:bounded}.
 
 For the asymptotic comparison, Section~\ref{sec:slot} locates
 one exceptional slot. Sections~\ref{sec:limit} and~\ref{sec:critical}
-reduce the unrestricted problem to \eqref{eq:trial} and find
+reduce the problem for general products to \eqref{eq:trial} and find
 the critical ratio. Section~\ref{sec:return} completes the
 comparison and makes the strict inequality uniform down to
 arbitrarily small positive caps.
@@ -296,8 +314,7 @@ We claim that for every $A>0$,
  e_d(A)\le 3-2\sqrt2\,\cos^n(3\pi/(4n))<599/1000
  \qquad(d\ge18).
 \end{equation}
-Here are rational checks that keep the smallest order in the
-range. Write $z_n=3(3.1416)/(4n)$ and
+To include $d=18$, we treat $n=17,18$ separately. Write $z_n=3(3.1416)/(4n)$ and
 $\tau=(12005/10000)/(141421/100000)$. We use
 $\pi<3.1416$, $\sqrt2>141421/100000$ and $\cos y\ge1-y^2/2$.
 For $n\ge19$, Bernoulli's inequality gives
@@ -452,7 +469,7 @@ For $d\ge6$, if some $s\ge0$ with $As\le1$ satisfies
 then no minimizing tensor is symmetric.
 \end{lemma}
 \begin{proof}
-At an unrestricted optimum all three weights are nonzero by
+At an optimum over general products all three weights are nonzero by
 the bound $|\lambda_j|\ge\min\{1,A\}|c|$ of
 \cite[Theorem~1.1]{symmetry}. Suppose that $Z$ is symmetric.
 In the first case of Lemma~\ref{lem:power} we can absorb
@@ -496,11 +513,17 @@ mean inequality, and hence $R_d(h)\le m_\infty$. Finally
 $\beta>79/100$ by cubing, proving \eqref{eq:close}.
 
 \smallhead{Matching the norm and correlation}
-For $A\le5/4$ and $d\ge18$, take $s=\sqrt{m_d}$ in
-\eqref{eq:penalty}. This is allowed by \eqref{eq:close} and
-gives $e_d^{\rm sym}(A)\ge m_d$. For an upper bound take the
-power at angle zero with weight $1$, and the two powers at
-$\pm\theta$ with weights $-b$, $0\le b\le1$. If $\cos(d\theta)=-1$,
+By Lemma~\ref{lem:angles} and \eqref{eq:close},
+$(10/13)^2<m_{18}\le m_\infty<(4/5)^2$.
+Thus Theorem~\ref{thm:bounded} covers $A_d\le5/4$ and also
+$A_d\to1/\sqrt{m_\infty}$ from above.
+Under its limsup hypothesis, $A_d\sqrt{m_\infty}<B$ eventually for each $B>1$.
+Hence $B_d=\max\{1,A_d\sqrt{m_\infty}\}\to1$.
+Set $s_d=\sqrt{m_\infty}/B_d$. Then $A_ds_d\le1$ and the lower
+bound $2s_d\sqrt{m_d}-s_d^2$ in \eqref{eq:penalty} tends to $m_\infty$.
+
+For the upper bound take powers at $0,\pm\theta$ with weights
+$1,-b,-b$, $0\le b\le1$. If $\cos(d\theta)=-1$,
 \begin{equation}\label{eq:power-trial}
  e_d^{\rm sym}(A)\le
  1+2b^2-4b\cos^d\theta+2b^2\cos^d(2\theta)+\frac2A(2-2b).
@@ -535,8 +558,8 @@ For a set $I$ of slots put
  D_{jk}(I)=\prod_{i\in I}\langle v_{ji},v_{ki}\rangle,\qquad
  \delta_{jk}(I)=1-D_{jk}(I)^2 .
 \]
-There is a slot $h$ such that $E=\{h\}^c$ satisfies
-$\delta_{2j}(E)<r^2$ for every $j$.
+There is a slot $h$ such that $I_h=\{h\}^c$ satisfies
+$\delta_{2j}(I_h)<r^2$ for every $j$.
 \end{lemma}
 \begin{proof}
 Write $a_j=|b_j|$, so $2r\le a_j\le1$. First, on the full set of
@@ -606,30 +629,30 @@ Under the assumptions of Lemma~\ref{lem:slot} there is a choice in
 \]
 \end{lemma}
 \begin{proof}
-Identify each factor with its unit complex coordinate. For $i\in E$
+Identify each factor with its unit complex coordinate. For $i\in I_h$
 write $\overline{v_{2i}}v_{ji}=\alpha_{ji}(1+\ii q_{ji})$ with
 $\alpha_{ji},q_{ji}$ real. This is possible because the product of
-the real parts, $D_{2j}(E)$, is nonzero. Set
+the real parts, $D_{2j}(I_h)$, is nonzero. Set
 \[
- z_j=b_jD_{2j}(E)\overline{v_{2h}}v_{jh},\qquad
- t_j=\sum_{i\in E} q_{ji},\qquad t_2=0 .
+ z_j=b_jD_{2j}(I_h)\overline{v_{2h}}v_{jh},\qquad
+ t_j=\sum_{i\in I_h} q_{ji},\qquad t_2=0 .
 \]
 In the product basis with first direction $v_{2i}$ and second
 direction $\ii v_{2i}$, group coordinates into complex pairs at $h$.
-The pair using the second direction precisely on $J\subseteq E$
+The pair using the second direction precisely on $J\subseteq I_h$
 outside $h$ is $\sum_j z_j\prod_{i\in J}q_{ji}$. The empty set and
 the singletons therefore give
 \begin{equation}\label{eq:projections}
  \left|\sum_jz_j\right|\le\norm{Z}_F,\qquad
  \left|\sum_jz_j t_j\right|^2\le
- d\sum_{i\in E}\left|\sum_jz_jq_{ji}\right|^2\le d\norm{Z}_F^2 .
+ d\sum_{i\in I_h}\left|\sum_jz_jq_{ji}\right|^2\le d\norm{Z}_F^2 .
 \end{equation}
 For a single slot,
 $|\alpha(1+\ii q)-\alpha e^{\ii q}|\le8(1-|\alpha|)$.
 For $|\alpha|<3/4$ use the triangle inequality. Otherwise $|q|\le1$
 and $|e^{\ii q}-1-\ii q|\le q^2$ with
 $|\alpha|q^2=(1-\alpha^2)/|\alpha|$. A telescoping product gives
-error at most $8(1-|D_{2j}(E)|)\le8r^2$ for term $j$, since each
+error at most $8(1-|D_{2j}(I_h)|)\le8r^2$ for term $j$, since each
 preceding replacement contributes a factor $|\alpha|$ to the next
 error. Removing the common unit phase $\prod_i v_{2i}$ now yields
 \[
@@ -647,10 +670,10 @@ most $r^6$. The resulting modulus is $(1+r^6)S$ and $S\le3$.
 We now reverse the construction and realize each fixed triangle
 by three products. For a choice in \eqref{eq:trial} put
 $(z_0,z_1,z_2)=(x,y,-x-y)$ and $(t_0,t_1,t_2)=(u,v,0)$.
-In order $d=n+1$ take the first factor, including its coefficient,
-to be $\lambda z_j$ and the other $n$ factors to be
-$e^{\ii t_j/n}$. Choose $|\lambda|=1$ to make the correlation $S$.
-A zero factor means a zero coefficient with arbitrary unit direction.
+In order $d=n+1$ use the real coefficient $|z_j|$, the weighted first
+factor $\lambda z_j$ and $n$ further factors $e^{\ii t_j/n}$.
+Choose a common phase $|\lambda|=1$ to attain correlation $S$.
+If $z_j=0$ the first unit direction is arbitrary.
 Since $\sum_jz_j=0$, the squared norm is
 \[
  \norm{Z}_F^2=-2\sum_{j<\ell}\Real(z_j\overline{z_\ell})
@@ -667,24 +690,25 @@ $d\norm{Z}_F^2\to-\sum_{j<\ell}\Real(z_j\overline{z_\ell})
 (t_j-t_\ell)^2=V^2$.
 
 \smallhead{A uniform lower bound}
-Suppose $c\ge0$, $B\le c$, and $B\le V^2+c(3-S)$ for every
-feasible choice. For $0<r\le1/4$ we claim
+Compare the penalty coefficient $2d/A$ with a fixed $\gamma\ge0$.
+Suppose $B\le\gamma$ and $B\le V^2+\gamma(3-S)$ for every feasible
+choice. For $0<r\le1/4$ we claim
 \begin{equation}\label{eq:uniform}
- B\le d r^{12},\quad c-r\le2d/A
+ B\le d r^{12},\quad \gamma-r\le2d/A
  \quad\Longrightarrow\quad
- d\,e_d(A)\ge B-(28c+6)r .
+ d\,e_d(A)\ge B-(28\gamma+6)r .
 \end{equation}
 Indeed, the squared norm alone suffices if $\norm{Z}_F>r^6$.
-Otherwise replacing $2d/A$ by $c$ in the penalty can increase
+Otherwise replacing $2d/A$ by $\gamma$ in the penalty can increase
 the scaled cost by at most $6r$. If $\sum_j|b_j|\le2+2r$,
-the new penalty is at least $c(1-2r)\ge B-2cr$.
+the new penalty is at least $\gamma(1-2r)\ge B-2\gamma r$.
 For larger coefficient mass apply Lemma~\ref{lem:trial} to obtain
-a lower bound $B-28cr^2$ for the new cost.
+a lower bound $B-28\gamma r^2$ for the new cost.
 
 \smallhead{Linear caps}
 At $x=y=1/2$ and $(u,v)=(\pi,-\pi)$ one has $V=0$ and $S=2$.
 Thus $H(a)\le2/a$. When $A_d/d\to a>0$, apply \eqref{eq:uniform}
-with $B=H(a)$ and $c=2/a$ for each fixed $r$, then let $r\downarrow0$.
+with $B=H(a)$ and $\gamma=2/a$ for each fixed $r$, then let $r\downarrow0$.
 The construction above bounds the upper limit by the cost of every
 triangle, which proves convergence to $H(a)$.
 
@@ -701,38 +725,41 @@ For $0\le t\le T_0$,
  V^2=3t^2,\qquad S=1-\cos t+\sqrt3\sin t=1+2\cos(t-T_0).
 \end{equation}
 The maximum in \eqref{eq:critical} exists by compactness. Testing
-$t=\pi/2$ gives $a_*>4/21$. A maximizing $t$ in
-\eqref{eq:equilateral} gives equality in \eqref{eq:sharp} with $V>0$.
+$t=\pi/2$ gives $a_*>4/21$. Substituting a maximizer of
+\eqref{eq:critical} into \eqref{eq:equilateral} gives equality in
+\eqref{eq:sharp} with $V>0$.
 
 \subsection{Two bounds for the correlation}
 
-Order the three real angles and subtract the middle one. Denote
-the resulting angles by $-u,0,v$, where $u,v\ge0$, and the two
-outer vectors by $X,Y$. Then $V=|vY-uX|$. Put
+Keep the angles in \eqref{eq:trial} real, since reducing them
+individually modulo $2\pi$ can change $V$. Order them and subtract
+the middle one. We now use $u,v$ for the nonnegative gaps on its
+two sides, so the shifted angles are $-u,0,v$. For the corresponding
+outer vectors $X,Y$ we have $V=|vY-uX|$. Put
 \[
- t=(u+v)/2,\quad s=(u-v)/2,\quad C=\cos t,\quad k=\sin t/t .
+ t=(u+v)/2,\quad s=(u-v)/2,\quad C=\cos t,\quad \kappa=\sin t/t .
 \]
 We may take $t>0$ since $S=0$ at $t=0$. Multiplication by
 $e^{\ii s}$ gives
 \begin{align*}
  S&=|Xe^{-\ii t}+Ye^{\ii t}-(X+Y)e^{\ii s}|\\
-  &=|(X+Y)(C+\ii k s-e^{\ii s})+\ii k(vY-uX)|.
+  &=|(X+Y)(C+\ii \kappa s-e^{\ii s})+\ii \kappa(vY-uX)|.
 \end{align*}
 It follows that
 \begin{equation}\label{eq:line}
- S\le 1-C+kV\quad(0<t\le\pi),\qquad
- S\le 2-uvk^2/2+|k|V\quad(t>0).
+ S\le 1-C+\kappa V\quad(0<t\le\pi),\qquad
+ S\le 2-uv\kappa^2/2+|\kappa|V\quad(t>0).
 \end{equation}
 For the first bound, concavity of sine gives
-$k|s|\le\sin|s|$ for $|s|\le t\le\pi$. Also $k^2\ge C$, since
-$\tan(t/2)\ge t/2$ implies $k\ge(1+C)/2$ for $t<\pi$ and the
+$\kappa|s|\le\sin|s|$ for $|s|\le t\le\pi$. Also $\kappa^2\ge C$, since
+$\tan(t/2)\ge t/2$ implies $\kappa\ge(1+C)/2$ for $t<\pi$ and the
 endpoint follows directly. Using $2(1-\cos s)\le s^2$ when $C>0$,
 we obtain
 \[
- |C+\ii k s-e^{\ii s}|^2-(1-C)^2
-   =2C(1-\cos s)+k^2s^2-2ks\sin s\le0 .
+ |C+\ii \kappa s-e^{\ii s}|^2-(1-C)^2
+   =2C(1-\cos s)+\kappa^2s^2-2\kappa s\sin s\le0 .
 \]
-For the second use $|C+\ii k s|^2=1-uvk^2$.
+For the second use $|C+\ii \kappa s|^2=1-uv\kappa^2$.
 
 The next bound is independent of $V$. For $\pi/3\le t\le T_0$,
 \begin{equation}\label{eq:steiner}
@@ -798,13 +825,13 @@ For $t\le\pi/3$ the two chords from the middle angle give
 $S\le 2\sin(u/2)+2\sin(v/2)\le4\sin(t/2)\le2$.
 For $\pi/3\le t\le\pi$, put $p=\sqrt3t$ and $M=1+C$.
 
-\smallhead{The range $t\le T_0$ and $kp\le2M$}
+\smallhead{The range $t\le T_0$ and $\kappa p\le2M$}
 Equations \eqref{eq:line} and \eqref{eq:steiner} give
-$S-2\le\min(kV-M,kp-M)$. Also $2(kp-M)\le a_*p^2$ by
+$S-2\le\min(\kappa V-M,\kappa p-M)$. Also $2(\kappa p-M)\le a_*p^2$ by
 \eqref{eq:critical}. This suffices for $V\ge p$. For $V\le p$ use
 \[
- (kp-M)V^2-(kV-M)p^2
-  =(p-V)\bigl(M(p+V)-kpV\bigr)\ge0 .
+ (\kappa p-M)V^2-(\kappa V-M)p^2
+  =(p-V)\bigl(M(p+V)-\kappa pV\bigr)\ge0 .
 \]
 
 \smallhead{The remaining range up to $\pi$}
@@ -813,9 +840,9 @@ $\sqrt3\sin b=2(1+\cos b)$, by continuity and the signs at
 $\pi/3$ and $\min(t,T_0)$. Squaring gives
 $3(1-\cos b)=4(1+\cos b)$, so \eqref{eq:critical} gives
 $1-\cos b\le2a_*b^2$. Concavity of sine on the half angles extends
-this to $1-C\le2a_*t^2$. Hence $k^2\le2Ma_*$. The first bound
-in \eqref{eq:line} and $(kV-2M)^2\ge0$ yield \eqref{eq:sharp}
-when $M>0$. At $M=0$ we have $k=0$.
+this to $1-C\le2a_*t^2$. Hence $\kappa^2\le2Ma_*$. The first bound
+in \eqref{eq:line} and $(\kappa V-2M)^2\ge0$ yield \eqref{eq:sharp}
+when $M>0$. At $M=0$ we have $\kappa=0$.
 
 \smallhead{The range $t>\pi$}
 If $uv\ge21/4$, completing the square in the second bound of
@@ -833,9 +860,11 @@ $aV^2<2(S-2)$. The equality example and $H(a)\le2/a$ therefore
 give the two regimes in Theorem~\ref{thm:critical}.
 
 \smallhead{Certifying the decimals}
-Let $q_0=0.4950925$ and $b=T_0-q_0$. Use nine terms of each
-alternating series with the first omitted term as error bound, and
-a twenty-decimal enclosure of $\pi$. This gives strict lower
+By \eqref{eq:equilateral}, the quotient in \eqref{eq:critical}
+is $(4\cos(t-T_0)-2)/(3t^2)$. Let $q_0=0.4950925$ and $b=T_0-q_0$.
+Use the first nine nonzero Maclaurin terms for each of $\cos q_0$
+and $\sin q_0$, bounding the error by the first omitted term,
+together with a twenty-decimal enclosure of $\pi$. This gives strict lower
 bounds for $\cos q_0,\sin q_0,b$, respectively,
 \[
  0.8799247656439081895,\quad
@@ -863,7 +892,7 @@ limit for every positive cap sequence, even one tending to zero.
 For the reverse bound fix $0<L<\sqrt3 T_0$. We claim that $S$ is
 uniformly bounded away from three whenever $V\le L$. For
 $t\le\pi/3$ we have $S\le2$. For $t>\pi$ use
-$|\sin t|\le\min(1,t-\pi)$ to get $|k|\le1/(\pi+1)$.
+$|\sin t|\le\min(1,t-\pi)$ to get $|\kappa|\le1/(\pi+1)$.
 Hence $S\le2+L/(\pi+1)<3$ by \eqref{eq:line}.
 On the compact interval $[\pi/3,\pi]$ an upper bound is
 \[
@@ -877,7 +906,7 @@ The first entry is strictly below three except at $T_0$, where the
 second is strictly below three. The maximum is thus less than three.
 
 Take $M<3$ bounding $S$ whenever $V\le L$ and set
-$B=L^2$, $c=\max(B,B/(3-M))$. Then $V^2+c(3-S)\ge B$ for
+$B=L^2$, $\gamma=\max(B,B/(3-M))$. Then $V^2+\gamma(3-S)\ge B$ for
 every trial, by splitting at $V=L$. As $A_d/d\to0$, the hypotheses
 of \eqref{eq:uniform} hold eventually for every fixed $r$ in its
 range. Let $r\downarrow0$ and then $L\uparrow\sqrt3 T_0$. This
@@ -966,19 +995,21 @@ symmetric optimal tensor throughout the interval.
 
 \smallhead{Formalization and assistance}
 The distribution at
-\href{https://github.com/ixixi/flattening-border-rank/tree/v1.2.0}{%
-\texttt{ixixi/flattening-border-rank}, tag \texttt{v1.2.0}},
+\href{https://github.com/ixixi/flattening-border-rank/tree/v1.2.1}{%
+\texttt{ixixi/flattening-border-rank}, tag \texttt{v1.2.1}},
 contains this paper, the matching statement index
 \texttt{FORMALIZATION.md} and checks in \texttt{checks/Verify.lean}.
-The \href{https://github.com/ixixi/flattening-border-rank/tree/d037951740ab4cbd1cfb6b3172c1a899a540485d/FlatteningBorderRank}{%
-Lean source at commit \texttt{d037951740ab}} uses the conventions of \cite{sim}.
+The \href{https://github.com/ixixi/flattening-border-rank/tree/827d6e6cb16712d6fda4d5f9957e68de27e23f2f/FlatteningBorderRank}{%
+Lean source at commit \texttt{827d6e6cb167}} uses the conventions of \cite{sim}.
 
 AI systems contributed to proofs, literature searches, formalization,
 writing, diagrams and typesetting. An AI-generated note supplied the three-term
 construction, the obstruction for powers and a proposed asymptotic
 analysis. The proofs here sharpen the finite estimates and use a
 different reduction to the triangle problem and a three-distance
-bound for the critical ratio.
+bound for the critical ratio. AI feedback helped distinguish optimal
+tensors from their representations and suggested including the
+endpoint in Theorem~\ref{thm:bounded}.
 
 \begingroup
 \small
@@ -1000,7 +1031,7 @@ O.~Mickelin and S.~Karaman,
 
 \bibitem{approximation}
 Y.~Odagiri, \emph{Exact Low-Rank Approximation Errors for Real Binary Harmonic Tensors}.
-\href{https://github.com/ixixi/flattening-border-rank/blob/v1.2.0/paper/approximation.pdf}{Companion preprint} (2026).
+\href{https://github.com/ixixi/flattening-border-rank/blob/v1.2.1/paper/approximation.pdf}{Companion preprint} (2026).
 
 \bibitem{sim}
 Y.~Odagiri,
@@ -1011,7 +1042,7 @@ Lean dependency pinned to
 
 \bibitem{symmetry}
 Y.~Odagiri, \emph{Symmetry and Uniqueness in Coefficient-Constrained Approximation of Binary Harmonic Tensors}.
-\href{https://github.com/ixixi/flattening-border-rank/blob/v1.2.0/paper/symmetry.pdf}{Companion preprint} (2026).
+\href{https://github.com/ixixi/flattening-border-rank/blob/v1.2.1/paper/symmetry.pdf}{Companion preprint} (2026).
 
 \bibitem{oprea}
 C.~Oprea, \emph{The Torricelli point and some applications in algebra}.

@@ -63,21 +63,22 @@ of order $d$ on the plane, we prove that the infimum of the squared
 relative Frobenius error with $k$ real products is
 $\Pr\{\mathrm{Bin}(d-1,1/2)\ge k\}$. The factors may differ across slots.
 A fixed relative tolerance in $(0,1)$ requires $d/2+O(\sqrt d)$ terms.
-For $1\le k<d$, all nearest tensors in the real border rank closure
-form a $(d-1)$-torus with exactly $d$ symmetric points. We identify
+For $1\le k<d$, the minimizers over tensors of real border rank
+at most $k$ form a $(d-1)$-torus with exactly $d$ symmetric points. We identify
 these points with the closest binary forms having a real root of
-multiplicity at least $d-k+1$. For $2\le k<d$ ordinary rank gives
-no minimizer. We give a lower bound for the magnitude of every
-coefficient along any minimizing sequence with unit factors.
+multiplicity at least $d-k+1$. For $2\le k<d$, no sum of at most $k$
+real products attains the infimum. In this range all $k$ coefficient
+magnitudes diverge along every minimizing sequence of $k$-term sums
+with unit factors. We give an explicit lower bound on their growth.
 \end{abstract}
 
 \section{Two complex products and a real approximation problem}\label{sec:intro}
 
-Consider the real array
+Let $e_0,e_1$ be the coordinate basis of $\RR^2$. For $d\ge1$ consider
 \[
  T_d(c)=\Real(c\,v^{\otimes d}),\qquad v=e_0+\ii e_1,\quad c\in\CC.
 \]
-Two complex products suffice. For $d=100$ and $c\ne0$, a sum of $62$
+Two complex products give $T_d(c)$ exactly. For $d=100$ and $c\ne0$, a sum of $62$
 real products achieves relative Frobenius error at most $10\%$, and
 no shorter real sum does.
 The difference between these counts persists even if all factors
@@ -85,7 +86,6 @@ in a real product can vary independently. We compute the error at
 every term count and describe every tensor that realizes it in the
 closure.
 
-Use the coordinate basis $e_0,e_1$ of $\RR^2$ and let $d\ge1$.
 For an array $X$ over $\FF=\RR$ or
 $\CC$ indexed by binary words of length $d$, write $R_{\FF}(X)\le k$ when $X$ is a sum of at most $k$
 products $a\mapsto\prod_{i=1}^d v_i(a_i)$ over $\FF$. The empty
@@ -142,15 +142,14 @@ Fix $c\ne0$ and $2\le k<d$. Write
  \qquad v_{ij}\in S^1\subset\RR^2,\quad \lambda_j\in\RR,\qquad
  \delta(Y)=\frac{\norm{T_d(c)-Y}_F^2}{|c|^2}-B_{d,k}.
 \end{equation}
-Zero weights are allowed. For $A\ge0$ let $G(A)$ denote the minimum of
+Zero coefficients are allowed. For $A\ge0$ let $G(A)$ denote the minimum of
 $\delta(Y)$ subject to $|\lambda_j|\le A|c|$ for every $j$.
 Let $G^{\rm sym}(A)$ be the corresponding minimum with a common
 unit factor within each term, so each product is a symmetric power.
 Both minima exist by compactness and are positive by nonattainment.
 The excess in squared relative error is $2^{1-d}\delta(Y)$.
 
-The next estimate is useful even if only one of the coefficient
-bounds matters. For $\delta=\delta(Y)$ and $\Gamma=\binom{d-2}{k-1}$,
+We can bound each coefficient from below independently of the others. For $\delta=\delta(Y)$ and $\Gamma=\binom{d-2}{k-1}$,
 Theorem~\ref{thm:individual} gives
 \[
  \frac{|\lambda_j|}{|c|}\ge(1-\sqrt\delta)
@@ -190,7 +189,7 @@ For one term see Friedland \cite[Theorem~9]{friedone}. For $m\ge2$, $d\ge3$ and
 $2\le k\le N(m,d)$ in their notation, Friedland and Stawiska
 \cite[Theorem~8.2]{fs} obtain a unique symmetric best approximation
 of border rank at most $k$ on an open semialgebraic set of real
-symmetric tensors of local dimension $m$. For $c\ne0$ and $1\le k<d$,
+symmetric tensors of order $d$ on $\RR^m$. For $c\ne0$ and $1\le k<d$,
 our nearest tensors in the real closure form a torus with
 exactly $d$ symmetric points.
 
@@ -250,7 +249,7 @@ and~\ref{sec:divergence} quantify the number and size of the terms.
 We first prove the lower bound in \eqref{eq:separation}. For a real
 two-vector $x$ write $x^\perp=(-x_1,x_0)$ and $z(x)=x_0+\ii x_1$.
 Fixing all but one index of $T_d(c)$ gives a pair
-$(\Real z,-\Imag z)$ with $z$ equal to $c$ times a power of $\ii$.
+$(\Real\zeta,-\Imag\zeta)$ with $\zeta$ equal to $c$ times a power of $\ii$.
 Thus $\norm{T_d(c)}_F^2=2^{d-1}|c|^2$. For $d\ge2$, contraction in
 one slot gives
 \[
@@ -389,8 +388,8 @@ and its conjugate. Every real flattening has rank at most two since
 $\Real(AB)=\Real A\Real B-\Imag A\Imag B$ separates its two sides.
 If the complex border rank were at most one, every flattening
 would have rank at most one, by closedness of the matrix rank constraint.
-The same holds over $\RR$ since extending scalars preserves matrix
-rank. In each slot project onto the column space of its singleton
+Each real flattening would then also have rank at most one since
+extending scalars preserves matrix rank. In each slot project onto the column space of its singleton
 flattening. Each projection fixes the tensor. Together they confine
 it to a product of spaces of dimension at most one, giving real
 rank at most one. This contradicts the real rank for $d\ge2$ and
@@ -398,7 +397,8 @@ $c\ne0$ and completes the proof of Theorem~\ref{thm:real}.
 
 \phantomsection\label{ex:four}
 \smallhead{Four factors}
-In standard bases $T_4(\ii)=-S_1+S_3$. At $k=2$ a nearest tensor is
+In standard bases $T_4(\ii)=-S_1+S_3$. Among tensors of real
+border rank at most two, one nearest tensor is
 \[
  -S_1=\lim_{t\to0}
    \frac{e_0^{\otimes4}-(e_0+t e_1)^{\otimes4}}{t}.
@@ -409,8 +409,7 @@ target. Every sum of two real products has strictly larger error.
 \section{All nearest tensors in the real closure}\label{sec:nearest}
 
 Fix $c\ne0$ and $1\le k<d$. Call a minimizer under the border rank
-constraint in \eqref{eq:separation} a nearest tensor. Such a tensor
-must have border rank $k$, as in \cite[Theorem~2.3]{ss}. For $d=3$
+constraint in \eqref{eq:separation} a nearest tensor. For $d=3$
 and $k=1$, Friedland \cite[Theorem~11]{friedone} already describes
 two free directions and three symmetric solutions.
 
@@ -425,12 +424,13 @@ a limit of sums of $k$ signed real symmetric powers.
 \subsection{A line in each slot}
 
 Let $Y$ be nearest, $E=T_d(c)-Y$. Since
-$B_{d,k-1}-B_{d,k}=\binom{d-1}{k-1}>0$, the border rank is exactly $k$.
+$B_{d,k-1}-B_{d,k}=\binom{d-1}{k-1}>0$, the border rank of $Y$
+is exactly $k$, in agreement with \cite[Theorem~2.3]{ss}.
 Choose a sequence $Y_\nu\to Y$ of sums of at most $k$ products.
 Eventually each sum requires $k$ nonzero terms, since otherwise a
 subsequence would put $Y$ in the closure for $k-1$. Pass to a
 subsequence on which the unit directions of all $kd$ factors converge,
-using compactness. The scalar weights need not converge.
+using compactness. The coefficients need not converge.
 
 Fix one slot. For all real two-vectors $x$, contraction preserves
 the border rank upper bound by continuity, so
@@ -454,9 +454,11 @@ obtaining a frame $(u_i,w_i)$ with $w_i=u_i^\perp$.
 
 \subsection{Which coefficients can survive?}
 
-In the limiting frames, $Y$ vanishes at every word of weight at
-least $k$. Assign to each term a distinct slot marked $w_i$ in
-the word, as in Figure~\ref{fig:lines}. In each remaining slot
+We claim that $Y$ vanishes at every word of weight at least $k$
+in the limiting frames.
+
+Fix such a word. Assign to each term a distinct slot marked $w_i$,
+as in Figure~\ref{fig:lines}. In each remaining slot
 choose any term. Keep these choices fixed as $\nu$ varies.
 Let $h_{\nu,i}$ be the unit direction in slot $i$ of the chosen term of
 $Y_\nu$. Test the word in the frames $(h_{\nu,i},h_{\nu,i}^\perp)$.
@@ -491,9 +493,10 @@ forms. Here the residual first determines the common lines.
 for illustration. The header gives the limiting directions up to
 sign. Each dashed line assigns a slot to a term.
 The test vector in that column is perpendicular to the marked
-factor. All rows use the same test word. The remaining columns,
-including slot six, are free to use any term's frame.
-The arrows give the three evaluations before taking the limit.}
+factor. At each $\nu$ the three rows use a single test word built
+from the factors of $Y_\nu$. Slot six adds to the weight but is
+free to use any term's frame. The arrows show the evaluations
+before taking the limit.}
 \label{fig:lines}
 \end{figure}
 
@@ -530,29 +533,30 @@ equivalent to $x_1=\cdots=x_d=x$. The equation $x^d=-\overline\tau/\tau$
 has exactly $d$ solutions on the circle, obtained by multiplying any
 one root by the $d$th roots of unity. For each such solution take
 all $u_i$ equal. Every sample $U(t\ell)$ used in Section~\ref{sec:real}
-is then a real symmetric power with a real scalar weight of either
+is then a real symmetric power with a real coefficient of either
 sign. This proves Theorem~\ref{thm:nearest}.
 
-Theorem~\ref{thm:real} already forces the largest weight to diverge.
+Theorem~\ref{thm:real} already forces the largest coefficient to diverge.
 Section~\ref{sec:divergence} gives a rate for every term.
 
-\begin{corollary}[Bounded weights]\label{cor:gap}
+\begin{corollary}[Bounded coefficients]\label{cor:gap}
 For $c\ne0$, $2\le k<d$ and every finite $A\ge0$,
 $0<G(A)\le G^{\rm sym}(A)$. Along any minimizing sequence for
 \eqref{eq:separation} of normalized sums~\eqref{eq:gap} with
-unrestricted weights, $\max_j|\lambda_j|$ tends to infinity.
+unrestricted coefficients, $\max_j|\lambda_j|$ tends to infinity.
 \end{corollary}
 \begin{proof}
 The error is continuous on the compact parameter space
 $[-A|c|,A|c|]^k\times(S^1)^{kd}$. Its minimum there is strictly above
-the infimum by Theorem~\ref{thm:real}. Thus each fixed weight
+the infimum by Theorem~\ref{thm:real}. Thus each fixed coefficient
 bound is eventually exceeded. The symmetric minimum uses only
 $k$ unit directions and satisfies the same lower bound.
 \end{proof}
 
 \subsection{Binary forms with a multiple real root}
 
-For a symmetric tensor $Y$, let $F_Y$ be its diagonal evaluation.
+For symmetric $Y$ define its diagonal evaluation by
+$F_Y(x,y)=\langle Y,(xe_0+ye_1)^{\otimes d}\rangle$.
 Writing $q_j$ for the common entry of weight $j$ in standard bases,
 we have
 \[
@@ -618,7 +622,7 @@ By Theorem~\ref{thm:real},
 \end{equation}
 In the closure this is a minimum. The infimum of the relative
 error itself is $\sqrt{p_k}$. We have $p_k\ge1/2$ exactly when
-$2k\le d$. Indeed, the tail is zero past $d$. On $0,\ldots,d$ it
+$2k\le d$. Indeed, the tail is zero for $k\ge d$. On $0,\ldots,d$ it
 decreases strictly and $B_{d,k}+B_{d,d-k}=2^{d-1}$ by symmetry.
 
 For $\varepsilon\ge0$ define $m_\varepsilon$ to be the least number
@@ -668,13 +672,15 @@ $\sqrt{p_k}$.}
 \toprule
 Real products $k$ & 40 & 50 & 55 & 60 & 61 & 62 & 69 & 100\\
 \midrule
-Error (\%) &98.90&70.71&39.68&14.81&11.52&8.78&0.74&0\\
+Infimum (\%) &98.90&70.71&39.68&14.81&11.52&8.78&0.74&0\\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-Table~\ref{tbl:accuracy} gives $m_{0.1}=62$ by the strict inequalities
-at $61$ and $62$. The complex rank of the same target is two.
+In Table~\ref{tbl:accuracy} the infimum drops from about $11.52\%$
+at $k=61$ to about $8.78\%$ at $k=62$. Neither infimum is attained.
+Since $10\%$ lies strictly between them, $m_{0.1}=62$. The complex
+rank of the same target is two.
 
 \section{How fast must each coefficient grow?}\label{sec:divergence}
 
@@ -711,7 +717,7 @@ Consequently in every slot we have
 \end{equation}
 
 Fix $j$. Use the first $k-1$ slots to eliminate all terms except
-$j$, assigning one slot to each other term. Keep zero-weight terms
+$j$, assigning one slot to each other term. Keep terms with zero coefficients
 until their assigned contractions. At order $m$ and budget $s$,
 contract along the perpendicular to the designated factor.
 The target amplitude retains modulus $|c|$. The complementary
@@ -761,18 +767,18 @@ and tends to infinity as $\delta\to0$.
 
 \smallhead{Formalization and assistance}
 The distribution at
-\href{https://github.com/ixixi/flattening-border-rank/tree/v1.2.0}{%
-\texttt{ixixi/flattening-border-rank}, tag \texttt{v1.2.0}},
+\href{https://github.com/ixixi/flattening-border-rank/tree/v1.2.1}{%
+\texttt{ixixi/flattening-border-rank}, tag \texttt{v1.2.1}},
 contains this paper, the matching statement index
 \texttt{FORMALIZATION.md} and checks in \texttt{checks/Verify.lean}.
-The \href{https://github.com/ixixi/flattening-border-rank/tree/d037951740ab4cbd1cfb6b3172c1a899a540485d/FlatteningBorderRank}{%
-Lean source at commit \texttt{d037951740ab}} uses the conventions of \cite{sim}.
+The \href{https://github.com/ixixi/flattening-border-rank/tree/827d6e6cb16712d6fda4d5f9957e68de27e23f2f/FlatteningBorderRank}{%
+Lean source at commit \texttt{827d6e6cb167}} uses the conventions of \cite{sim}.
 
 AI systems contributed to proofs, literature searches, formalization,
 writing, diagrams and typesetting. An AI-generated note supplied the binomial error
 formula and proposed the classification of nearest tensors. The
-coefficient estimates also draw on a supplied note on constrained
-approximation.
+coefficient estimates also draw on an AI-generated note on constrained
+approximation. AI feedback helped clarify the examples.
 
 \begingroup
 \small
@@ -869,7 +875,7 @@ Lean dependency pinned to
 
 \bibitem{symmetry}
 Y.~Odagiri, \emph{Symmetry and Uniqueness in Coefficient-Constrained Approximation of Binary Harmonic Tensors}.
-\href{https://github.com/ixixi/flattening-border-rank/blob/v1.2.0/paper/symmetry.pdf}{Companion preprint} (2026).
+\href{https://github.com/ixixi/flattening-border-rank/blob/v1.2.1/paper/symmetry.pdf}{Companion preprint} (2026).
 
 \bibitem{ot}
 G.~Ottaviani and A.~Tocino,

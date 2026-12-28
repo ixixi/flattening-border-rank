@@ -10,13 +10,13 @@ How many products approximate a tensor, and when can the best sum be symmetric? 
 | Symmetry Breaking in Three-Term Approximation of Binary Harmonic Tensors | [PDF](paper/breaking.pdf) · [TeX](paper/breaking.tex) | [Breaking](FORMALIZATION.md#breaking) |
 | A Path Expansion for Tensor Rank from All Flattenings and a Quadratic Lower Bound for Qubits | [PDF](paper/flattenings.pdf) · [TeX](paper/flattenings.tex) | [Cuts](FORMALIZATION.md#cuts) |
 
-Use [v1.2.0](https://github.com/ixixi/flattening-border-rank/tree/v1.2.0) for the matching papers, proof guide and Lean library. [Commit d037951](https://github.com/ixixi/flattening-border-rank/tree/d037951740ab4cbd1cfb6b3172c1a899a540485d) pins the Lean sources, dependency versions and checks. The code commit retains the v1.1.0 papers.
+Use [v1.2.1](https://github.com/ixixi/flattening-border-rank/tree/v1.2.1) for the matching papers, proof guide and Lean library. [Commit 827d6e6](https://github.com/ixixi/flattening-border-rank/tree/827d6e6cb16712d6fda4d5f9957e68de27e23f2f) pins the Lean sources, dependency versions and checks. The code commit retains the v1.2.0 papers.
 
 Start with [Error](#real-approximation-at-every-budget) for the harmonic family. [Symmetry](#how-large-must-the-coefficients-be) fixes the order and varies the coefficient cap. [Breaking](#symmetry-breaking-with-three-terms) also lets the order grow. [Nodes](#an-extremal-problem-for-interpolation-nodes) solves the underlying polynomial problem independently. [Cuts](#bounds-from-all-flattenings) applies to arbitrary finite local dimensions.
 
 All five papers share a [Lean library](FlatteningBorderRank.lean), a [proof guide](FORMALIZATION.md) and [declaration checks](checks/Verify.lean).
 
-How many real products are needed to approximate the real part of a single complex product? For the family below the answer comes from a binomial tail. For instance, at order 100 and nonzero amplitude, the least number of terms for a relative Frobenius error of at most 10% is [62](FlatteningBorderRank/Algebra/RealCases.lean).
+How many real products are needed to approximate the real part of a single complex product? For the family below the answer comes from a binomial tail. For instance, at order 100 and nonzero amplitude, the least number of terms for a relative Frobenius error of at most 10% is [62](FlatteningBorderRank/Algebra/RealCases.lean). The infimum drops from about 11.52% with 61 terms to 8.78% with 62. Neither infimum is attained, but 62 terms can achieve an error below 10%.
 
 ## Real approximation at every budget
 
@@ -26,7 +26,7 @@ $$
 \lvert c\rvert^2\sum_{j=k}^{d-1}\binom{d-1}{j}.
 $$
 
-The empty sum is zero. The infimum is a minimum in the closure. Under the ordinary rank constraint it is attained exactly for $k=0$, $k=1$, $k\ge d$ or $c=0$.
+The sum is zero for $k\ge d$. The infimum is a minimum in the closure. Under the ordinary rank constraint it is attained exactly for $k=0$, $k=1$, $k\ge d$ or $c=0$.
 
 Assume $c\ne0$. Both real ranks are $d$. Both complex ranks are two when $d\ge2$. For $1\le k<d$ the nearest tensors in the real closure form a $(d-1)$-torus with exactly $d$ symmetric members. The symmetric members are also the closest binary forms with a real root of multiplicity at least $d-k+1$ in the Bombieri–Weyl metric.
 
@@ -48,7 +48,7 @@ Fix $d$, $c\ne0$ and $1\le k\le d$. Write each summand as a signed real coeffici
 
 Cap each absolute coefficient at $A\lvert c\rvert$. Define the excess by dividing the squared error by $\lvert c\rvert^2$ and subtracting the binomial sum above. Let $G(A)$ be the minimum excess over sums of $k$ products, and $G^{\rm sym}(A)$ the minimum for $k$ signed symmetric powers. The normalized minima are [independent of the nonzero amplitude](FlatteningBorderRank/Algebra/CapUniform.lean) at every $A\ge0$.
 
-Every coefficient in a minimizing sum of products has magnitude at least $\min\lbrace A,1\rbrace\lvert c\rvert$. Thus every term reaches the cap for $0\le A\le1$.
+At [zero cap](FlatteningBorderRank/Algebra/CapZero.lean) all coefficients vanish. The unique minimizing tensor is zero, with arbitrary unit factors. Every coefficient in a minimizing sum of products has magnitude at least $\min\lbrace A,1\rbrace\lvert c\rvert$. Thus every term reaches the cap for $0\le A\le1$.
 
 **For two terms, imposing symmetry costs nothing at any cap.** When $d\ge2$, any pair of products can be replaced by signed symmetric powers with the same absolute coefficients and no larger error. In the matrix case $d=2$ the normalized excess is $2(1-\min\lbrace A,1\rbrace)^2$.
 
@@ -58,7 +58,7 @@ $$
 G(A)=G^{\rm sym}(A)=d+2A^2(1-\cos^d\theta)-4A\sin(d\theta/2).
 $$
 
-**All optimal pairs are known for every positive cap when $d\ge3$.** They arise from one difference of symmetric powers by rotating the factors with phases of product one, interchanging the terms and compensating factor signs in the coefficients. The [minimizing tensors](FlatteningBorderRank/Algebra/CapPairModel.lean) form a $(d-1)$-torus with exactly $d$ symmetric points. Each has a unique two-term representation by unit products up to signs and order, even if the second representation has no coefficient bound.
+**All optimal pairs are known for every positive cap when $d\ge3$.** They arise from one difference of symmetric powers by rotating the factors with phases of product one, interchanging the terms and compensating factor signs in the coefficients. The [minimizing tensors](FlatteningBorderRank/Algebra/CapPairModel.lean) form a $(d-1)$-torus with exactly $d$ symmetric points. Every tensor on this torus has a unique two-term representation by unit products up to signs and order, even if the second representation has no coefficient bound.
 
 **For fixed $d,k$ with $2\le k<d$, the two minima agree at all sufficiently large finite caps.** Set $t=A^{-1/(k-1)}$. There is a function $F$ analytic at zero with
 
@@ -79,13 +79,21 @@ The [local description](FlatteningBorderRank/Algebra/PronyDimension.lean) is mor
 
 ## Symmetry breaking with three terms
 
-For $d\ge18$, $c\ne0$ and $0<A\le13/10$, **no minimizing tensor is symmetric**, even if the three summands are arbitrary products. The [minimum squared errors](FlatteningBorderRank/Algebra/TripleBreak.lean) over symmetric powers and over arbitrary products satisfy
+For $d\ge18$, $c\ne0$ and $0 < A\le13/10$, **no minimizing tensor is symmetric**. This excludes even symmetric sums of nonsymmetric products. The separate comparison of [minimum squared errors](FlatteningBorderRank/Algebra/TripleBreak.lean) restricts each product to a power on one side and allows general products on the other. Both problems use the same coefficient cap.
 
 $$
 E_d^{\rm sym}(A,c)-E_d(A,c)>\frac{A^2\lvert c\rvert^2}{100}.
 $$
 
-A [construction](FlatteningBorderRank/Algebra/TripleWitness.lean) singles out one slot. Conversely, suppose three products nearly cancel and the sum of their absolute weights, normalized by $A\lvert c\rvert$, stays above two by a fixed margin. Deleting [one exceptional slot](FlatteningBorderRank/Algebra/TripleSlot.lean) makes the remaining products nearly parallel up to sign.
+A [construction](FlatteningBorderRank/Algebra/TripleWitness.lean) singles out one slot. Conversely, divide all coefficients by $A\lvert c\rvert$. Suppose the weighted products nearly cancel and the sum of their absolute weights exceeds two by a fixed margin. Deleting [one exceptional slot](FlatteningBorderRank/Algebra/TripleSlot.lean) makes the remaining unit products nearly parallel up to sign.
+
+**How large is the loss from requiring powers?** Keep the amplitude nonzero and let $m_\infty=3-3\cdot 2^{-1/3}$. For positive caps with $\limsup_{d\to\infty} A_d\sqrt{m_\infty}\le1$, the [limit for powers](FlatteningBorderRank/Algebra/TripleSymLimit.lean) and the [limit for general products](FlatteningBorderRank/Algebra/TripleSublinear.lean) give
+
+$$
+\frac{E_d^{\rm sym}(A_d,c)-E_d(A_d,c)}{A_d^2\lvert c\rvert^2}\longrightarrow m_\infty.
+$$
+
+This sufficient condition allows the caps to approach $1/\sqrt{m_\infty}$ from above. The endpoint lies strictly between $5/4$ and $13/10$.
 
 For positive caps with $A_d/d\to a>0$, the scaled difference $d(E_d^{\rm sym}-E_d)/(A_d^2\lvert c\rvert^2)$ has a positive limit exactly for $a<a_{\ast}$. For $a\ge a_{\ast}$ this limit is zero. The [critical ratio](FlatteningBorderRank/Algebra/TripleCritical.lean) satisfies the [certified bounds](FlatteningBorderRank/Algebra/TripleDecimal.lean)
 
@@ -93,11 +101,11 @@ $$
 0.19805009405654215 < a_{\ast} < 0.19805009405654216.
 $$
 
-For every fixed $0<a<a_{\ast}$ and all sufficiently large $d$, the [strict gap and exclusion of symmetric outputs](FlatteningBorderRank/Algebra/TripleFrontier.lean) hold throughout $0<A\le ad$. Equality of the leading costs at larger ratios leaves the finite-order question open.
+For every fixed $0<a<a_{\ast}$ and all sufficiently large $d$, the [strict gap and exclusion of symmetric outputs](FlatteningBorderRank/Algebra/TripleFrontier.lean) hold throughout $0<A\le ad$. At each fixed order above three, sufficiently large caps admit an optimal sum of powers. Whether the first such cap divided by the order tends to the critical ratio remains open.
 
 ## An extremal problem for interpolation nodes
 
-The constant $V_k$ is the least sum of squares of $k$ centered real nodes with $\prod_{j\ne i}\lvert y_i-y_j\rvert\ge 1$ at each node. Equivalently, take any $k$ real numbers with $\sum_i x_i^2=1$ and form $\omega(X)=\prod_i(X-x_i)$. The largest possible value of $\min_i\lvert\omega'(x_i)\rvert$ is $(\sqrt{V_k})^{1-k}$. Its maximizers are the optimal nodes divided by $\sqrt{V_k}$, up to permutation.
+For $k\ge2$ the constant $V_k$ is the least sum of squares of $k$ centered real nodes with $\prod_{j\ne i}\lvert y_i-y_j\rvert\ge 1$ at each node. Equivalently, take any $k$ real numbers with $\sum_i x_i^2=1$ and form $\omega(X)=\prod_i(X-x_i)$. The largest possible value of $\min_i\lvert\omega'(x_i)\rvert$ is $(\sqrt{V_k})^{1-k}$. Its maximizers are the optimal nodes divided by $\sqrt{V_k}$, up to permutation.
 
 As $A\to\infty$, consider sums respecting the cap with excess divided by $G(A)$ tending to one. After relabeling the terms at each step, the absolute coefficients divided by $A\lvert c\rvert$ have the following limits.
 
@@ -107,9 +115,9 @@ As $A\to\infty$, consider sums respecting the cap with excess divided by $G(A)$ 
 | Odd $k\ge3$ | Scaled Chebyshev extrema | $1/2$ | $1$ |
 | Even $k\ge4$ | Endpoints and roots of a reflected Jacobi pair, scaled together | $a_{k-1}$ | $1$ |
 
-For odd $n=k-1\ge3$, an integral balance determines $0<a_n<1/2$. Along odd $n$ we have $n^3(1/2-a_n)\to 8/\pi^2$.
+For even $k\ge4$, put $n=k-1$. Then an integral balance determines $0<a_n<1/2$. Along odd $n$ we have $n^3(1/2-a_n)\to 8/\pi^2$.
 
-For example, with $k=11$ the **least** cap required to halve a small allowed excess grows by a factor tending to 32. This limit concerns fixed $d>11$.
+For example, with $k=11$ the **least** cap required to halve a small allowed excess in normalized squared error grows by a factor tending to 32. This limit concerns fixed $d>11$.
 
 ## Lean results for the harmonic family and the nodes
 
@@ -120,6 +128,7 @@ For example, with $k=11$ the **least** cap required to halve a small allowed exc
 | Limiting costs | [TripleLinear](FlatteningBorderRank/Algebra/TripleLinear.lean) · `tripleLinear`, [TripleSymLinear](FlatteningBorderRank/Algebra/TripleSymLinear.lean) · `tripleSymLinear`, [TripleSublinear](FlatteningBorderRank/Algebra/TripleSublinear.lean) · `tripleSublinear` |
 | Sharp ratio and uniform interval | [TripleCritical](FlatteningBorderRank/Algebra/TripleCritical.lean) · `tripleH_lt_iff`, [TripleFrontier](FlatteningBorderRank/Algebra/TripleFrontier.lean) · `gap_three_uniform` |
 | Local coordinates for each fixed minimizer | [PronyDimension](FlatteningBorderRank/Algebra/PronyDimension.lean) · `capMinimum_dimension` |
+| Zero cap and arbitrary unit factors | [CapZero](FlatteningBorderRank/Algebra/CapZero.lean) · `zeroCap_minimum`, `zeroCap_values` |
 | Coefficients at every cap | [CapSmall](FlatteningBorderRank/Algebra/CapSmall.lean) · `gap_weight_lower`, `gap_small_saturation` |
 | Two terms at every cap | [CapPair](FlatteningBorderRank/Algebra/CapPair.lean) · `pairLower`, `pairReach_witness`, `gap_pair_symmetry` |
 | Two terms in order two | [CapPairMatrix](FlatteningBorderRank/Algebra/CapPairMatrix.lean) · `gap_pair_matrix` |
@@ -195,7 +204,17 @@ On each cut, rows and columns of weight at most one cover the allowed entries. A
 
 A [single witness](FlatteningBorderRank/CutAttainment.lean) can have positive integer entries on the whole support and attain the largest rank that support permits on each cut. With $d=r-2$, its maximum flattening rank is $\min\lbrace d+2,2^{\lfloor d/2\rfloor}\rbrace$. In particular the maximum is eight for both six and seven qubits.
 
-The [full-coordinate count](FlatteningBorderRank/CutComparison.lean) can be stronger at small rank caps. For $2^m\le r<2^{m+1}$ it yields $\lceil 4^m/(m+1)\rceil$. It gives 171 at $r=32$, compared with 146 above. At $r=64$ the bounds are 586 and 632, respectively. For $r\ge3$, the weight-three count wins exactly at $13\le r\le15$, $21\le r\le31$ and $r\ge35$. The counts agree at $12$ and $20$.
+**Which qubit construction gives the strongest of three lower bounds?** Compare orders freely at a fixed rank cap $r\ge3$. The diagonal construction gives $r$. For $2^m\le r < 2^{m+1}$, the [full-coordinate count](FlatteningBorderRank/CutComparison.lean) gives $\lceil 4^m/(m+1)\rceil$ on $2m+1$ qubits. The diagonal beats this count only at $r=3,7$ and ties it only at $r=6$.
+
+The weight-three count above beats the diagonal exactly for $r\ge10$. It [beats both](FlatteningBorderRank/CutComparison.lean#L173) exactly at $13\le r\le15$, $21\le r\le31$ and $r\ge35$, and ties the stronger of the other two at $12$ and $20$. At $r=13$ the weight restriction first gives the larger bound. At $r=16$ the full-coordinate bound jumps from 16 to 52.
+
+| Cut bound | Diagonal | Full coordinates | Weight at most three |
+|---|---:|---:|---:|
+| 12 | 12 | **16** | **16** |
+| 13 | 13 | 16 | **20** |
+| 16 | 16 | **52** | 32 |
+| 32 | 32 | **171** | 146 |
+| 64 | 64 | 586 | **632** |
 
 There is also a [limit to this counting argument](FlatteningBorderRank/CutCounting.lean). Let $r\ge1$ and write $b=\sum_i(n_i-1)$ for positive local dimensions $n_i$. Suppose the entries on $U$ can be assigned arbitrary nonnegative integers while keeping the prefix flattening ranks at most $r$. The other entries may depend on the assignment. Then $\lvert U\rvert\le 1+b r^2$, so $k(b+1)<\lvert U\rvert$ forces $k<r^2$. The conclusion limits what the test can certify and gives no upper bound on the border rank.
 
@@ -207,7 +226,7 @@ $$
 
 For eight qubits at $r=10$, the successive bounds $1,2,4,8,10,8,4,2,1$ give at most 220 free coordinates, so this test can certify a lower bound of at most 25.
 
-- A [diagonal across one cut](FlatteningBorderRank/QubitDiagonal.lean) attains ordinary and complex border rank $r$ on $2t$ qubits for every $r\le2^t$. In particular, a uniform bound at $r=3$ must be at least three.
+- A [diagonal across one cut](FlatteningBorderRank/QubitDiagonal.lean) attains ordinary and complex border rank $r$ on $2u$ qubits for $u\ge1$ and $r\le2^u$. In particular, a uniform bound at $r=3$ must be at least three.
 - The [selected-coordinate obstruction](FlatteningBorderRank/Unequal.lean) applies to unequal positive local dimensions.
 - [LocalLower](FlatteningBorderRank/LocalLower.lean) proves `LocalLower.binary`, `LocalLower.quadratic` and `LocalLower.universal_bound`. For five qubits `LocalLower.five_qubits` gives a lower bound of six at $r=4$.
 - The [complex W tensor](FlatteningBorderRank/WExample.lean) has border rank two and ordinary rank $d$ for $d\ge2$.
@@ -224,7 +243,7 @@ lake build FlatteningBorderRank +SimApprox.Hilbert +SimApprox.Obstruction
 lake env lean -DautoImplicit=false -DwarningAsError=true checks/Verify.lean
 ```
 
-The checks cover all 2,000 explicitly named library declarations, including private lemmas and all three named instances, and 39 selected SimApprox declarations. Generated constructors, projections and anonymous examples have no separate checks. The final listing gives source locations from the compiled Lean modules.
+The checks cover all 2,012 explicitly named library declarations, including private lemmas and all three named instances, and 39 selected SimApprox declarations. Generated constructors, projections and anonymous examples have no separate checks. The final listing gives source locations from the compiled Lean modules.
 
 For each declaration, Lean prints the type (`#check`), a formatted view of the body or structure (`#print`), and its transitive axiom dependencies (`#print axioms`). The formatted output can abbreviate subterms with `⋯`. Follow the links in the [proof guide](FORMALIZATION.md) to read the source. The axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
 
