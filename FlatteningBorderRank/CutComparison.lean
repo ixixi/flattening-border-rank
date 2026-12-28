@@ -142,6 +142,46 @@ theorem crossover (h : 3 ≤ r) (hl : 2^m ≤ r) (hu : r < 2^(m+1)) :
     have : cubicCount 34 < fullCount 5 := by decide
     omega
 
+/-- Rounding introduces no tie with the diagonal bound on the range of the construction. -/
+theorem cubic_vs_diagonal (hr : 3 ≤ r) :
+    (cubicCount r < r ↔ r ≤ 9) ∧ (r < cubicCount r ↔ 10 ≤ r) := by
+  by_cases h : r ≤ 9
+  · interval_cases r <;> decide
+  have hq : r < cubicCount r := cubic_iff.mpr (by nlinarith)
+  omega
+
+/-- From m = 3 onward the full-array bound exceeds the diagonal bound. -/
+theorem full_vs_diagonal (h : 3 ≤ r) (hl : 2^m ≤ r) (hu : r < 2^(m+1)) :
+    (fullCount m < r ↔ r = 3 ∨ r = 7) ∧ (fullCount m = r ↔ r = 6) := by
+  by_cases hm : 3 ≤ m
+  · have he : 2*(m+1) ≤ 2^m := by
+      clear hl hu
+      induction m,hm using Nat.le_induction with
+      | base => decide
+      | succ m hm ih => rw [pow_succ]; omega
+    have hf : r < fullCount m := full_iff.mpr (by
+      calc
+        _ < 2^(m+1)*(m+1) := Nat.mul_lt_mul_of_pos_right hu (by omega)
+        _ = 2^m*(2*(m+1)) := by rw [pow_succ, mul_assoc]
+        _ ≤ (2^m)^2 := by rw [pow_two]; exact Nat.mul_le_mul_left _ he)
+    omega
+  have : m ≤ 2 := by omega
+  interval_cases m <;> norm_num [fullCount] at hl hu ⊢ <;> omega
+
+/-- Comparing the weight-three support to both other witnesses, for a uniform
+bound over all orders. The tying values remain exactly 12 and 20. -/
+theorem cubic_vs_both (h : 3 ≤ r) (hl : 2^m ≤ r) (hu : r < 2^(m+1)) :
+    (max (fullCount m) r < cubicCount r ↔
+      13 ≤ r ∧ r ≤ 15 ∨ 21 ≤ r ∧ r ≤ 31 ∨ 35 ≤ r) ∧
+    (max (fullCount m) r = cubicCount r ↔ r = 12 ∨ r = 20) := by
+  obtain ⟨hf,he⟩ := crossover h hl hu
+  obtain ⟨hd,hq⟩ := cubic_vs_diagonal h
+  omega
+
+theorem crossover_values :
+    (cubicCount 12, cubicCount 13, cubicCount 16) = (16,20,32) ∧
+    (fullCount 3, fullCount 4) = (16,52) := by decide
+
 end FlatteningBorderRank.LocalLower
 end
 end

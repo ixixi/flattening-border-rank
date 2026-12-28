@@ -107,3 +107,4 @@ public import FlatteningBorderRank.Algebra.TripleCritical
 public import FlatteningBorderRank.Algebra.TripleFrontier
 public import FlatteningBorderRank.Algebra.TripleSublinear
 public import FlatteningBorderRank.Algebra.TripleDecimal
+public import FlatteningBorderRank.Algebra.CapZero

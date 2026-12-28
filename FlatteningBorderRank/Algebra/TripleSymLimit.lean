@@ -64,8 +64,39 @@ theorem tripleGauss {θ : ℕ → ℝ} {x : ℝ} (hx : 0 < x)
     ring
   simpa using tendsto_one_add_pow_exp_of_tendsto hg
 
-theorem tripleSym_limit {A : ℕ → ℝ} (hA : ∀ᶠ d in atTop, 0 < A d ∧ A d ≤ 5/4) :
+theorem tripleSym_range :
+    5/4 < 1/√tripleInfinity ∧ 1/√tripleInfinity < 13/10 := by
+  have hp := sqrt_pos.mpr tripleInfinity_bound.1
+  constructor
+  · have hu : √tripleInfinity < 4/5 := by
+      rw [sqrt_lt tripleInfinity_bound.1.le (by norm_num)]
+      linarith [tripleInfinity_bound.2]
+    rw [lt_div_iff₀ hp]
+    linarith
+  · have hl : 10/13 < √tripleInfinity := by
+      rw [lt_sqrt (by norm_num)]
+      linarith [tripleM_numeric, (tripleM_close (by decide : 0 < 18)).2]
+    rw [div_lt_iff₀ hp]
+    linarith
+
+/-- The limsup condition is stated via eventual strict upper bounds.
+This also covers caps approaching the endpoint from above. -/
+theorem tripleSym_limit_limsup {A : ℕ → ℝ} (hA : ∀ᶠ d in atTop, 0 < A d)
+    (hb : ∀ B : ℝ, 1 < B → ∀ᶠ d in atTop, A d * √tripleInfinity < B) :
     Tendsto (fun d => tripleSymMin d (A d)) atTop (𝓝 tripleInfinity) := by
+  let B := fun d => max 1 (A d * √tripleInfinity)
+  have hB : Tendsto B atTop (𝓝 1) := by
+    refine tendsto_order.mpr ⟨fun x hx => Eventually.of_forall fun d =>
+      hx.trans_le (le_max_left _ _), fun x hx => ?_⟩
+    exact (hb x hx).mono fun _ hd => max_lt hx hd
+  let s := fun d => √tripleInfinity / B d
+  have hs : Tendsto s atTop (𝓝 √tripleInfinity) := by
+    have hv := (tendsto_const_nhds (x := √tripleInfinity)).div hB one_ne_zero
+    rw [div_one] at hv
+    exact hv
+  have hl := ((hs.const_mul 2).mul tripleM_limit.sqrt).sub (hs.pow 2)
+  rw [show 2*√tripleInfinity*√tripleInfinity - √tripleInfinity^2 = tripleInfinity by
+    linarith [sq_sqrt tripleInfinity_bound.1.le]] at hl
   let x := √(2*log 2/3)
   have hx : 0 < x := sqrt_pos.mpr (by linarith [log_pos (by norm_num : (1:ℝ)<2)])
   have hx' : x^2 = 2*log 2/3 := sq_sqrt (by linarith [log_pos (by norm_num : (1:ℝ)<2)])
@@ -83,17 +114,29 @@ theorem tripleSym_limit {A : ℕ → ℝ} (hA : ∀ᶠ d in atTop, 0 < A d ∧ A
   rw [show tripleBeta^4 = tripleBeta^3*tripleBeta by ring,tripleBeta_cube,
     show 3-4*exp (-log 2/3)+2*(1/2*tripleBeta) = tripleInfinity by unfold tripleInfinity tripleBeta; ring]
     at hw
-  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tripleM_limit hw
-  · filter_upwards [hA,eventually_ge_atTop 18] with d ha hd
-    have h₁ := tripleM_numeric.trans_le (tripleM_mono (by decide : 0 < 18) hd)
-    have h₂ := (tripleM_close (by omega : 0 < d)).2.trans_lt tripleInfinity_bound.2
-    have hr : √(tripleM d) ≤ 4/5 := by
-      rw [sqrt_le_iff]; constructor <;> linarith
-    have hs := triplePenalty (by omega : 2 ≤ d) ha.1 (sqrt_nonneg (tripleM d))
-      (by nlinarith [ha.1,ha.2])
-    linarith [sq_sqrt (show 0 ≤ tripleM d by linarith)]
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hl hw
+  · filter_upwards [hA,eventually_ge_atTop 2] with d ha hd
+    have hp : 0 < B d := zero_lt_one.trans_le (le_max_left _ _)
+    have hds : A d * s d ≤ 1 := by
+      unfold s
+      rw [← mul_div_assoc, div_le_iff₀ hp, one_mul]
+      exact le_max_right _ _
+    exact triplePenalty hd ha (div_nonneg (sqrt_nonneg _) hp.le) hds
   · filter_upwards [hA,eventually_gt_atTop 0] with d ha hd
-    refine (tripleSym_trial hd ha.1 (by norm_num : (0:ℝ) ≤ 1) le_rfl (hθ d hd)).trans_eq ?_
+    refine (tripleSym_trial hd ha (by norm_num : (0:ℝ) ≤ 1) le_rfl (hθ d hd)).trans_eq ?_
     ring
+
+theorem tripleSym_limit_edge {A : ℕ → ℝ}
+    (hA : ∀ᶠ d in atTop, 0 < A d ∧ A d * √tripleInfinity ≤ 1) :
+    Tendsto (fun d => tripleSymMin d (A d)) atTop (𝓝 tripleInfinity) :=
+  tripleSym_limit_limsup (hA.mono fun _ h => h.1)
+    fun _ hB => hA.mono fun _ h => h.2.trans_lt hB
+
+theorem tripleSym_limit {A : ℕ → ℝ} (hA : ∀ᶠ d in atTop, 0 < A d ∧ A d ≤ 5/4) :
+    Tendsto (fun d => tripleSymMin d (A d)) atTop (𝓝 tripleInfinity) := by
+  apply tripleSym_limit_edge
+  filter_upwards [hA] with d h
+  exact ⟨h.1, (le_div_iff₀ (sqrt_pos.mpr tripleInfinity_bound.1)).mp
+    (h.2.trans tripleSym_range.1.le)⟩
 
 end FlatteningBorderRank.RealExample

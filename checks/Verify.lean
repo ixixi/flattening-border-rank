@@ -229,6 +229,7 @@ import all FlatteningBorderRank.Algebra.TripleCritical
 import all FlatteningBorderRank.Algebra.TripleFrontier
 import all FlatteningBorderRank.Algebra.TripleSublinear
 import all FlatteningBorderRank.Algebra.TripleDecimal
+import all FlatteningBorderRank.Algebra.CapZero
 import all SimApprox.Basic
 import all SimApprox.Hilbert
 import all SimApprox.Obstruction
@@ -2618,6 +2619,9 @@ audit Paths.fitting_split
 -- FlatteningBorderRank.Algebra.TripleSymLimit
 audit RealExample.tripleRounded
 audit RealExample.tripleGauss
+audit RealExample.tripleSym_range
+audit RealExample.tripleSym_limit_limsup
+audit RealExample.tripleSym_limit_edge
 audit RealExample.tripleSym_limit
 
 -- FlatteningBorderRank.Algebra.TripleLinear
@@ -2773,6 +2777,19 @@ audit RealExample.tripleSublinear
 audit RealExample.tripleSample
 audit RealExample.tripleTangent
 audit RealExample.tripleDecimal
+
+-- FlatteningBorderRank.Algebra.CapZero
+audit RealExample.zeroCap_weights
+audit RealExample.zeroCap_tensor
+audit RealExample.zeroCap_gap
+audit RealExample.zeroCap_minimum
+audit RealExample.zeroCap_values
+
+-- Further lower bounds from FlatteningBorderRank.CutComparison
+audit LocalLower.cubic_vs_diagonal
+audit LocalLower.full_vs_diagonal
+audit LocalLower.cubic_vs_both
+audit LocalLower.crossover_values
 
 -- Output for comparing the audit list with the compiled source declarations.
 -- Recover source locations from the elaborated modules. Structure
