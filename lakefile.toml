@@ -17,3 +17,7 @@ rev = "31eb58f63068f8aaebdedcdc314776710d4035bf"
 
 [[lean_lib]]
 name = "FlatteningBorderRank"
+
+[[lean_lib]]
+name = "HarmonicReview"
+roots = ["HarmonicReview.Challenge", "HarmonicReview.Solution"]

@@ -259,3 +259,19 @@ for paper in approximation nodes symmetry breaking flattenings; do
   done
 done
 ```
+
+## Comparator
+
+The [challenge](HarmonicReview/Challenge.lean) states ten representative theorems from the five papers using only Mathlib. The [solution](HarmonicReview/Solution.lean) proves them using the library above. See [formalization.yaml](formalization.yaml) for the scope of each statement and [comparator.json](comparator.json) for the comparison targets.
+
+## Zenodo records and licenses
+
+The five papers by YURI ODAGIRI, including their TeX sources and PDFs, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code and project configuration are licensed under [Apache-2.0](LICENSE).
+
+| Paper | Zenodo DOI |
+|---|---|
+| Error | [10.5281/zenodo.25720623](https://doi.org/10.5281/zenodo.25720623) |
+| Nodes | [10.5281/zenodo.25720625](https://doi.org/10.5281/zenodo.25720625) |
+| Symmetry | [10.5281/zenodo.25720628](https://doi.org/10.5281/zenodo.25720628) |
+| Breaking | [10.5281/zenodo.25720630](https://doi.org/10.5281/zenodo.25720630) |
+| Cuts | [10.5281/zenodo.25720637](https://doi.org/10.5281/zenodo.25720637) |

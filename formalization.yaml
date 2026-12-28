@@ -1,0 +1,318 @@
+version: v0.4
+project:
+  name: Real Tensor Approximation and Rank Bounds from All Flattenings
+  description: >-
+    How well can a sum of products approximate a symmetric tensor, and when
+    can the best sum be symmetric? For the real binary harmonic tensor
+    T = Re(c (1,i)^{⊗d}) with c complex and order d ≥ 1, fix a nonnegative
+    rank budget k. The infimum of squared Frobenius error at real rank at
+    most k is |c|² times the sum of entries k through d−1 in row d−1 of
+    Pascal's triangle, indexed from zero. We characterize
+    attainment and prove that the infimum is always attained at real border
+    rank at most k. For c ≠ 0 we also bound each coefficient in magnitude
+    by A|c|, with real unit factors. The infimum for two powers equals
+    that for two arbitrary products for d ≥ 2 and A ≥ 0. With three products, d ≥ 18
+    and 0 < A ≤ 13/10, every minimizing tensor breaks symmetry. A related
+    interpolation problem asks which monic polynomials of degree at least
+    two with all roots real and their squares summing to one maximize the
+    least absolute derivative at a root. For each degree the maximizing
+    polynomial is unique. For general real and complex tensors we bound
+    ordinary rank over the input field and complex border rank
+    from the ranks of all matrix flattenings. A path expansion gives an
+    order-independent border bound. Examples on qubits force at least
+    quadratic growth in the allowed flattening rank.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
+classification:
+  arxiv: [math.FA, math.CA, math.RA]
+  msc2020: [15A69, 41A50, 41A29, 26C10]
+sources:
+  - title: Exact Low-Rank Approximation Errors for Real Binary Harmonic Tensors
+    authors: [YURI ODAGIRI]
+    id: https://doi.org/10.5281/zenodo.25720623
+    type: paper
+    location: Theorem 1.2
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: The Comparator selection for Error covers the ordinary-rank infimum, the border-rank minimum and the criterion for attainment.
+  - title: Maximizing the Minimum Absolute Derivative at the Roots of a Polynomial
+    authors: [YURI ODAGIRI]
+    id: https://doi.org/10.5281/zenodo.25720625
+    type: paper
+    location: Theorem 1.1
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: The Comparator selection for Nodes covers existence and characterization of all maximizing tuples up to permutation.
+  - title: Symmetry and Uniqueness in Coefficient-Constrained Approximation of Binary Harmonic Tensors
+    authors: [YURI ODAGIRI]
+    id: https://doi.org/10.5281/zenodo.25720628
+    type: paper
+    location: Theorem 1.1
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: The Comparator selection for Symmetry covers the two-term comparison including order two.
+  - title: Symmetry Breaking in Three-Term Approximation of Binary Harmonic Tensors
+    authors: [YURI ODAGIRI]
+    id: https://doi.org/10.5281/zenodo.25720630
+    type: paper
+    location: Theorem 1.1
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: The Comparator selection for Breaking covers the strict gap and the absence of any symmetric minimizing tensor.
+  - title: A Path Expansion for Tensor Rank from All Flattenings and a Quadratic Lower Bound for Qubits
+    authors: [YURI ODAGIRI]
+    id: https://doi.org/10.5281/zenodo.25720637
+    type: paper
+    location: Theorems 1.1 and 1.2
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: The Comparator selection for Cuts covers path estimates and the quadratic obstruction on qubits.
+  - title: Exact local restrictions and unbounded tensor rank
+    authors: [Z. Nie]
+    id: https://github.com/GhoulRabbit/exact-restrictions-tensor-rank/tree/v1.0
+    type: paper
+    location: Theorem 1.1, Proposition 1.2 and Lemma 2.1
+    relationship: background
+    note: >-
+      The real rank and real border rank of the harmonic example with c = 1
+      were known. Cuts also discusses the use of a common minor across cuts.
+  - title: Real symmetric tensors of order d and real border rank at most d+1 have equal ordinary and symmetric border rank
+    authors: [A. R. Pullagurla]
+    id: https://doi.org/10.5281/zenodo.25544847
+    type: paper
+    location: Lemma 7(a)
+    relationship: background
+    note: Real border rank and a signed power decomposition for nonzero amplitude and d ≥ 2.
+  - title: Tensor rank and the ill-posedness of the best low-rank approximation problem
+    authors: [V. de Silva, L.-H. Lim]
+    id: https://arxiv.org/abs/math/0607647v2
+    type: paper
+    location: Theorem 8.1
+    relationship: background
+    note: Nonattainment for d = 3, k = 2 and nonzero amplitude was already a consequence of this theorem.
+  - title: Sur certains problèmes de maximum de Stieltjes
+    authors: [T. Popoviciu]
+    id: https://ictp.acad.ro/on-some-maximum-problems-of-stieltjes/
+    type: paper
+    location: Theorem XIII
+    relationship: background
+    note: Schur's problem maximizes the discriminant with a bound on the sum of squared roots.
+  - title: Sharp van der Corput estimates and minimal divided differences
+    authors: [K. Rogers]
+    id: https://arxiv.org/abs/math/0311013v1
+    type: paper
+    location: Theorem 3
+    relationship: background
+    note: The objective on an interval is the sum of absolute reciprocal derivatives.
+  - title: Best rank one approximation of real symmetric tensors can be chosen symmetric
+    authors: [S. Friedland]
+    id: https://arxiv.org/abs/1110.5689v3
+    type: paper
+    location: Theorem 9
+    relationship: background
+    note: The symmetry question for one term has a general positive answer.
+  - title: Optimal orthogonal approximations to symmetric tensors cannot always be chosen symmetric
+    authors: [O. Mickelin, S. Karaman]
+    id: https://arxiv.org/abs/1906.06407v1
+    type: paper
+    location: Theorem 4.13
+    relationship: background
+    note: This example imposes orthogonality. Breaking imposes separate bounds on coefficients.
+  - title: Uniform multipartite border rank from ranks across every bipartition
+    authors: [Z. He]
+    id: https://github.com/eli3360593302-hue/published-preprints/blob/359c06abbe005552450f5cf09167c0127f8e481e/papers/n03-22850/v1.0/Uniform%20multipartite%20border%20rank%20from%20ranks%20across%20every%20bipartition.pdf
+    type: paper
+    location: Theorem 1 and Sections 1.1–1.2
+    relationship: adapts
+    note: Earlier uniform border bound and contraction argument. Cuts uses the varying-cut minor method.
+  - title: All-cut Schmidt-rank stability and bounded product decompositions
+    authors: [Erald Cala]
+    id: https://doi.org/10.5281/zenodo.24980107
+    type: paper
+    location: Theorem 1 and Section 2
+    relationship: adapts
+    note: Cuts compares the earlier bounds and uses the common-minor argument for the matrix products.
+  - title: Tensor rank from all flattenings and the limits of counting free coordinates
+    authors: [YURI ODAGIRI]
+    id: https://github.com/ixixi/flattening-border-rank/blob/v1.1.0/paper/flattenings.tex
+    type: paper
+    location: Theorem 1.1
+    relationship: adapts
+    note: Cuts retains the earlier interpolation bounds for comparison and adds the path expansion.
+  - title: Simultaneous Approximation by Tensors of Bounded Flattening Rank
+    authors: [YURI ODAGIRI]
+    id: https://doi.org/10.5281/zenodo.25703082
+    type: paper
+    location: Theorem 1.1, equation (2), and Lemma 2.1
+    relationship: adapts
+    note: >-
+      Cuts uses the contraction technique and applies the simultaneous approximation
+      theorem in Corollary 8.1. That corollary is outside the Comparator selection.
+related_formalizations:
+  - id: https://github.com/ixixi/flattening-border-rank/tree/86eb449c350a962a099f63454f66ef8f872989ad
+    relationship: builds-on
+    note: >-
+      Release v1.2.1 contains the five papers and the substantive proofs. Its parent
+      https://github.com/ixixi/flattening-border-rank/tree/827d6e6cb16712d6fda4d5f9957e68de27e23f2f
+      fixes the Lean library but retains older papers. The present submission adds
+      standalone challenge statements and proves them from that library.
+  - id: https://github.com/ixixi/simultaneous-flattening-approximation/tree/31eb58f63068f8aaebdedcdc314776710d4035bf
+    relationship: builds-on
+    note: >-
+      SimApprox v1.1.0 supplies the tensor coordinates, flattenings, squared
+      Frobenius norm and the theorem used in the common approximation result.
+status:
+  scope: >-
+    The library covers the results indexed in FORMALIZATION.md for all five
+    papers. Comparator targets ten theorems in HarmonicReview.Solution. The
+    alignment entries describe just these statements. Counts exclude the ten
+    deliberate proof placeholders in HarmonicReview.Challenge. The papers and
+    library were developed together. The literature comparisons in the papers
+    document the scope of the search. Overall priority remains unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: HarmonicReview.optimal_glb
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HarmonicReview.optimal_minimum
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HarmonicReview.optimal_attained_iff
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HarmonicReview.leastNodeDerivative_max
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HarmonicReview.gap_pair_symmetry
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HarmonicReview.gap_three_break
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HarmonicReview.gap_three_asymmetric
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HarmonicReview.path_complex
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HarmonicReview.path_real
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HarmonicReview.quadratic
+      file: HarmonicReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: Lean 4.37.1, Lake, Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf and SimApprox v1.1.0.
+    - method: other
+      tool_setup: AI-generated mathematical notes and editorial feedback supplied by the author.
+  notes: >-
+    YURI ODAGIRI directed the project. AI systems generated most of the work.
+    Supplied notes proposed the binomial formula, interpolation grids, large-cap
+    asymptotics, a three-term construction and obstruction for powers, and the
+    path expansion. AI feedback suggested refinements and additional questions.
+    Codex agents developed proofs, including the argument on words of weight at
+    most three, formalized the results, searched the literature, wrote and typeset
+    the papers, drew the diagrams and prepared the Comparator files. Each paper
+    gives a more detailed account of these contributions.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex (GPT-6)]
+  notes: >-
+    Separate agents reviewed the five papers and their correspondence to the Lean
+    library through release v1.2.1. The author checked and understood parts of
+    the work. The Comparator files were prepared after that review.
+fidelity:
+  divergences: >-
+    Tensors use finite coordinates and border rank uses Euclidean closure.
+    The ten statements select parts of the cited theorems. Error selects the
+    infimum, minimum and attainment criterion. Nodes selects existence, centering
+    and uniqueness up to permutation, leaving the value and explicit grids to the
+    library. Symmetry selects equality of the two infima. For both capped problems
+    the factors are real unit vectors, the coefficients are signed with magnitudes
+    at most A|c|, and c ≠ 0. Lean divides squared error by |c|² and subtracts the
+    same binomial tail for both classes. Hence the strict difference in Breaking
+    is normalized by |c|². Cuts selects the path estimates separately over the
+    two fields, omitting the additional elementary expansion bound. Its lower
+    bound selects existence for each excluded budget. The specified positive
+    support and simultaneous saturation of cut ranks appear in the library.
+acknowledgements: Lean, Mathlib and their contributors.
+alignment:
+  namespace: HarmonicReview
+  statements:
+    - source: Error, Theorem 1.2
+      lean: HarmonicReview.optimal_glb
+      module: HarmonicReview.Solution
+      status: proved
+      note: For d ≥ 1, c complex and k ≥ 0, the squared-error infimum at real rank at most k is |c|² times the unnormalized binomial tail from k through d−1. An empty tail is zero.
+    - source: Error, Theorem 1.2
+      lean: HarmonicReview.optimal_minimum
+      module: HarmonicReview.Solution
+      status: proved
+      note: The same value is a minimum under the real border rank constraint for every such d, c and k.
+    - source: Error, Theorem 1.2
+      lean: HarmonicReview.optimal_attained_iff
+      module: HarmonicReview.Solution
+      status: proved
+      note: The ordinary-rank infimum is attained exactly when k = 0, k = 1, k ≥ d or c = 0.
+    - source: Nodes, Theorem 1.1
+      lean: HarmonicReview.leastNodeDerivative_max
+      module: HarmonicReview.Solution
+      status: proved
+      note: For k ≥ 2 real roots of a monic polynomial of degree k with sum of squared roots one, a centered tuple maximizes the least absolute derivative at the roots. Equality holds exactly for its permutations. The comparison includes repeated roots.
+    - source: Symmetry, Theorem 1.1
+      lean: HarmonicReview.gap_pair_symmetry
+      module: HarmonicReview.Solution
+      status: proved
+      note: For d ≥ 2 and A ≥ 0 the infimum with two products equals that with two powers, including at zero cap.
+    - source: Breaking, Theorem 1.1
+      lean: HarmonicReview.gap_three_break
+      module: HarmonicReview.Solution
+      status: proved
+      note: For d ≥ 18 and 0 < A ≤ 13/10 the normalized infimum for three powers exceeds that for three products by more than A²/100.
+    - source: Breaking, Theorem 1.1
+      lean: HarmonicReview.gap_three_asymmetric
+      module: HarmonicReview.Solution
+      status: proved
+      note: In the same range the three-product optimum is attained and every minimizing tensor fails invariance under some permutation of the axes.
+    - source: Cuts, Theorem 1.1
+      lean: HarmonicReview.path_complex
+      module: HarmonicReview.Solution
+      status: proved
+      note: For a complex tensor of order d ≥ 1 suppose all cuts have rank at most r and singleton cuts at most ℓ, with r, ℓ ≥ 2. Write t = min(d, 2r−2), F = (3^r−1)/2 and B = ℓ^max(t−2,0) F. Complex border rank is at most B and at most ℓ^(2r−4) F. Ordinary complex rank is at most (d−t+1) B.
+    - source: Cuts, Theorem 1.1
+      lean: HarmonicReview.path_real
+      module: HarmonicReview.Solution
+      status: proved
+      note: For a real tensor under the same cut bounds over the reals, both border bounds apply after complexification. The ordinary bound holds over the reals.
+    - source: Cuts, Theorem 1.2
+      lean: HarmonicReview.quadratic
+      module: HarmonicReview.Solution
+      status: proved
+      note: For r ≥ 3 and each natural k with 6k + 5r < r² + 12 there is a tensor with nonnegative integer entries on r−2 binary sites whose complex flattenings all have rank at most r and whose complex border rank exceeds k.

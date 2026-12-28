@@ -1,0 +1,21 @@
+{
+  "challenge_module": "HarmonicReview.Challenge",
+  "solution_module": "HarmonicReview.Solution",
+  "theorem_names": [
+    "HarmonicReview.optimal_glb",
+    "HarmonicReview.optimal_minimum",
+    "HarmonicReview.optimal_attained_iff",
+    "HarmonicReview.leastNodeDerivative_max",
+    "HarmonicReview.gap_pair_symmetry",
+    "HarmonicReview.gap_three_break",
+    "HarmonicReview.gap_three_asymmetric",
+    "HarmonicReview.path_complex",
+    "HarmonicReview.path_real",
+    "HarmonicReview.quadratic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
