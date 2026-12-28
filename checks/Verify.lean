@@ -94,6 +94,58 @@ import all FlatteningBorderRank.Algebra.GapFeasible
 import all FlatteningBorderRank.Algebra.GapResidual
 import all FlatteningBorderRank.Algebra.GapEstimateRate
 import all FlatteningBorderRank.Algebra.GapTwoSided
+import all FlatteningBorderRank.Algebra.CapAction
+import all FlatteningBorderRank.Algebra.CapAligned
+import all FlatteningBorderRank.Algebra.CapAnalytic
+import all FlatteningBorderRank.Algebra.CapAveraging
+import all FlatteningBorderRank.Algebra.CapBaseExpansion
+import all FlatteningBorderRank.Algebra.CapBranch
+import all FlatteningBorderRank.Algebra.CapBranchData
+import all FlatteningBorderRank.Algebra.CapBridge
+import all FlatteningBorderRank.Algebra.CapCentering
+import all FlatteningBorderRank.Algebra.CapChart
+import all FlatteningBorderRank.Algebra.CapClassification
+import all FlatteningBorderRank.Algebra.CapCoefficients
+import all FlatteningBorderRank.Algebra.CapComparison
+import all FlatteningBorderRank.Algebra.CapConvex
+import all FlatteningBorderRank.Algebra.CapCritical
+import all FlatteningBorderRank.Algebra.CapDefs
+import all FlatteningBorderRank.Algebra.CapDifferential
+import all FlatteningBorderRank.Algebra.CapDilation
+import all FlatteningBorderRank.Algebra.CapElementary
+import all FlatteningBorderRank.Algebra.CapErrorDeriv
+import all FlatteningBorderRank.Algebra.CapEvenSeries
+import all FlatteningBorderRank.Algebra.CapExamples
+import all FlatteningBorderRank.Algebra.CapExpansion
+import all FlatteningBorderRank.Algebra.CapFrame
+import all FlatteningBorderRank.Algebra.CapGlobal
+import all FlatteningBorderRank.Algebra.CapImplicit
+import all FlatteningBorderRank.Algebra.CapLayer
+import all FlatteningBorderRank.Algebra.CapMain
+import all FlatteningBorderRank.Algebra.CapMoments
+import all FlatteningBorderRank.Algebra.CapMotion
+import all FlatteningBorderRank.Algebra.CapMultipliers
+import all FlatteningBorderRank.Algebra.CapParity
+import all FlatteningBorderRank.Algebra.CapPenalty
+import all FlatteningBorderRank.Algebra.CapPermutations
+import all FlatteningBorderRank.Algebra.CapPhase
+import all FlatteningBorderRank.Algebra.CapQuadratic
+import all FlatteningBorderRank.Algebra.CapRaw
+import all FlatteningBorderRank.Algebra.CapReduced
+import all FlatteningBorderRank.Algebra.CapReference
+import all FlatteningBorderRank.Algebra.CapReflection
+import all FlatteningBorderRank.Algebra.CapRegular
+import all FlatteningBorderRank.Algebra.CapRepair
+import all FlatteningBorderRank.Algebra.CapSecond
+import all FlatteningBorderRank.Algebra.CapStabilizer
+import all FlatteningBorderRank.Algebra.CapStationary
+import all FlatteningBorderRank.Algebra.CapSupport
+import all FlatteningBorderRank.Algebra.CapSymmetry
+import all FlatteningBorderRank.Algebra.CapTorus
+import all FlatteningBorderRank.Algebra.CapUniform
+import all FlatteningBorderRank.Algebra.CapVariance
+import all FlatteningBorderRank.Algebra.NodeExtremal
+import all FlatteningBorderRank.LocalLower
 import all SimApprox.Basic
 import all SimApprox.Hilbert
 import all SimApprox.Obstruction
@@ -1411,6 +1463,518 @@ audit RealExample.GapConvergence.fourth_order
 audit RealExample.gap_lower_rate
 audit RealExample.gap_two_sided_rate
 audit RealExample.gap_scaled_rate
+
+-- FlatteningBorderRank.Algebra.CapAction
+audit RealExample.capRotate
+audit RealExample.CapMinimum
+audit RealExample.capRotate_continuous
+audit RealExample.capRotate_inverse
+audit RealExample.capRotate_one
+audit RealExample.capRotate_mul
+audit RealExample.capRotate_weighted
+audit RealExample.capRotate_target
+audit RealExample.CapMinimum.rotate
+audit RealExample.capRotate_reorder
+audit RealExample.capRotate_sign
+audit RealExample.capRotate_trunc
+audit RealExample.capRotate_cancel
+audit RealExample.symmWeighted
+
+-- FlatteningBorderRank.Algebra.CapAligned
+audit RealExample.CapAligned
+audit RealExample.capCommonFrame
+audit RealExample.capComparison
+
+-- FlatteningBorderRank.Algebra.CapAnalytic
+audit RealExample.capBasis_coeff
+audit RealExample.capPhase_analytic
+audit RealExample.capLow_analytic
+audit RealExample.capWeight_analytic
+audit RealExample.capHigh_analytic
+audit RealExample.capL_analytic
+audit RealExample.capG_analytic
+
+-- FlatteningBorderRank.Algebra.CapAveraging
+audit RealExample.GapCongr.powers
+audit RealExample.GapCongr.quadratic
+audit RealExample.capProduct
+audit RealExample.capAverageMoment
+audit RealExample.capAverageLength
+
+-- FlatteningBorderRank.Algebra.CapBaseExpansion
+audit RealExample.capHigh_top_second
+audit RealExample.capHigh_base_top
+audit RealExample.capHigh_base_first
+audit RealExample.capHigh_base_later
+audit RealExample.capG_second
+audit RealExample.capLayer_second
+audit RealExample.capFixed
+audit RealExample.capL_second
+
+-- FlatteningBorderRank.Algebra.CapBranch
+audit RealExample.capLift_continuous
+audit RealExample.CapLocal.value
+audit RealExample.capBranch
+
+-- FlatteningBorderRank.Algebra.CapBranchData
+audit RealExample.CapBranch
+
+-- FlatteningBorderRank.Algebra.CapBridge
+audit RealExample.capHit_iff
+audit RealExample.CapBranch.injective
+audit RealExample.CapBranch.upper
+audit RealExample.CapBranch.compare
+
+-- FlatteningBorderRank.Algebra.CapCentering
+audit RealExample.capRecenter
+audit RealExample.capRay
+audit RealExample.capRay_coe
+audit RealExample.capRay_zero
+audit RealExample.capRay_continuous
+audit RealExample.capOrient
+audit RealExample.capOrient_phase
+audit RealExample.capOrient_rotation
+audit RealExample.capAligned_of_slopes
+
+-- FlatteningBorderRank.Algebra.CapChart
+audit RealExample.capCollect
+audit RealExample.capChart_cost
+audit RealExample.capForward
+audit RealExample.capPhase_root
+audit RealExample.CapAligned.inverse
+audit RealExample.capPhase_tendsto
+
+-- FlatteningBorderRank.Algebra.CapClassification
+audit RealExample.CapBranch.model_uniform
+audit RealExample.capModel_uniform
+audit RealExample.capClassification
+
+-- FlatteningBorderRank.Algebra.CapCoefficients
+audit RealExample.capMass
+audit RealExample.capWeightedSquares
+audit RealExample.capB
+audit RealExample.capLinear
+audit RealExample.capCubic
+audit RealExample.CapBranch.mass
+audit RealExample.CapBranch.spread
+audit RealExample.CapBranch.correction
+
+-- FlatteningBorderRank.Algebra.CapComparison
+audit RealExample.GapCongr.timesScale
+audit RealExample.capCoordinates
+audit RealExample.capLowCongr
+audit RealExample.capScoreCongr
+audit RealExample.capSavings
+audit RealExample.capEqual
+
+-- FlatteningBorderRank.Algebra.CapConvex
+audit RealExample.CapOpt.curv_add
+audit RealExample.CapOpt.two_scale_curvature
+audit RealExample.CapOpt.two_scale_strict
+
+-- FlatteningBorderRank.Algebra.CapCritical
+audit RealExample.capLag_support
+audit RealExample.capRegularity
+
+-- FlatteningBorderRank.Algebra.CapDefs
+audit RealExample.CapVars
+audit RealExample.capCenter
+audit RealExample.capFlip
+audit RealExample.capRev
+audit RealExample.capPhase
+audit RealExample.capLow
+audit RealExample.capWeight
+audit RealExample.capRest
+audit RealExample.capHigh
+audit RealExample.capQ
+audit RealExample.capL
+audit RealExample.capG
+
+-- FlatteningBorderRank.Algebra.CapDifferential
+audit RealExample.CapOpt.rightInverse
+audit RealExample.CapOpt.dual_dim
+audit RealExample.CapOpt.partial_analytic
+audit RealExample.CapOpt.curv
+audit RealExample.CapOpt.curv_smul
+audit RealExample.CapOpt.curv_cont
+audit RealExample.CapOpt.line_deriv
+audit RealExample.CapOpt.deriv_line
+audit RealExample.CapOpt.deriv_line_zero
+audit RealExample.CapOpt.curv_line
+audit RealExample.CapOpt.mean_value
+audit RealExample.CapOpt.support
+
+-- FlatteningBorderRank.Algebra.CapDilation
+audit RealExample.CapChange
+audit RealExample.CapChange.refl
+audit RealExample.CapChange.add
+audit RealExample.CapChange.mul
+audit RealExample.CapChange.pow
+audit RealExample.CapChange.finSum
+audit RealExample.CapChange.congr
+audit RealExample.capInjective
+audit RealExample.capBasis_limit
+audit RealExample.capDilationNumerator
+audit RealExample.capNumerator
+audit RealExample.capDilationChange
+audit RealExample.capDilation
+audit RealExample.capDilationMoments
+
+-- FlatteningBorderRank.Algebra.CapElementary
+audit RealExample.capElementary
+audit RealExample.capElementary_insert
+audit RealExample.capElementary_four
+audit RealExample.capE_elementary
+audit RealExample.capE_small
+
+-- FlatteningBorderRank.Algebra.CapErrorDeriv
+audit RealExample.capL_eps
+audit RealExample.capG_eps
+audit RealExample.CapBranch.eps_deriv
+audit RealExample.CapBranch.quadratic_cost
+
+-- FlatteningBorderRank.Algebra.CapEvenSeries
+audit RealExample.CapOpt.even_series
+
+-- FlatteningBorderRank.Algebra.CapExamples
+audit RealExample.capFourth_small
+audit RealExample.capFive
+audit RealExample.capB_examples
+
+-- FlatteningBorderRank.Algebra.CapExpansion
+audit RealExample.CapSecond.congr
+audit RealExample.CapBranch.lag_fixed
+audit RealExample.CapBranch.lag_motion
+audit RealExample.CapBranch.capL_branch
+audit RealExample.CapBranch.initial_value
+audit RealExample.CapBranch.first_slope
+audit RealExample.CapBranch.second_slope
+audit RealExample.CapBranch.expansion
+
+-- FlatteningBorderRank.Algebra.CapFrame
+audit RealExample.capFrame
+audit RealExample.capDirection
+audit RealExample.capConstruct
+
+-- FlatteningBorderRank.Algebra.CapGlobal
+audit RealExample.CapBranch.global_minimum
+audit RealExample.CapBranch.aligned
+audit RealExample.CapBranch.common
+audit RealExample.CapBranch.minimum_value
+audit RealExample.CapBranch.ordered
+audit RealExample.CapBranch.saturation
+
+-- FlatteningBorderRank.Algebra.CapImplicit
+audit RealExample.CapOpt.Regular
+audit RealExample.CapOpt.Regular.solve
+audit RealExample.CapOpt.Regular.minimum
+
+-- FlatteningBorderRank.Algebra.CapLayer
+audit RealExample.capMoments
+audit RealExample.capWeight_unique
+audit RealExample.capWeight_split
+audit RealExample.capHigh_factor
+audit RealExample.capWeight_zero
+audit RealExample.capHigh_zero
+audit RealExample.capLow_top
+audit RealExample.capG_zero_eps
+audit RealExample.capL_zero_eps
+audit RealExample.capL_zero
+audit RealExample.capG_zero
+
+-- FlatteningBorderRank.Algebra.CapMain
+audit RealExample.capActive_count
+audit RealExample.gap_profiles
+audit RealExample.gap_saturation
+audit RealExample.gap_analytic
+audit RealExample.gap_sixth
+audit RealExample.gap_three_two_sixth
+
+-- FlatteningBorderRank.Algebra.CapMoments
+audit RealExample.nodeDiff_four
+audit RealExample.capFourthSum
+audit RealExample.capE
+audit RealExample.capMoment_four
+audit RealExample.capBasis_second
+audit RealExample.capLow_base
+audit RealExample.capWeight_base
+audit RealExample.capWeight_second
+
+-- FlatteningBorderRank.Algebra.CapMotion
+audit RealExample.capTendsto_sq
+audit RealExample.capSecond_motion
+audit RealExample.CapBranch.tendsto_X
+audit RealExample.CapBranch.tendsto_DS
+audit RealExample.CapBranch.displacement
+audit RealExample.CapBranch.phase_deriv
+audit RealExample.CapBranch.gradient_limit
+
+-- FlatteningBorderRank.Algebra.CapMultipliers
+audit RealExample.capActive
+audit RealExample.capActiveDecidable
+audit RealExample.capActive_succ
+audit RealExample.capActive_rev
+audit RealExample.capActive_iff
+audit RealExample.chebMu_pos
+audit RealExample.nodeSlope_kernel
+audit RealExample.capSlope_injective
+audit RealExample.capSlope_certificate
+audit RealExample.capMultipliers
+
+-- FlatteningBorderRank.Algebra.CapParity
+audit RealExample.CapBranch.weights_even
+audit RealExample.CapBranch.weights_analytic
+audit RealExample.CapBranch.reflected
+audit RealExample.CapBranch.odd_moments
+
+-- FlatteningBorderRank.Algebra.CapPenalty
+audit RealExample.capShiftCongr
+audit RealExample.capPairCongr
+audit RealExample.capSlotCongr
+audit RealExample.capMean
+audit RealExample.capMean_tendsto
+audit RealExample.capMean_zero
+audit RealExample.capMean_congr
+
+-- FlatteningBorderRank.Algebra.CapPermutations
+audit RealExample.CapEquivalent
+audit RealExample.CapEquivalent.sum
+audit RealExample.CapEquivalent.bound
+audit RealExample.CapEquivalent.symm
+audit RealExample.CapEquivalent.trans
+audit RealExample.capEquivalent_sign
+audit RealExample.CapModel
+audit RealExample.CapModel.representations
+audit RealExample.CapModel.tensors
+audit RealExample.CapModel.unique
+audit RealExample.CapModel.classification
+audit RealExample.capRotate_smul
+audit RealExample.CapBranch.reference_change
+audit RealExample.CapBranch.stabilizer_uniform
+audit RealExample.CapBranch.model_of_aligned
+
+-- FlatteningBorderRank.Algebra.CapPhase
+audit RealExample.capCenter_sum
+audit RealExample.capCenter_eq
+audit RealExample.capCenter_inj
+audit RealExample.capCenter_den
+audit RealExample.capCenter_sq
+audit RealExample.capL_center
+audit RealExample.capG_center
+audit RealExample.capPhase_top
+audit RealExample.capPhase_next
+audit RealExample.capPhase_two
+audit RealExample.capPhase_eq
+audit RealExample.capPhase_neg
+
+-- FlatteningBorderRank.Algebra.CapQuadratic
+audit RealExample.cap_injective_nhds
+audit RealExample.capQ_analytic
+audit RealExample.capQ_grad
+audit RealExample.capQ_nonneg
+audit RealExample.capQ_pos
+
+-- FlatteningBorderRank.Algebra.CapRaw
+audit RealExample.CapSlopes
+audit RealExample.CapSlopes.coord
+audit RealExample.CapSlopes.length
+audit RealExample.CapSlopes.ratio
+audit RealExample.capRawChart
+audit RealExample.capRawLimit
+audit RealExample.capOptimalLimit
+
+-- FlatteningBorderRank.Algebra.CapReduced
+audit RealExample.CapRow
+audit RealExample.capFirst
+audit RealExample.capReduce
+audit RealExample.capLift
+audit RealExample.capRows
+audit RealExample.capLift_row
+audit RealExample.capLift_zero
+audit RealExample.capLift_two
+audit RealExample.capLift_restrict
+audit RealExample.capLift_pair
+audit RealExample.capReduce_zero
+audit RealExample.capRows_nonneg
+audit RealExample.capRows_analytic
+audit RealExample.cap_lag_eq
+audit RealExample.capLift_gradient
+
+-- FlatteningBorderRank.Algebra.CapReference
+audit RealExample.capSigned
+audit RealExample.capReference
+audit RealExample.capSigned_abs
+audit RealExample.CapAligned.signs
+audit RealExample.CapAligned.reference
+audit RealExample.capPhase_unit
+audit RealExample.capPhase_prod
+audit RealExample.CapBranch.reference
+audit RealExample.CapBranch.decompositions
+audit RealExample.CapBranch.orbit
+audit RealExample.CapAligned.reference_coord
+audit RealExample.CapBranch.reference_limit
+
+-- FlatteningBorderRank.Algebra.CapReflection
+audit RealExample.capQ_flip
+audit RealExample.capRows_flip
+audit RealExample.capRows_rev
+audit RealExample.capCost
+audit RealExample.CapLocal
+audit RealExample.CapLocal.limit
+audit RealExample.CapLocal.injective
+audit RealExample.CapLocal.centered
+audit RealExample.CapLocal.transport
+audit RealExample.CapLocal.parity
+audit RealExample.CapLocal.activity
+
+-- FlatteningBorderRank.Algebra.CapRegular
+audit RealExample.capCenter_rev
+audit RealExample.capRev_inj
+audit RealExample.capLow_flip
+audit RealExample.capWeight_flip
+audit RealExample.capWeight_rev
+audit RealExample.capHigh_continuous
+audit RealExample.capHigh_flip
+audit RealExample.capHigh_rev
+audit RealExample.capL_flip
+audit RealExample.capG_flip
+audit RealExample.capL_rev
+audit RealExample.capG_rev
+
+-- FlatteningBorderRank.Algebra.CapRepair
+audit RealExample.capInterpolant
+audit RealExample.capAllowance
+audit RealExample.capRepair
+
+-- FlatteningBorderRank.Algebra.CapSecond
+audit RealExample.CapSecond
+audit RealExample.CapSecond.lim
+audit RealExample.CapSecond.const
+audit RealExample.CapSecond.add
+audit RealExample.CapSecond.sub
+audit RealExample.CapSecond.mul
+audit RealExample.CapSecond.div_const
+audit RealExample.CapSecond.pow
+audit RealExample.CapSecond.sum
+audit RealExample.CapSecond.sq_mul
+audit RealExample.CapSecond.square
+audit RealExample.CapSecond.high
+
+-- FlatteningBorderRank.Algebra.CapStabilizer
+audit RealExample.capPowerAway
+audit RealExample.capPower_stabilizer
+audit RealExample.capRotate_trunc_stabilizer
+audit RealExample.capRotate_stable
+audit RealExample.CapBranch.stabilizer
+
+-- FlatteningBorderRank.Algebra.CapStationary
+audit RealExample.CapOpt.lag
+audit RealExample.CapOpt.lag_analytic
+audit RealExample.CapOpt.lag_gradient
+audit RealExample.CapOpt.lag_variation
+audit RealExample.CapOpt.split_zero
+audit RealExample.CapOpt.eval_zero
+audit RealExample.CapOpt.equations
+audit RealExample.CapOpt.equations_analytic
+audit RealExample.CapOpt.eq_curv
+audit RealExample.CapOpt.equations_kernel
+
+-- FlatteningBorderRank.Algebra.CapSupport
+audit RealExample.capG_base
+audit RealExample.capRows_base
+audit RealExample.capStrict_line
+audit RealExample.capG_support
+audit RealExample.capG_grad_node
+audit RealExample.capRows_independent
+
+-- FlatteningBorderRank.Algebra.CapSymmetry
+audit RealExample.capRotContinuous
+audit RealExample.capLimitTrunc
+audit RealExample.capProfile
+audit RealExample.capAligned_eventually
+audit RealExample.gap_eq_symGap
+
+-- FlatteningBorderRank.Algebra.CapTorus
+audit RealExample.capOrbit_eq_iff
+audit RealExample.capOrbit_symmetric_iff
+audit RealExample.capLift_squares
+audit RealExample.capOrbitTorus
+audit RealExample.capOrbit_card
+audit RealExample.capOrbit_classification
+audit RealExample.capSigned_orbit
+
+-- FlatteningBorderRank.Algebra.CapUniform
+audit RealExample.capChange_exists
+audit RealExample.capChange_inv
+audit RealExample.capChange_phase
+audit RealExample.capChange_pair
+audit RealExample.capChange_coord
+audit RealExample.capChange_error
+audit RealExample.capChange_bound
+audit RealExample.capChange_le
+audit RealExample.gap_amplitude
+audit RealExample.CapMinimum.change
+audit RealExample.CapAligned.change
+audit RealExample.CapBranch.aligned_uniform
+audit RealExample.CapBranch.saturation_uniform
+audit RealExample.CapBranch.minimum_uniform
+
+-- FlatteningBorderRank.Algebra.CapVariance
+audit RealExample.capLayer
+audit RealExample.capAverage
+audit RealExample.capSpread
+audit RealExample.capLayer_mem
+audit RealExample.capLayer_pos
+audit RealExample.capLayer_le
+audit RealExample.capAverage_const
+audit RealExample.capAverage_smul
+audit RealExample.capSpread_sq
+audit RealExample.capSpread_bound
+audit RealExample.capSpread_decomposition
+audit RealExample.capLayer_center
+audit RealExample.capAverage_tendsto
+audit RealExample.capSpread_tendsto
+audit RealExample.capSpread_congr
+
+-- FlatteningBorderRank.Algebra.NodeExtremal
+audit RealExample.leastNodeDerivative
+audit RealExample.leastNodeDerivative_ge
+audit RealExample.leastNodeDerivative_collision
+audit RealExample.node_ball_rigidity
+audit RealExample.optNodes_tight
+audit RealExample.leastNodeDerivative_bound
+audit RealExample.leastNodeDerivative_max
+
+-- FlatteningBorderRank.LocalLower
+audit LocalLower.format
+audit LocalLower.Param
+audit LocalLower.Factors
+audit LocalLower.chart
+audit LocalLower.full
+audit LocalLower.normalize
+audit LocalLower.relation_full
+audit LocalLower.relation_rank
+audit LocalLower.continuous_eval
+audit LocalLower.relation_border
+audit LocalLower.obstruction
+audit LocalLower.nonzero_on_grid
+audit LocalLower.supported
+audit LocalLower.allCuts
+audit LocalLower.singleton
+audit LocalLower.lower
+audit LocalLower.odd_lower
+audit LocalLower.five_qubits
+audit LocalLower.rank_cover
+audit LocalLower.weight
+audit LocalLower.ball
+audit LocalLower.card_layer
+audit LocalLower.card_ball
+audit LocalLower.cubic_cuts
+audit LocalLower.card_cubic
+audit LocalLower.binary
+audit LocalLower.quadratic
+audit LocalLower.universal_bound
+audit LocalLower.he_exponents
 
 -- Output for comparing the audit list with the compiled source declarations.
 -- Recover source locations from the elaborated modules. Structure

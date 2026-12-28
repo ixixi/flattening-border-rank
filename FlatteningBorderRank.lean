@@ -20,3 +20,7 @@ public import FlatteningBorderRank.Algebra.JacobiLimit
 public import FlatteningBorderRank.Algebra.JacobiStructure
 public import FlatteningBorderRank.Algebra.GapRate
 public import FlatteningBorderRank.Algebra.GapTwoSided
+public import FlatteningBorderRank.Algebra.CapClassification
+public import FlatteningBorderRank.Algebra.CapMain
+public import FlatteningBorderRank.Algebra.NodeExtremal
+public import FlatteningBorderRank.LocalLower
