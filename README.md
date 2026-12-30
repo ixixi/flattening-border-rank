@@ -5,7 +5,7 @@
 The example belongs to the family
 
 $$
-T_d(c)=\operatorname{Re}\left(c(e_0+\mathrm i e_1)^{\otimes d}\right),\qquad c\in\mathbb C\setminus\{0\}.
+T_d(c)=\mathrm{Re}\left(c(e_0+\mathrm i e_1)^{\otimes d}\right),\qquad c\in\mathbb C\setminus\lbrace 0\rbrace.
 $$
 
 The first four papers ask how the field, the size of the coefficients and symmetry constrain a sum of products. The fifth starts with a different measure of complexity. If every matrix obtained by splitting the factors has small rank, how many products suffice?
