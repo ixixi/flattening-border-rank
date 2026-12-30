@@ -1,22 +1,28 @@
 # Real tensor approximation and rank bounds from all flattenings
 
-How many products approximate a tensor, and when can the best sum be symmetric? For the real harmonic family of order at least two, a best two-term approximation can always be chosen symmetric under a common coefficient cap. **Three products can force symmetry breaking.** A separate paper bounds tensor rank from the ranks of all matrix flattenings.
+**Two complex products give an exact answer. How many real products get within 10%?** For a nonzero real binary harmonic tensor of order 100, the answer is [62](FlatteningBorderRank/Algebra/RealCases.lean). The infimum of relative Frobenius error falls from about 11.52% at 61 terms to 8.78% at 62. Neither infimum is attained, yet 62 terms suffice to cross the threshold.
 
-| Paper | Files | Proof guide |
-|---|---|---|
-| Exact Low-Rank Approximation Errors for Real Binary Harmonic Tensors | [PDF](paper/approximation.pdf) · [TeX](paper/approximation.tex) | [Error](FORMALIZATION.md#error) |
-| Maximizing the Minimum Absolute Derivative at the Roots of a Polynomial | [PDF](paper/nodes.pdf) · [TeX](paper/nodes.tex) | [Nodes](FORMALIZATION.md#nodes) |
-| Symmetry and Uniqueness in Coefficient-Constrained Approximation of Binary Harmonic Tensors | [PDF](paper/symmetry.pdf) · [TeX](paper/symmetry.tex) | [Symmetry](FORMALIZATION.md#symmetry) |
-| Symmetry Breaking in Three-Term Approximation of Binary Harmonic Tensors | [PDF](paper/breaking.pdf) · [TeX](paper/breaking.tex) | [Breaking](FORMALIZATION.md#breaking) |
-| A Path Expansion for Tensor Rank from All Flattenings and a Quadratic Lower Bound for Qubits | [PDF](paper/flattenings.pdf) · [TeX](paper/flattenings.tex) | [Cuts](FORMALIZATION.md#cuts) |
+The example belongs to the family
+
+$$
+T_d(c)=\operatorname{Re}\left(c(e_0+\mathrm i e_1)^{\otimes d}\right),\qquad c\in\mathbb C\setminus\{0\}.
+$$
+
+The first four papers ask how the field, the size of the coefficients and symmetry constrain a sum of products. The fifth starts with a different measure of complexity. If every matrix obtained by splitting the factors has small rank, how many products suffice?
+
+## Five ways into the papers
+
+- **[Exact low-rank approximation errors](paper/approximation.pdf)** · [TeX](paper/approximation.tex) · [Proof guide](FORMALIZATION.md#error). The squared relative infimum with $k$ real products is the probability of at least $k$ heads in $d-1$ fair tosses. For $2\le k<d$ every coefficient diverges in magnitude along every minimizing sequence of $k$ terms with unit factors.
+- **[Symmetry and uniqueness under a coefficient cap](paper/symmetry.pdf)** · [TeX](paper/symmetry.tex) · [Proof guide](FORMALIZATION.md#symmetry). With unit real factors and coefficients bounded in magnitude by $A|c|$, two terms for $d>2$ always admit an optimal difference of symmetric powers. For three terms and sufficiently large caps, any strict relaxation of the cap opens a one-parameter family of decompositions of a fixed minimizer in order four. In order five uniqueness survives even without the cap, up to signs and permutations.
+- **[Symmetry breaking in three-term approximation](paper/breaking.pdf)** · [TeX](paper/breaking.tex) · [Proof guide](FORMALIZATION.md#breaking). Keep the same cap with $0<A\le13/10$ and take $d\ge18$. No optimal three-term sum is symmetric. Requiring powers increases the minimum squared error by more than $A^2|c|^2/100$.
+- **[Maximizing the minimum absolute derivative at the roots of a polynomial](paper/nodes.pdf)** · [TeX](paper/nodes.tex) · [Proof guide](FORMALIZATION.md#nodes). The large-cap analysis leads to a problem about monic polynomials with real roots whose squares sum to one. Which roots make the smallest derivative magnitude at a root as large as possible? Odd degrees give scaled Chebyshev extrema. The four optimal roots are proportional to $-\sqrt5,-1,1,\sqrt5$.
+- **[A path expansion for tensor rank from all flattenings](paper/flattenings.pdf)** · [TeX](paper/flattenings.tex) · [Proof guide](FORMALIZATION.md#cuts). If every cut rank of a qubit tensor is at most $r\ge2$, its complex border rank is at most $(12^r-4^r)/32$, independently of the number of qubits. Integer tensors supported on words of weight at most three force at least quadratic growth in $r$.
 
 Use [v1.2.1](https://github.com/ixixi/flattening-border-rank/tree/v1.2.1) for the matching papers, proof guide and Lean library. [Commit 827d6e6](https://github.com/ixixi/flattening-border-rank/tree/827d6e6cb16712d6fda4d5f9957e68de27e23f2f) pins the Lean sources, dependency versions and checks. The code commit retains the v1.2.0 papers.
 
 Start with [Error](#real-approximation-at-every-budget) for the harmonic family. [Symmetry](#how-large-must-the-coefficients-be) fixes the order and varies the coefficient cap. [Breaking](#symmetry-breaking-with-three-terms) also lets the order grow. [Nodes](#an-extremal-problem-for-interpolation-nodes) solves the underlying polynomial problem independently. [Cuts](#bounds-from-all-flattenings) applies to arbitrary finite local dimensions.
 
 All five papers share a [Lean library](FlatteningBorderRank.lean), a [proof guide](FORMALIZATION.md) and [declaration checks](checks/Verify.lean).
-
-How many real products are needed to approximate the real part of a single complex product? For the family below the answer comes from a binomial tail. For instance, at order 100 and nonzero amplitude, the least number of terms for a relative Frobenius error of at most 10% is [62](FlatteningBorderRank/Algebra/RealCases.lean). The infimum drops from about 11.52% with 61 terms to 8.78% with 62. Neither infimum is attained, but 62 terms can achieve an error below 10%.
 
 ## Real approximation at every budget
 
