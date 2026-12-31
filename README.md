@@ -22,7 +22,7 @@ Use [v1.2.1](https://github.com/ixixi/flattening-border-rank/tree/v1.2.1) for th
 
 Start with [Error](#real-approximation-at-every-budget) for the harmonic family. [Symmetry](#how-large-must-the-coefficients-be) fixes the order and varies the coefficient cap. [Breaking](#symmetry-breaking-with-three-terms) also lets the order grow. [Nodes](#an-extremal-problem-for-interpolation-nodes) solves the underlying polynomial problem independently. [Cuts](#bounds-from-all-flattenings) applies to arbitrary finite local dimensions.
 
-All five papers share a [Lean library](FlatteningBorderRank.lean), a [proof guide](FORMALIZATION.md) and [declaration checks](checks/Verify.lean).
+The [Lean 4 proofs](FlatteningBorderRank.lean) of all five papers’ main results use Mathlib and SimApprox without taking any external theorem as an unproved assumption. The [declaration checks](checks/Verify.lean) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. See the [proof guide](FORMALIZATION.md) and [instructions for rerunning the checks](#build-and-check).
 
 ## Real approximation at every budget
 
@@ -251,7 +251,7 @@ lake env lean -DautoImplicit=false -DwarningAsError=true checks/Verify.lean
 
 The checks cover all 2,012 explicitly named library declarations, including private lemmas and all three named instances, and 39 selected SimApprox declarations. Generated constructors, projections and anonymous examples have no separate checks. The final listing gives source locations from the compiled Lean modules.
 
-For each declaration, Lean prints the type (`#check`), a formatted view of the body or structure (`#print`), and its transitive axiom dependencies (`#print axioms`). The formatted output can abbreviate subterms with `⋯`. Follow the links in the [proof guide](FORMALIZATION.md) to read the source. The axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
+For each declaration, Lean prints the type (`#check`), a formatted view of the body or structure (`#print`), and its transitive axiom dependencies (`#print axioms`). The formatted output can abbreviate subterms with `⋯`. Follow the links in the [proof guide](FORMALIZATION.md) to read the source.
 
 The four [target propositions](FlatteningBorderRank/Targets.lean) are proved in [Main.lean](FlatteningBorderRank/Main.lean). Import `FlatteningBorderRank.PathRanks` for the path bounds, `FlatteningBorderRank.HalfRank` for the alternative ordinary bound or `FlatteningBorderRank.PathApproximation` for the path bounds on common approximants. The Lean dependency stays at SimApprox v1.1.0. The revised [v1.1.1 paper](https://github.com/ixixi/simultaneous-flattening-approximation/tree/v1.1.1) uses the same Lean sources.
 
