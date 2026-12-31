@@ -10,6 +10,8 @@ $$
 
 The first four papers ask how the field, the size of the coefficients and symmetry constrain a sum of products. The fifth starts with a different measure of complexity. If every matrix obtained by splitting the factors has small rank, how many products suffice?
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in these five papers has a [Lean proof](FlatteningBorderRank.lean). The [proof guide](FORMALIZATION.md) maps all 63 results to their declarations. The proofs use [pinned versions of Mathlib and SimApprox](lake-manifest.json) and assume no unproved external theorem. The [declaration checks](checks/Verify.lean) find no transitive axiom dependencies beyond `propext`, `Classical.choice` and `Quot.sound`. [Rerun the checks](#build-and-check).
+
 ## Five ways into the papers
 
 - **[Exact low-rank approximation errors](paper/approximation.pdf)** · [TeX](paper/approximation.tex) · [Proof guide](FORMALIZATION.md#error). The squared relative infimum with $k$ real products is the probability of at least $k$ heads in $d-1$ fair tosses. For $2\le k<d$ every coefficient diverges in magnitude along every minimizing sequence of $k$ terms with unit factors.
@@ -21,8 +23,6 @@ The first four papers ask how the field, the size of the coefficients and symmet
 Use [v1.2.1](https://github.com/ixixi/flattening-border-rank/tree/v1.2.1) for the matching papers, proof guide and Lean library. [Commit 827d6e6](https://github.com/ixixi/flattening-border-rank/tree/827d6e6cb16712d6fda4d5f9957e68de27e23f2f) pins the Lean sources, dependency versions and checks. The code commit retains the v1.2.0 papers.
 
 Start with [Error](#real-approximation-at-every-budget) for the harmonic family. [Symmetry](#how-large-must-the-coefficients-be) fixes the order and varies the coefficient cap. [Breaking](#symmetry-breaking-with-three-terms) also lets the order grow. [Nodes](#an-extremal-problem-for-interpolation-nodes) solves the underlying polynomial problem independently. [Cuts](#bounds-from-all-flattenings) applies to arbitrary finite local dimensions.
-
-The [Lean 4 proofs](FlatteningBorderRank.lean) of all five papers’ main results use Mathlib and SimApprox without taking any external theorem as an unproved assumption. The [declaration checks](checks/Verify.lean) report no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. See the [proof guide](FORMALIZATION.md) and [instructions for rerunning the checks](#build-and-check).
 
 ## Real approximation at every budget
 
